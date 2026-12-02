@@ -155,7 +155,7 @@ header{
 
 .card{
     position:relative;
-    min-height:170px;
+    min-height: 200px;
     border-radius:22px;
     padding:24px 20px;
     text-decoration:none;
