@@ -603,6 +603,13 @@ tr:hover td{
         font-size:10px;
     }
 
+    .wave {
+        left: -10%;
+        bottom: -100px;
+        width: 120%;
+        height: 15vh;
+    }
+
     .card-lock{
         width:30px;
         height:30px;
