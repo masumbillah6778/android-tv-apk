@@ -1,148 +1,163 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
+<html lang="en">
+  <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Android Tv html">
-    <meta name="title" content="Android Tv">
-
+    <meta name="description" content="A web Multi Player html">
+    <meta name="title" content="Multi Player">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <link rel='stylesheet' href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css'>
     <link rel="stylesheet" href="https://masumbillah6778.github.io/fonts/bangla/bangla-custom-font.css">
+    <link rel="stylesheet" href="https://masumbillah6778.github.io/fonts/bangla/bangla-custom-font.css">
+    <link rel="stylesheet" href="https://masumbillah6778.github.io/css/custom-scrollbar.css">
     <link rel="icon" type="image/x-icon" href="https://masumbillah6778.github.io/images/icon/music-icon1.png">
-
-    <link rel="stylesheet" href="https://masumbillah6778.github.io/css/android-tv.css">
-
-    <title> Balli Girls School </title>
-</head>
-
-<body>
-
-<div class="dashboard" id="dashboard" tabindex="0">
-
-    <header>
-        <div class="header-left">
-            <div class="home-icon">⌂</div>
-            <div>
-                <div class="brand">Google TV™</div>
-                <div class="subtitle">স্মার্ট তথ্য ব্যবস্থাপনা অ্যাপ</div>
+    <title> Music </title>
+    <link rel="stylesheet" href="https://masumbillah6778.github.io/master-multi-media/assets/css/main-page.css" />
+    <link rel="stylesheet" href="https://masumbillah6778.github.io/master-multi-media/assets/css/main-page-media-screen-v1.css" />
+    <style>
+      .main-slide-box {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-content">
+      <nav>
+        <div class="nav-bar" id="elemen">
+          
+          <i class='bx bx-menu sidebarOpen' ></i>
+          <span class="logo navLogo"><a href="#"> Masum Billah </a></span>
+          <div class="menu">
+            <div class="logo-toggle">
+              <span class="logo"><a href="#"> M² Player </a></span>
+              <i class='bx bx-x siderbarClose'></i>
             </div>
-        </div>
-
-        <div class="header-center"> বল্লী গার্লস স্কুল </div>
-
-        <div class="header-right">
-            <div class="wifi-box">
-                <svg id="wifiIcon" viewBox="0 0 24 24">
-                    <path
-                        id="wifiPath"
-                        d="M2 8.5C7.5 3.8 16.5 3.8 22 8.5M5 12c3.9-3.3 10.1-3.3 14 0M8.5 15.5c2-1.7 5-1.7 7 0M12 19h.01"
-                        fill="none"
-                        stroke="#45e68a"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                    />
-                </svg>
-                <span id="wifiText">অনলাইন</span>
+            
+            <ul class="nav-links">
+              <li><a href="#" class="active"> <i class="fa-solid fa-music"></i> Audio </a></li>
+              <li><a href="https://masumbillah6778.github.io/master-multi-media/assets/html/videos/video-player-main-page.html"> <i class="fa-solid fa-video"></i> Video </a></li>
+              <li><a href="https://masumbillah6778.github.io/master-multi-media/assets/html/imges/imges-main-page.html"> <i class="fas fa-image"></i> Image </a></li>
+              <li><a href="https://masumbillah6778.github.io/master-multi-media/assets/html/books/book-main-page.html"> <i class="fa-solid fa-book"></i> Book </a></li>
+              <li><a href="https://masumbillah6778.github.io/master-multi-media/assets/html/calendar/calendar-main-page.html"> <i class="fa-solid fa-calendar"></i> Calendar </a></li>
+              <li><a href="https://masumbillah6778.github.io/master-multi-media/assets/html/solar-system/solar-system.html"> <i class="fa-solid fa-earth-americas"></i> Earth </a></li>
+              <li class="admin"><a href="#"> <i class="fa-solid fa-user"></i> Masum </a></li>
+            </ul>
+          </div>
+          
+          <div class="darkLight-searchBox">
+            <div class="dark-light">
+              <i class='bx bx-moon moon'></i>
+              <i class='bx bx-sun sun'></i>
             </div>
-
-            <div class="clock" id="clock"></div>
-
-            <button
-                class="settings-btn"
-                id="settingsBtn"
-                type="button"
-                title="সেটিংস"
-            >⚙</button>
+            
+            <div class="searchBox">
+              <div class="searchToggle">
+                <i class='bx bx-x cancel'></i>
+                <i class='bx bx-search search'></i>
+              </div>
+              
+              <div class="search-field">
+                <input type="text" placeholder="Search...">
+                <i class='bx bx-search'></i>
+              </div>
+            </div>
+          </div>
         </div>
-    </header>
+      </nav>
+      
+      <main>
+        <div class="container">
+          <section class="content">
+            <div class="heading"> Best Singer Best Song </div>
+            <div class="main-slide-box" id="scrollbar">
+              <div id="slide-box-not-fr">
+                
+                <div class="music-box">
+                  <div class="headering">
+                    <div id="header-title"></div>
+                  </div>
 
-    <main class="card-grid" id="cardGrid"></main>
+                  <div class="wrapper">
+                    <div class="top-bar">
+                      <i class="fa-solid fa-music"></i>
+                      <span> আকাশ মাহমুদের বাছাই করা গান </span>
+                      <a href="https://github.com/Shivam-Katare/Melodio" target="_blank"><i class="fa-brands fa-github"></i></a>
+                    </div>
+                    
+                    <!--======================== Thumbnail image ===============================-->
+                    <div class="img-area">
+                      <img src="" alt="">
+                      <img src="https://masumbillah6778.github.io/images/gif/music.gif" class="hide" />
+                    </div>
+                    <div class="song-details">
+                      <p class="name"></p>
+                      <p class="artist"></p>
+                    </div>
+                    
+                    <!--======================== Timer ===============================-->
+                    <div class="progress-area">
+                      <div class="progress-bar">
+                        <audio id="mainaudio" src=""></audio>
+                      </div>
+                      <div class="song-timer">
+                        <span class="current-time">0:00</span>
+                        <span class="max-duration">0:00</span>
+                      </div>
+                    </div>
+                    
+                    <!--====================== Volume ======================-->
+                    <div class="volume-area">
+                      <label>
+                        <i class="fa-solid fa-volume-high"></i>
+                        <input type="range" id="slider1" min="0" max="100" value="50">
+                        <span id="display1">...</span>
+                      </label>
+                    </div>
+                    
+                    <!--======================== controls ===============================-->
+                    <div class="controls">
+                      <i id="repeat-plist" class="material-icons" title="Playlist looped">repeat</i>
+                      <i id="prev" class="material-icons">skip_previous</i>
+                      <div class="play-pause">
+                        <i class="material-icons play">play_arrow</i>
+                      </div>
+                      <i id="next" class="material-icons">skip_next</i>
+                      <i id="more-music" class="material-icons">queue_music</i>
+                    </div>
+                    
+                    <!--======================== Music-List ===============================-->
+                    <div class="music-list">
+                      <div class="music-list-header">
+                        <div class="row">
+                          <i class= "list material-icons">queue_music</i>
+                          <span>Music list</span>
+                        </div>
+                        <i id="close" class="material-icons">close</i>
+                      </div>
+                      <ul>
+                        <!-- here li list are coming from js -->
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-</div>
-
-<div class="wave"></div>
-
-<!-- SETTINGS MODAL -->
-<div class="modal-overlay" id="settingsModal">
-    <div class="modal">
-        <button class="modal-close" onclick="closeModal('settingsModal')">×</button>
-        <h2>⚙ সেটিংস</h2>
-
-        <div class="settings-list">
-            <button class="settings-option" onclick="openDetailsFromSettings()">
-                📋 সকল কার্ডের বিস্তারিত দেখুন
-            </button>
+              
+            </div>
+          </section>
         </div>
+      </main>
     </div>
-</div>
 
-<!-- PASSWORD MODAL -->
-<div class="modal-overlay" id="passwordModal">
-    <div class="modal">
-        <button class="modal-close" onclick="closeModal('passwordModal')">×</button>
+    <script src="https://masumbillah6778.github.io/multi-player/assets/js/hover-auto-play.js"></script>
+    <script src="https://masumbillah6778.github.io/js/toggle-dark-light.js"></script>
+    <script src="https://masumbillah6778.github.io/balli-girls-school-music-list.js"> </script>
+    <script src="https://masumbillah6778.github.io/multi-player/assets/js/music-player.js"></script>
 
-        <div class="password-box">
-            <div class="lock-big">🔒</div>
-            <h2 id="passwordCardName">পাসওয়ার্ড প্রয়োজন</h2>
-            <p>এই কার্ডে প্রবেশ করতে পাসওয়ার্ড দিন</p>
-
-            <div class="password-wrap">
-                <input
-                    id="enterPassword"
-                    type="password"
-                    placeholder="পাসওয়ার্ড লিখুন"
-                    onkeydown="if(event.key==='Enter')checkPassword();"
-                >
-
-                <button
-                    type="button"
-                    class="password-toggle"
-                    onclick="togglePassword('enterPassword',this)"
-                >👁️</button>
-            </div>
-
-            <div class="error-message" id="passwordError"></div>
-
-            <div class="form-buttons">
-                <button class="btn btn-cancel" onclick="closeModal('passwordModal')">
-                    বাতিল
-                </button>
-
-                <button class="btn btn-save" onclick="checkPassword()">
-                    🔓 প্রবেশ করুন
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- DETAILS MODAL -->
-<div class="modal-overlay" id="detailsModal">
-    <div class="modal large">
-        <button class="modal-close" onclick="closeModal('detailsModal')">×</button>
-        <h2>📋 সকল কার্ডের বিস্তারিত</h2>
-
-        <div class="table-wrap">
-            <table>
-                <thead>
-                    <tr>
-                        <th>নং</th>
-                        <th>কার্ডের নাম</th>
-                        <th>সাবটাইটেল</th>
-                        <th>পাসওয়ার্ড</th>
-                        <th>URL</th>
-                    </tr>
-                </thead>
-                <tbody id="detailsTableBody"></tbody>
-            </table>
-        </div>
-    </div>
-</div>
-<script src="https://masumbillah6778.github.io/android-tv-apk/js/music-album.js"></script>
-</body>
+  </body>
 </html>
-        
