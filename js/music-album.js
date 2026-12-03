@@ -18,11 +18,11 @@ const STORAGE_PREFIX = "google-tv-app:" + APP_ID + ":";
 const defaultCards = [
 
     {
-        title:"পাখি গেছে আমার উড়িয়া",
-        subtitle:"আকাশ মামুদ ও লাইলা",
+        title:"আকাশ মাহমুদ",
+        subtitle:"বাছাইকৃত গান",
         icon:"https://masumbillah6778.github.io/images/music-cover-photo/akash-mahmud.jpg",
         color:"blue",
-        url:"https://masumbillah6778.github.io/android-tv-apk/card/music-lyric/amar-mon-pakhi.html",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/music-album/akash-mahmud-music-player.html",
         password:""
     },
 
