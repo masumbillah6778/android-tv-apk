@@ -95,6 +95,15 @@ const defaultCards = [
     },
 
     {
+        title:"মানুষ নামের আপন জন",
+        subtitle:"ক্ষ্যাপা মুসা",
+        icon:"https://masumbillah6778.github.io/images/music-cover-photo/musa.jpg",
+        color:"teal",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/music-lyric/manush-namer-aponjon.html",
+        password:""
+    },
+
+    {
         title:"কিসিচে তুম পেয়ার করো",
         subtitle:"কুমার শানু, অলকা ইয়াগনিক",
         icon:"☁️",
@@ -109,15 +118,6 @@ const defaultCards = [
         icon:"☁️",
         color:"teal",
         url:"https://masumbillah6778.github.io/android-tv-apk/card/music-lyric/aya-re.html",
-        password:""
-    },
-
-    {
-        title:"মানুষ নামের আপন জন",
-        subtitle:"ক্ষ্যাপা মুসা",
-        icon:"☁️",
-        color:"teal",
-        url:"https://masumbillah6778.github.io/android-tv-apk/card/music-lyric/manush-namer-aponjon.html",
         password:""
     },
 
