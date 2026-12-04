@@ -70,7 +70,7 @@ const defaultCards = [
     {
         title:"তোর পিরিতে",
         subtitle:"জুবিন গার্গ ও জিত গাঙ্গুলি",
-        icon:"☁️",
+        icon:"https://masumbillah6778.github.io/images/music-cover-photo/zubeen-jeet.jpg",
         color:"teal",
         url:"https://masumbillah6778.github.io/android-tv-apk/card/music-lyric/tor-pirite-pagol.html",
         password:""
