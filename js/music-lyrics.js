@@ -113,11 +113,11 @@ const defaultCards = [
     },
 
     {
-        title:"আমার মন মজাইয়া রে",
-        subtitle:"(ডাউনলোড/আপলোড)",
+        title:"মানুষ নামের আপন জন",
+        subtitle:"ক্ষ্যাপা মুসা",
         icon:"☁️",
         color:"teal",
-        url:"https://masumbillah6778.github.io/android-tv-apk/card/music-lyric/amar-mon-mojaya-re.html",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/music-lyric/manush-namer-aponjon.html",
         password:""
     },
 
