@@ -18,27 +18,27 @@ const STORAGE_PREFIX = "google-tv-app:" + APP_ID + ":";
 const defaultCards = [
 
     {
-        title:"আকাশ মাহমুদ",
-        subtitle:"বাছাইকৃত গান",
-        icon:"https://masumbillah6778.github.io/images/music-cover-photo/akash-mahmud.jpg",
+        title:"পারিবারিক ফটো এ্যালবাম",
+        subtitle:"পারিবারিক",
+        icon:"❤️",
         color:"blue",
-        url:"https://masumbillah6778.github.io/android-tv-apk/card/music-album/akash-mahmud-music-player.html",
+        url:"#",
         password:""
     },
 
     {
-        title:"আমার দিন গুলো",
-        subtitle:"হাবিব ওয়াহিদ",
-        icon:"https://masumbillah6778.github.io/images/music-cover-photo/habib-ohid.jpg",
+        title:"ফেসবুক, টিকটক স্ট্যাটাস",
+        subtitle:"স্ট্যাটাস",
+        icon:"😍",
         color:"royal",
-        url:"https://masumbillah6778.github.io/android-tv-apk/card/music-lyric/amar-din-gulo-sob.html",
+        url:"#",
         password:""
     },
 
     {
         title:"পিয়ানো শেখার ছবি",
         subtitle:"পিয়ানো",
-        icon:"☁️",
+        icon:"🎹",
         color:"teal",
         url:"https://masumbillah6778.github.io/android-tv-apk/card/photos/piano-photo-gallery.html",
         password:""
