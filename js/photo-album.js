@@ -40,8 +40,8 @@ const defaultCards = [
         subtitle:"পিয়ানো",
         icon:"☁️",
         color:"teal",
-        url:"#",
-        password:"https://masumbillah6778.github.io/android-tv-apk/card/photos/photo-galler.html"
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/photos/piano-photo-gallery.html",
+        password:""
     }
 
 ];
