@@ -16,8 +16,57 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css">
     <link rel="icon" type="image/x-icon" href="https://masumbillah6778.github.io/images/icon/image.png">
     <title> Images Gallery </title>
-    <link rel="stylesheet" href="https://masumbillah6778.github.io/master-multi-media/assets/css/main-page.css">
-    <link rel="stylesheet" href="https://masumbillah6778.github.io/master-multi-media/assets/css/main-page-media-screen-v1.css">
+    <style>
+/*======================================= Images  Gallery =======================================*/
+
+.main-content main .container .content .main-slide-box .image-box {
+  height: 80vh;
+	display: grid;
+	grid-template-columns: repeat(6, 1fr);
+	row-gap: 10px;
+  overflow-y: scroll;
+	order: 2px solid green;
+}
+
+.main-content main .container .content .main-slide-box .image-box .card {
+  aspect-ratio: 9/16;
+  margin: 5px;
+  border-radius: 2px;
+  box-shadow: 2px 2px 5px Red, -2px -2px 5px Green;
+}
+
+.main-content main .container .content .main-slide-box .image-box .card .card-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  padding-top: 70%;
+  position: relative;
+  width: 100%;
+}
+
+.main-content main .container .content .main-slide-box .image-box .card .card-image a {
+  background: yellow;
+  color: red;
+  font-weight: bold;
+  text-align: center;
+}
+
+.main-content main .container .content .main-slide-box .image-box .card .card-image a:hover {
+  background: yellow;
+  color: white;
+  
+}
+
+.main-content main .container .content .main-slide-box .image-box .card .card-image img {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+</style>
   </head>
   <body>
     <div class="main-content">
