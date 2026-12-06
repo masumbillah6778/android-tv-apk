@@ -18,7 +18,7 @@ const STORAGE_PREFIX = "google-tv-app:" + APP_ID + ":";
 const defaultCards = [
 
     {
-        title:"পারিবারিক ফটো এ্যালবাম",
+        title:"পারিবারিক ফটো অ্যালবাম",
         subtitle:"পারিবারিক",
         icon:"❤️",
         color:"blue",
