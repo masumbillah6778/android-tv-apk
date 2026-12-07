@@ -84,47 +84,6 @@
     100% { color: gold; }
 }
 
-/* PRESET FILTERS */
-
-.gallery-filters {
-    flex-shrink: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 8px 5px;
-    background: rgba(0,0,0,.88);
-    border-bottom: 2px solid #444;
-}
-
-.gallery-filter {
-    min-width: 85px;
-    padding: 7px 13px;
-    border: 2px solid #777;
-    border-radius: 5px;
-    background: #222;
-    color: #fff;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    outline: none;
-}
-
-.gallery-filter.active {
-    background: #075b78;
-    border-color: #00e5ff;
-    color: #fff;
-}
-
-.gallery-filter:focus,
-.gallery-filter:focus-visible {
-    outline: 4px solid #00e5ff !important;
-    outline-offset: 2px;
-    box-shadow: 0 0 12px #00e5ff !important;
-    z-index: 5;
-}
-
 .gallery-frame .main-slide-box {
     flex: 1;
     min-height: 0;
@@ -171,10 +130,6 @@
     text-decoration: none;
     box-shadow: 2px 2px 5px red,-2px -2px 5px green;
     outline: none;
-}
-
-#imageGallery .card[hidden] {
-    display: none !important;
 }
 
 #imageGallery .card-image {
@@ -258,6 +213,16 @@
     outline-offset: 2px;
     box-shadow: 0 0 12px #00e5ff !important;
     z-index: 30;
+}
+
+/* জুম অবস্থায় জুম বাটনের সিলেকশন আরও স্পষ্ট থাকবে */
+#viewerZoom:focus,
+#viewerZoom:focus-visible {
+    outline: 4px solid #00e5ff !important;
+    outline-offset: 3px;
+    box-shadow: 0 0 12px #00e5ff, 0 0 22px #00e5ff !important;
+    background: #075b78;
+    z-index: 50;
 }
 
 .viewer-stage {
@@ -416,11 +381,6 @@
         top: 55px;
         font-size: 12px;
     }
-    .gallery-filter {
-        min-width: 65px;
-        padding: 6px 9px;
-        font-size: 12px;
-    }
 }
 
 /* RESPONSIVE DESIGN */
@@ -504,13 +464,6 @@
 
                     <div class="heading">পিয়ানো ফটো গ্যালারি</div>
 
-                    <div class="gallery-filters" id="galleryFilters">
-                        <button class="gallery-filter active" data-filter="all" type="button">সব ছবি</button>
-                        <button class="gallery-filter" data-filter="landscape" type="button">Landscape</button>
-                        <button class="gallery-filter" data-filter="portrait" type="button">Portrait</button>
-                        <button class="gallery-filter" data-filter="square" type="button">Square</button>
-                    </div>
-
                     <div class="main-slide-box" id="scrollbar">
                         <div class="slide-box">
                             <div class="image-box" id="imageGallery"></div>
@@ -544,7 +497,7 @@
 
     <div class="viewer-toolbar">
         <button class="viewer-btn" id="viewerZoom" type="button"
-                title="Zoom" aria-label="Zoom">
+                title="Zoom In" aria-label="Zoom In">
             <i class="fa-solid fa-magnifying-glass-plus"></i>
         </button>
 
@@ -677,76 +630,13 @@ const galleryImages = [
 
 
 /* =========================================
-   GALLERY ELEMENTS AND FILTER STATE
+   GALLERY ELEMENTS
 ========================================= */
 
 const gallery = document.getElementById("imageGallery");
-const filterButtons = [...document.querySelectorAll(".gallery-filter")];
 
 let selectedIndex = 0;
-let activeFilter = "all";
 let viewerReturnElement = null;
-
-
-/* =========================================
-   IMAGE ORIENTATION DETECTION
-========================================= */
-
-function getImageOrientation(width, height) {
-    if (!width || !height) return "unknown";
-
-    const ratio = width / height;
-
-    if (ratio > 1.05) return "landscape";
-    if (ratio < 0.95) return "portrait";
-
-    return "square";
-}
-
-
-/* =========================================
-   FILTER GALLERY
-========================================= */
-
-function applyGalleryFilter(filter) {
-    activeFilter = filter;
-
-    filterButtons.forEach(button => {
-        const active = button.dataset.filter === filter;
-        button.classList.toggle("active", active);
-        button.setAttribute("aria-pressed", active ? "true" : "false");
-    });
-
-    const cards = [...gallery.querySelectorAll(".card")];
-
-    cards.forEach(card => {
-        const orientation = card.dataset.orientation || "unknown";
-
-        card.hidden = filter !== "all" && orientation !== filter;
-    });
-
-    selectedIndex = 0;
-    updateSelection();
-
-    requestAnimationFrame(() => {
-        updateMasonryLayout();
-    });
-}
-
-filterButtons.forEach(button => {
-    button.addEventListener("click", function() {
-        applyGalleryFilter(button.dataset.filter);
-    });
-});
-
-function getVisibleCards() {
-    return [...gallery.querySelectorAll(".card:not([hidden])")];
-}
-
-function getActiveFilterButton() {
-    return filterButtons.find(button => button.dataset.filter === activeFilter)
-        || filterButtons[0];
-}
 
 
 /* =========================================
@@ -766,7 +656,9 @@ function updateMasonryLayout() {
     const rowHeight = 8;
     const rowGap = 10;
 
-    getVisibleCards().forEach(card => {
+    const cards = [...gallery.querySelectorAll(".card")];
+
+    cards.forEach(card => {
         const img = card.querySelector(".card-image");
         if (!img) return;
 
@@ -775,6 +667,7 @@ function updateMasonryLayout() {
         if (!img.complete || !img.naturalWidth) return;
 
         const imageHeight = img.getBoundingClientRect().height;
+
         const span = Math.max(
             1,
             Math.ceil((imageHeight + rowGap) / (rowHeight + rowGap))
@@ -790,6 +683,10 @@ window.addEventListener("resize", updateMasonryLayout);
 /* =========================================
    CARD SELECTION
 ========================================= */
+
+function getVisibleCards() {
+    return [...gallery.querySelectorAll(".card")];
+}
 
 function updateSelection() {
     const elements = getVisibleCards();
@@ -887,8 +784,6 @@ function moveGallerySelection(direction) {
             block: "nearest",
             inline: "nearest"
         });
-    } else if (direction === "up") {
-        getActiveFilterButton().focus();
     }
 }
 
@@ -914,18 +809,14 @@ const nextButton = document.getElementById("viewerNext");
 
 let viewerOpen = false;
 let currentSlide = 0;
-
 let zoomed = false;
 
-/* =========================================
-   ZOOM LEVEL CONTROL
-   এই একটি সংখ্যা পরিবর্তন করলেই Zoom কমবে/বাড়বে।
+/* Zoom Level:
    2.5 = কম Zoom
    3.5 = বেশি Zoom
    4.0 = আরও বেশি Zoom
    5.0 = অনেক বেশি Zoom
-========================================= */
-
+*/
 let zoomScale = 3.5;
 
 let translateX = 0;
@@ -1006,9 +897,11 @@ function setZoomIcon() {
     if (zoomed) {
         icon.className = "fa-solid fa-magnifying-glass-minus";
         zoomButton.title = "Zoom Out";
+        zoomButton.setAttribute("aria-label", "Zoom Out");
     } else {
         icon.className = "fa-solid fa-magnifying-glass-plus";
         zoomButton.title = "Zoom In";
+        zoomButton.setAttribute("aria-label", "Zoom In");
     }
 }
 
@@ -1016,33 +909,35 @@ function toggleZoom() {
     if (!viewerOpen || !viewerImage.naturalWidth) return;
 
     if (!zoomed) {
+        /* প্রথম ক্লিক: Zoom In */
         zoomed = true;
         translateX = 0;
         translateY = 0;
 
-        /*
-           Zoom চালু হলে বর্তমান Focus সরিয়ে দেওয়া হয়।
-           এরপর Arrow শুধু ছবিকে সরাবে।
-        */
-        if (document.activeElement &&
-            viewer.contains(document.activeElement)) {
-            document.activeElement.blur();
-        }
-
-        viewerFocusElement = null;
-        viewerFocusArea = "image";
+        viewerFocusElement = zoomButton;
+        viewerFocusArea = "toolbar";
 
     } else {
+        /* দ্বিতীয় ক্লিক: Zoom Out */
         zoomed = false;
         translateX = 0;
         translateY = 0;
 
-        setViewerFocus(zoomButton, "toolbar");
+        viewerFocusElement = zoomButton;
+        viewerFocusArea = "toolbar";
     }
 
     setZoomIcon();
     clampImagePosition();
     applyImageTransform();
+
+    /*
+       গুরুত্বপূর্ণ:
+       Zoom In ও Zoom Out—দুই অবস্থাতেই
+       Zoom বাটনের Focus ধরে রাখা হবে।
+       এখানে blur() ব্যবহার করা হচ্ছে না।
+    */
+    zoomButton.focus();
 }
 
 function exitZoomMode() {
@@ -1055,8 +950,10 @@ function exitZoomMode() {
     setZoomIcon();
     applyImageTransform();
 
-    /* Zoom বন্ধ হলে আবার Toolbar Navigation চালু */
-    setViewerFocus(zoomButton, "toolbar");
+    viewerFocusElement = zoomButton;
+    viewerFocusArea = "toolbar";
+
+    zoomButton.focus();
 
     return true;
 }
@@ -1071,10 +968,6 @@ function panZoomedImage(direction) {
 
     const stage = getStageSize();
 
-    /*
-       স্ক্রিনের আকার অনুযায়ী Pan Step।
-       ছোট স্ক্রিনেও কমপক্ষে 70px সরবে।
-    */
     const stepX = Math.max(70, stage.width * 0.15);
     const stepY = Math.max(70, stage.height * 0.15);
 
@@ -1462,12 +1355,18 @@ function handleViewerDirection(direction) {
 
     /*
        ZOOM MODE:
-       Arrow শুধু ছবির অবস্থান পরিবর্তন করবে।
-       অন্য কোনো Focus Navigation হবে না।
+       চারটি Arrow শুধু ছবির অবস্থান পরিবর্তন করবে।
+       কোনো Button Focus পরিবর্তন হবে না।
     */
 
     if (zoomed) {
         panZoomedImage(direction);
+
+        /* জুম বাটনের Focus ধরে রাখা */
+        if (document.activeElement !== zoomButton) {
+            zoomButton.focus();
+        }
+
         return;
     }
 
@@ -1613,13 +1512,31 @@ document.addEventListener("keydown", function(event) {
         if (okKey) {
             const active = document.activeElement;
 
+            /*
+               Zoom অবস্থায় শুধু Zoom Button-এর OK কাজ করবে।
+               অন্য কোনো Viewer Button চালু হবে না।
+            */
+            if (zoomed) {
+                event.preventDefault();
+                event.stopPropagation();
+                event.stopImmediatePropagation();
+
+                if (active === zoomButton) {
+                    toggleZoom();
+                } else {
+                    zoomButton.focus();
+                }
+
+                return;
+            }
+
             const isViewerButton =
                 getToolbarButtons().includes(active) ||
                 active === prevButton ||
                 active === nextButton ||
                 active.classList?.contains("viewer-thumb");
 
-            if (isViewerButton && !zoomed) {
+            if (isViewerButton) {
                 event.preventDefault();
                 event.stopPropagation();
                 event.stopImmediatePropagation();
@@ -1630,61 +1547,6 @@ document.addEventListener("keydown", function(event) {
         }
 
         return;
-    }
-
-    /* GALLERY FILTER BUTTON NAVIGATION */
-
-    const activeFilter = filterButtons.indexOf(document.activeElement);
-
-    if (activeFilter !== -1) {
-
-        if (direction) {
-            event.preventDefault();
-            event.stopImmediatePropagation();
-
-            if (direction === "left" || direction === "right") {
-                let next = activeFilter;
-
-                if (direction === "right") {
-                    next = Math.min(activeFilter + 1, filterButtons.length - 1);
-                } else {
-                    next = Math.max(activeFilter - 1, 0);
-                }
-
-                filterButtons[next].focus();
-                return;
-            }
-
-            if (direction === "down") {
-                const cards = getVisibleCards();
-
-                if (cards.length) {
-                    selectedIndex = 0;
-                    updateSelection();
-
-                    cards[0].scrollIntoView({
-                        behavior: "smooth",
-                        block: "nearest"
-                    });
-
-                    cards[0].focus();
-                }
-
-                return;
-            }
-
-            return;
-        }
-
-        if (okKey) {
-            event.preventDefault();
-            event.stopImmediatePropagation();
-
-            document.activeElement.click();
-            return;
-        }
-
-        if (backKey) return;
     }
 
     /* GALLERY GRID */
@@ -1735,7 +1597,6 @@ function renderGallery() {
         card.className = "card";
         card.href = item.src;
         card.dataset.index = index;
-        card.dataset.orientation = "unknown";
         card.setAttribute("tabindex", "-1");
 
         const img = document.createElement("img");
@@ -1746,26 +1607,16 @@ function renderGallery() {
         img.decoding = "async";
 
         img.addEventListener("load", function() {
-            const orientation = getImageOrientation(
-                img.naturalWidth,
-                img.naturalHeight
-            );
-
-            card.dataset.orientation = orientation;
-            item.orientation = orientation;
-
+            /*
+               ছবির আসল অনুপাত অনুযায়ী স্বাভাবিক উচ্চতা।
+               কোনো নির্দিষ্ট Landscape/Portrait/Square
+               মাপ জোর করে বসানো হচ্ছে না।
+            */
+            img.style.height = "auto";
             updateMasonryLayout();
-
-            /* ছবি লোড হওয়ার পরে সক্রিয় Preset পুনরায় প্রয়োগ */
-            if (activeFilter !== "all") {
-                card.hidden = orientation !== activeFilter;
-                updateSelection();
-                updateMasonryLayout();
-            }
         });
 
         img.addEventListener("error", function() {
-            card.dataset.orientation = "unknown";
             updateMasonryLayout();
         });
 
