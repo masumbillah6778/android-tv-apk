@@ -1,0 +1,1247 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Google TV Piano Images Gallery">
+<title>Piano Images Gallery</title>
+
+<style>
+@import url('https://masumbillah6778.github.io/css/android-tv.css');
+@import url('https://masumbillah6778.github.io/fonts/bangla/bangla-custom-font.css');
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.css">
+
+<style>
+.dashboard {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 15px;
+}
+
+.dashboard > header {
+    flex-shrink: 0;
+}
+
+.gallery-frame {
+    width: 100%;
+    height: 600px;
+    max-height: calc(100vh - 125px);
+    min-height: 260px;
+    margin: auto;
+    padding: 8px;
+    border: 2px solid red;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+    background: #050505;
+}
+
+.gallery-frame .main-content {
+    width: 100%;
+    height: 100%;
+}
+
+.gallery-frame .main-content main {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 5px;
+    overflow: hidden;
+    background-image: url("https://masumbillah6778.github.io/images/stone-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    border: 2px solid blue;
+}
+
+.gallery-frame .container {
+    width: 100%;
+    height: 100%;
+}
+
+.gallery-frame .content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid red;
+}
+
+.gallery-frame .heading {
+    flex-shrink: 0;
+    background: rgba(0,0,0,.8);
+    border-bottom: 4px solid red;
+    color: red;
+    padding: 5px;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+    animation: galleryHeadingColor 6s linear infinite;
+}
+
+@keyframes galleryHeadingColor {
+    0% { color: green; }
+    20% { color: red; }
+    40% { color: yellow; }
+    60% { color: blue; }
+    80% { color: magenta; }
+    100% { color: gold; }
+}
+
+.gallery-frame .main-slide-box {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    margin: 0;
+    padding: 5px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 4px solid yellow;
+    scrollbar-width: thin;
+    scrollbar-color: red #111;
+}
+
+.gallery-frame .slide-box {
+    width: 100%;
+    min-height: 100%;
+}
+
+#imageGallery {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    grid-auto-flow: row;
+    grid-auto-rows: 8px;
+    column-gap: 12px;
+    row-gap: 10px;
+    align-items: start;
+    border: 2px solid green;
+    padding: 0 !important;
+    margin: 0;
+}
+
+#imageGallery .card {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #111;
+    text-decoration: none;
+    box-shadow: 2px 2px 5px red,-2px -2px 5px green;
+    outline: none;
+}
+
+#imageGallery .card-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    min-height: 1px;
+    object-fit: contain;
+}
+
+#imageGallery .card.selected {
+    outline: 4px solid #00e5ff !important;
+    outline-offset: -4px;
+    box-shadow: 0 0 0 3px #00e5ff,0 0 18px #00e5ff,0 0 28px rgba(0,229,255,.8) !important;
+    transform: scale(1.035);
+    z-index: 5;
+}
+
+#imageGallery .card.selected::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 3px solid #00e5ff;
+    box-shadow: inset 0 0 15px rgba(0,229,255,.7);
+    pointer-events: none;
+    border-radius: 8px;
+}
+
+.fancybox-container .fancybox-button:focus,
+.fancybox-container .fancybox-button:focus-visible,
+.fancybox-container .fancybox-thumbs__list a:focus,
+.fancybox-container .fancybox-thumbs__list a:focus-visible {
+    outline: 4px solid #00e5ff !important;
+    outline-offset: 3px;
+    box-shadow: 0 0 12px #00e5ff !important;
+}
+
+@media (min-width:601px) and (max-width:1024px) {
+    #imageGallery {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        column-gap: 10px;
+    }
+}
+
+@media (max-width:600px) {
+    .dashboard {
+        padding: 14px 12px 60px;
+    }
+
+    .gallery-frame {
+        height: 600px;
+        max-height: calc(100vh - 115px);
+        padding: 5px;
+    }
+
+    #imageGallery {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        column-gap: 8px;
+        row-gap: 10px;
+    }
+}
+
+@media (min-width:1200px) {
+    .gallery-frame {
+        height: 82vh;
+    }
+
+    .gallery-frame .main-slide-box {
+        padding: 8px;
+    }
+
+    .fancybox-toolbar .fancybox-button {
+        width: 52px;
+        height: 52px;
+    }
+
+    .fancybox-navigation .fancybox-button {
+        width: 60px;
+        height: 80px;
+    }
+
+    .fancybox-caption {
+        font-size: 22px;
+        padding: 20px;
+    }
+}
+
+#settingsModal {
+    display: none;
+}
+
+#settingsModal.show {
+    display: flex;
+}
+
+#settingsModal .modal {
+    max-width: 420px;
+}
+
+.settings-info {
+    color: #dce6ff;
+    text-align: center;
+    line-height: 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard" id="dashboard" tabindex="0">
+
+    <header>
+        <div class="header-left">
+            <div class="home-icon">⌂</div>
+            <div>
+                <div class="brand">Google TV™</div>
+                <div class="subtitle">স্মার্ট তথ্য ব্যবস্থাপনা অ্যাপ</div>
+            </div>
+        </div>
+
+        <div class="header-center">সকল ছবির অ্যালবাম</div>
+
+        <div class="header-right">
+            <div class="wifi-box">
+                <svg id="wifiIcon" viewBox="0 0 24 24">
+                    <path id="wifiPath"
+                        d="M2 8.5C7.5 3.8 16.5 3.8 22 8.5M5 12c3.9-3.3 10.1-3.3 14 0M8.5 15.5c2-1.7 5-1.7 7 0M12 19h.01"
+                        fill="none"
+                        stroke="#45e68a"
+                        stroke-width="2"
+                        stroke-linecap="round"/>
+                </svg>
+                <span id="wifiText">অনলাইন</span>
+            </div>
+
+            <div class="clock" id="clock"></div>
+
+            <button class="settings-btn" id="settingsBtn" type="button" title="সেটিংস">⚙</button>
+        </div>
+    </header>
+
+    <main class="card-grid gallery-frame" id="galleryFrame">
+        <div class="main-content">
+            <main>
+                <div class="container">
+                    <section class="content">
+                        <div class="heading">পিয়ানো ফটো গ্যালারি</div>
+
+                        <div class="main-slide-box" id="scrollbar">
+                            <div class="slide-box">
+                                <div class="image-box" id="imageGallery"></div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </main>
+</div>
+
+<div class="wave"></div>
+
+<div class="modal-overlay" id="settingsModal">
+    <div class="modal">
+        <button class="modal-close" id="settingsClose" type="button">×</button>
+        <h2>⚙ সেটিংস</h2>
+        <div class="settings-info">
+            <p>Google TV™</p>
+            <p>পিয়ানো ফটো গ্যালারি</p>
+            <p id="settingsWifi">Wi-Fi: অনলাইন</p>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js"></script>
+
+<script>
+/* =========================================
+   DASHBOARD CLOCK
+========================================= */
+
+function updateClock() {
+    const clock = document.getElementById("clock");
+    if (!clock) return;
+
+    clock.textContent = new Intl.DateTimeFormat("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+    }).format(new Date());
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+
+/* =========================================
+   WIFI STATUS
+========================================= */
+
+function updateWifiStatus() {
+    const online = navigator.onLine;
+    const text = document.getElementById("wifiText");
+    const path = document.getElementById("wifiPath");
+    const settings = document.getElementById("settingsWifi");
+
+    if (text) text.textContent = online ? "অনলাইন" : "অফলাইন";
+    if (settings) settings.textContent = "Wi-Fi: " + (online ? "অনলাইন" : "অফলাইন");
+    if (path) path.setAttribute("stroke", online ? "#45e68a" : "#ff3333");
+}
+
+window.addEventListener("online", updateWifiStatus);
+window.addEventListener("offline", updateWifiStatus);
+updateWifiStatus();
+
+
+/* =========================================
+   SETTINGS MODAL
+========================================= */
+
+const settingsModal = document.getElementById("settingsModal");
+
+function openSettings() {
+    settingsModal.classList.add("show");
+    document.getElementById("settingsClose").focus();
+}
+
+function closeSettings() {
+    settingsModal.classList.remove("show");
+    document.getElementById("settingsBtn").focus();
+}
+
+document.getElementById("settingsBtn").addEventListener("click", openSettings);
+document.getElementById("settingsClose").addEventListener("click", closeSettings);
+
+settingsModal.addEventListener("click", function(event) {
+    if (event.target === settingsModal) closeSettings();
+});
+
+
+/* =========================================
+   ORIGINAL GALLERY IMAGE DATA
+========================================= */
+
+const galleryImages = [
+    {
+        src: "https://github.com/masumbillah6778bd/family-photos/raw/main/tania3.jpg",
+        thumb: "https://github.com/masumbillah6778bd/family-photos/raw/main/tania3.jpg",
+        alt: "Image",
+        caption: "Images Caption 1"
+    },
+    {
+        src: "https://github.com/masumbillah6778bd/family-photos/raw/main/tania3.jpg",
+        thumb: "https://github.com/masumbillah6778bd/family-photos/raw/main/tania3.jpg",
+        alt: "Image",
+        caption: "Images Caption 2"
+    },
+    {
+        src: "YOUR_IMAGE_URL_HERE",
+        thumb: "YOUR_IMAGE_URL_HERE",
+        alt: "Image Gallery",
+        caption: "Images Caption 3"
+    }
+];
+
+
+/* =========================================
+   GALLERY ELEMENTS
+========================================= */
+
+const gallery = document.getElementById("imageGallery");
+
+let selectedIndex = 0;
+let viewerSelectedElement = null;
+
+/* টুলবার থেকে নিচে ফিরলে কোন অ্যারোতে যাবে */
+let viewerReturnElement = null;
+
+
+/* =========================================
+   MASONRY LAYOUT
+========================================= */
+
+function updateMasonryLayout() {
+    if (!gallery) return;
+
+    const width = window.innerWidth;
+    const columns = width <= 600 ? 2 : (width <= 1024 ? 3 : 5);
+    const columnGap = width <= 600 ? 8 : (width >= 1200 ? 12 : 10);
+
+    gallery.style.gridTemplateColumns = `repeat(${columns}, minmax(0, 1fr))`;
+    gallery.style.columnGap = columnGap + "px";
+
+    const rowHeight = 8;
+    const rowGap = 10;
+
+    gallery.querySelectorAll(".card").forEach(card => {
+        const img = card.querySelector(".card-image");
+        if (!img) return;
+
+        card.style.gridRowEnd = "auto";
+
+        if (!img.complete || !img.naturalWidth) return;
+
+        const imageHeight = img.getBoundingClientRect().height;
+        const span = Math.max(1, Math.ceil((imageHeight + rowGap) / (rowHeight + rowGap)));
+
+        card.style.gridRowEnd = `span ${span}`;
+    });
+}
+
+window.addEventListener("resize", updateMasonryLayout);
+
+
+/* =========================================
+   RENDER GALLERY
+========================================= */
+
+function renderGallery() {
+    gallery.innerHTML = "";
+
+    galleryImages.forEach((item, index) => {
+        const card = document.createElement("a");
+
+        card.className = "card";
+        card.href = item.src;
+        card.dataset.index = index;
+        card.dataset.fancybox = "gallery";
+        card.dataset.caption = item.caption || "";
+        card.setAttribute("tabindex", "-1");
+
+        const img = document.createElement("img");
+        img.className = "card-image";
+        img.src = item.thumb || item.src;
+        img.alt = item.alt || "Image";
+        img.loading = "lazy";
+        img.decoding = "async";
+
+        img.addEventListener("load", updateMasonryLayout);
+        img.addEventListener("error", updateMasonryLayout);
+
+        card.appendChild(img);
+
+        card.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            selectedIndex = index;
+            updateSelection();
+
+            viewerSelectedElement = null;
+            viewerReturnElement = null;
+
+            $.fancybox.open(
+                galleryImages.map(image => ({
+                    src: image.src,
+                    opts: {
+                        caption: image.caption || "",
+                        thumb: image.thumb || image.src
+                    }
+                })),
+                {
+                    loop: true,
+                    buttons: ["zoom", "slideShow", "thumbs", "close"],
+                    toolbar: true,
+                    infobar: true,
+                    smallBtn: false,
+                    arrows: true,
+                    keyboard: true,
+                    protect: false,
+                    animationEffect: "zoom",
+                    transitionEffect: "fade",
+                    transitionDuration: 300,
+                    idleTime: false,
+
+                    thumbs: {
+                        autoStart: false,
+                        hideOnClose: true
+                    },
+
+                    afterShow: function(instance) {
+                        prepareViewerRemote(instance);
+                    },
+
+                    afterClose: function() {
+                        viewerSelectedElement = null;
+                        viewerReturnElement = null;
+                        updateSelection();
+                    }
+                },
+                index
+            );
+        });
+
+        gallery.appendChild(card);
+    });
+
+    updateSelection();
+    requestAnimationFrame(updateMasonryLayout);
+}
+
+
+/* =========================================
+   CARD SELECTION
+========================================= */
+
+function updateSelection() {
+    const elements = [...document.querySelectorAll("#imageGallery .card")];
+
+    elements.forEach((element, index) => {
+        element.classList.toggle("selected", index === selectedIndex);
+        element.setAttribute("tabindex", index === selectedIndex ? "0" : "-1");
+    });
+}
+
+
+function getCardCenter(element) {
+    const rect = element.getBoundingClientRect();
+
+    return {
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2
+    };
+}
+
+
+function findNextCard(direction, elements, currentIndex) {
+    if (!elements.length) return -1;
+
+    const current = elements[currentIndex];
+    if (!current) return -1;
+
+    const center = getCardCenter(current);
+    let bestIndex = -1;
+    let bestScore = Infinity;
+
+    elements.forEach((element, index) => {
+        if (index === currentIndex) return;
+
+        const position = getCardCenter(element);
+        const dx = position.x - center.x;
+        const dy = position.y - center.y;
+
+        let primary;
+        let secondary;
+
+        if (direction === "right") {
+            if (dx <= 5) return;
+            primary = dx;
+            secondary = Math.abs(dy);
+        } else if (direction === "left") {
+            if (dx >= -5) return;
+            primary = -dx;
+            secondary = Math.abs(dy);
+        } else if (direction === "down") {
+            if (dy <= 5) return;
+            primary = dy;
+            secondary = Math.abs(dx);
+        } else if (direction === "up") {
+            if (dy >= -5) return;
+            primary = -dy;
+            secondary = Math.abs(dx);
+        }
+
+        const score = primary * 10 + secondary;
+
+        if (score < bestScore) {
+            bestScore = score;
+            bestIndex = index;
+        }
+    });
+
+    return bestIndex;
+}
+
+
+function moveGallerySelection(direction) {
+    const elements = [...document.querySelectorAll("#imageGallery .card")];
+    if (!elements.length) return;
+
+    if (selectedIndex === -1) {
+        selectedIndex = 0;
+        updateSelection();
+    }
+
+    const next = findNextCard(direction, elements, selectedIndex);
+
+    if (next !== -1) {
+        selectedIndex = next;
+        updateSelection();
+
+        elements[next].scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+            inline: "nearest"
+        });
+    }
+}
+
+
+/* =========================================
+   FANCYBOX REMOTE CONTROL
+========================================= */
+
+function getVisibleElements(selector) {
+    return [...document.querySelectorAll(selector)].filter(element => {
+        const style = window.getComputedStyle(element);
+        const rect = element.getBoundingClientRect();
+
+        return style.display !== "none" &&
+            style.visibility !== "hidden" &&
+            rect.width > 0 &&
+            rect.height > 0 &&
+            !element.disabled;
+    });
+}
+
+
+function getViewerControls() {
+    const selectors = [
+        ".fancybox-toolbar .fancybox-button",
+        ".fancybox-navigation .fancybox-button--arrow_left",
+        ".fancybox-navigation .fancybox-button--arrow_right",
+        ".fancybox-thumbs__list a"
+    ];
+
+    return getVisibleElements(selectors.join(","));
+}
+
+
+function getNavigationArrows() {
+    return {
+        left: getVisibleElements(
+            ".fancybox-navigation .fancybox-button--arrow_left"
+        )[0] || null,
+
+        right: getVisibleElements(
+            ".fancybox-navigation .fancybox-button--arrow_right"
+        )[0] || null
+    };
+}
+
+
+function getToolbarButtons() {
+    return getVisibleElements(
+        ".fancybox-toolbar .fancybox-button"
+    );
+}
+
+
+/* নির্দিষ্ট বাটনে ফোকাস */
+function setViewerFocus(element) {
+    if (!element) return false;
+
+    viewerSelectedElement = element;
+
+    element.setAttribute("tabindex", "0");
+    element.focus();
+
+    return true;
+}
+
+
+/* বাম বা ডান অ্যারোতে ফোকাস */
+function focusNavigationArrow(direction) {
+    const arrows = getNavigationArrows();
+
+    const target = direction === "left"
+        ? arrows.left
+        : arrows.right;
+
+    if (!target) return false;
+
+    viewerReturnElement = target;
+
+    return setViewerFocus(target);
+}
+
+
+/* টুলবারের প্রথম বাটনে ফোকাস */
+function focusViewerToolbar() {
+    const buttons = getToolbarButtons();
+
+    if (!buttons.length) return false;
+
+    return setViewerFocus(buttons[0]);
+}
+
+
+/* টুলবারের আগে নির্বাচিত অ্যারোতে ফিরে যাবে */
+function returnToViewerArrow() {
+    const arrows = getNavigationArrows();
+
+    if (
+        viewerReturnElement &&
+        document.contains(viewerReturnElement) &&
+        (viewerReturnElement === arrows.left ||
+         viewerReturnElement === arrows.right)
+    ) {
+        return setViewerFocus(viewerReturnElement);
+    }
+
+    if (viewerSelectedElement === arrows.left) {
+        return focusNavigationArrow("left");
+    }
+
+    return focusNavigationArrow("right");
+}
+
+
+/* থাম্বনেইলে ফোকাস */
+function focusViewerThumb() {
+    const thumb = getVisibleElements(
+        ".fancybox-thumbs__list a"
+    )[0];
+
+    if (!thumb) return false;
+
+    return setViewerFocus(thumb);
+}
+
+
+/* =========================================
+   VIEWER FOCUS PRESERVATION
+========================================= */
+
+function prepareViewerRemote(instance) {
+    if (!instance) return;
+
+    const controls = getViewerControls();
+
+    controls.forEach(element => {
+        element.setAttribute("tabindex", "0");
+    });
+
+    /* আগের ফোকাস করা বাটন থাকলে সেটি ধরে রাখবে */
+    if (
+        viewerSelectedElement &&
+        document.contains(viewerSelectedElement) &&
+        controls.includes(viewerSelectedElement)
+    ) {
+        if (
+            viewerSelectedElement.classList.contains(
+                "fancybox-button--arrow_left"
+            ) ||
+            viewerSelectedElement.classList.contains(
+                "fancybox-button--arrow_right"
+            )
+        ) {
+            viewerReturnElement = viewerSelectedElement;
+        }
+
+        viewerSelectedElement.focus();
+        return;
+    }
+
+    /* প্রথমবার ভিউ খুললে Right Arrow সিলেক্ট */
+    focusNavigationArrow("right");
+}
+
+
+/* =========================================
+   TOOLBAR LEFT / RIGHT NAVIGATION
+========================================= */
+
+function moveToolbarSelection(direction) {
+    const buttons = getToolbarButtons();
+
+    if (!buttons.length) return;
+
+    let currentIndex = buttons.indexOf(document.activeElement);
+
+    if (currentIndex === -1) {
+        currentIndex = buttons.indexOf(viewerSelectedElement);
+    }
+
+    if (currentIndex === -1) currentIndex = 0;
+
+    let nextIndex = currentIndex;
+
+    if (direction === "right") {
+        nextIndex = Math.min(currentIndex + 1, buttons.length - 1);
+    } else if (direction === "left") {
+        nextIndex = Math.max(currentIndex - 1, 0);
+    }
+
+    setViewerFocus(buttons[nextIndex]);
+}
+
+
+/* =========================================
+   NAVIGATION ARROW LEFT / RIGHT
+========================================= */
+
+function moveNavigationArrow(direction) {
+    const arrows = getNavigationArrows();
+
+    if (!arrows.left || !arrows.right) return;
+
+    const active = document.activeElement;
+
+    if (direction === "left") {
+        if (active === arrows.right) {
+            focusNavigationArrow("left");
+        }
+    }
+
+    if (direction === "right") {
+        if (active === arrows.left) {
+            focusNavigationArrow("right");
+        }
+    }
+}
+
+
+/* =========================================
+   THUMBNAIL SELECTION
+========================================= */
+
+function moveThumbSelection(direction) {
+    const thumbs = getVisibleElements(
+        ".fancybox-thumbs__list a"
+    );
+
+    if (!thumbs.length) return;
+
+    let currentIndex = thumbs.indexOf(document.activeElement);
+
+    if (currentIndex === -1) currentIndex = 0;
+
+    let nextIndex = currentIndex;
+
+    if (direction === "left") {
+        nextIndex = Math.max(0, currentIndex - 1);
+    } else if (direction === "right") {
+        nextIndex = Math.min(thumbs.length - 1, currentIndex + 1);
+    }
+
+    setViewerFocus(thumbs[nextIndex]);
+}
+
+
+/* =========================================
+   ZOOMED IMAGE REMOTE PAN
+========================================= */
+
+function panZoomedImage(direction, instance) {
+    if (!instance || !instance.current) return false;
+
+    const current = instance.current;
+
+    if (
+        current.type !== "image" ||
+        !current.isLoaded ||
+        current.hasError ||
+        !current.$content ||
+        !current.$slide
+    ) return false;
+
+    const $content = current.$content;
+    const fit = instance.getFitPos(current);
+    const position = $.fancybox.getTranslate($content);
+
+    if (!fit || !position || !position.width || !position.height) return false;
+
+    const isZoomed =
+        position.width > fit.width + 1 ||
+        position.height > fit.height + 1;
+
+    if (!isZoomed) return false;
+
+    const step = 65;
+    let left = position.left;
+    let top = position.top;
+
+    if (direction === "left") left += step;
+    if (direction === "right") left -= step;
+    if (direction === "up") top += step;
+    if (direction === "down") top -= step;
+
+    const minLeft = fit.left + fit.width - position.width;
+    const maxLeft = fit.left;
+    const minTop = fit.top + fit.height - position.height;
+    const maxTop = fit.top;
+
+    left = position.width > fit.width + 1
+        ? Math.max(minLeft, Math.min(maxLeft, left))
+        : fit.left;
+
+    top = position.height > fit.height + 1
+        ? Math.max(minTop, Math.min(maxTop, top))
+        : fit.top;
+
+    $.fancybox.stop($content);
+
+    $.fancybox.setTranslate($content, {
+        top,
+        left,
+        width: position.width,
+        height: position.height,
+        scaleX: position.scaleX,
+        scaleY: position.scaleY
+    });
+
+    return true;
+}
+
+
+/* =========================================
+   ANDROID TV / GOOGLE TV REMOTE KEYS
+========================================= */
+
+document.addEventListener("keydown", function(event) {
+    const key = event.key;
+    const code = event.keyCode;
+
+    const backKey = (
+        key === "Escape" ||
+        key === "Backspace" ||
+        key === "BrowserBack" ||
+        key === "GoBack" ||
+        code === 4 ||
+        code === 10009
+    );
+
+    const instance =
+        typeof $ !== "undefined" &&
+        $.fancybox &&
+        $.fancybox.getInstance
+            ? $.fancybox.getInstance()
+            : null;
+
+
+    /* SETTINGS MODAL */
+    if (settingsModal.classList.contains("show")) {
+        if (backKey) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            closeSettings();
+        }
+        return;
+    }
+
+
+    /* =====================================
+       FANCYBOX OPEN
+    ===================================== */
+
+    if (instance) {
+        if (backKey) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            instance.close();
+            return;
+        }
+
+        const active = document.activeElement;
+
+        const inToolbar = !!(
+            active && active.closest(".fancybox-toolbar")
+        );
+
+        const inNavigation = !!(
+            active && active.closest(".fancybox-navigation")
+        );
+
+        const inThumbs = !!(
+            active && active.closest(".fancybox-thumbs")
+        );
+
+        const isViewerControl =
+            inToolbar || inNavigation || inThumbs;
+
+
+        /* =================================
+           ARROW KEY NAVIGATION
+        ================================= */
+
+        if (
+            key === "ArrowRight" ||
+            key === "ArrowLeft" ||
+            key === "ArrowUp" ||
+            key === "ArrowDown"
+        ) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+
+            const direction = key.replace("Arrow", "").toLowerCase();
+
+
+            /* ---------------------------------
+               TOOLBAR FOCUS
+            --------------------------------- */
+
+            if (inToolbar) {
+
+                /* টুলবারের বাটনগুলোর মধ্যে Left / Right */
+                if (key === "ArrowRight") {
+                    moveToolbarSelection("right");
+                    return;
+                }
+
+                if (key === "ArrowLeft") {
+                    moveToolbarSelection("left");
+                    return;
+                }
+
+                /* Bottom চাপলে আগের Arrow-তে ফিরে যাবে */
+                if (key === "ArrowDown") {
+                    returnToViewerArrow();
+                    return;
+                }
+
+                return;
+            }
+
+
+            /* ---------------------------------
+               IMAGE NAVIGATION ARROWS
+            --------------------------------- */
+
+            if (inNavigation) {
+
+                /* Left / Right দিয়ে অ্যারো সিলেকশন */
+                if (key === "ArrowLeft") {
+                    moveNavigationArrow("left");
+                    return;
+                }
+
+                if (key === "ArrowRight") {
+                    moveNavigationArrow("right");
+                    return;
+                }
+
+                /* Top চাপলে Toolbar-এর প্রথম বাটন */
+                if (key === "ArrowUp") {
+                    focusViewerToolbar();
+                    return;
+                }
+
+                /* Down চাপলে Thumbnail */
+                if (key === "ArrowDown") {
+                    focusViewerThumb();
+                    return;
+                }
+
+                return;
+            }
+
+
+            /* ---------------------------------
+               THUMBNAIL FOCUS
+            --------------------------------- */
+
+            if (inThumbs) {
+
+                if (key === "ArrowLeft") {
+                    moveThumbSelection("left");
+                    return;
+                }
+
+                if (key === "ArrowRight") {
+                    moveThumbSelection("right");
+                    return;
+                }
+
+                if (key === "ArrowUp") {
+                    focusViewerToolbar();
+                    return;
+                }
+
+                return;
+            }
+
+
+            /* ---------------------------------
+               IMAGE ITSELF HAS FOCUS
+            --------------------------------- */
+
+            if (!isViewerControl) {
+
+                /* Zoom করা থাকলে ছবির প্যান */
+                if (panZoomedImage(direction, instance)) return;
+
+                /* Left চাপলে বাম অ্যারো সিলেক্ট */
+                if (key === "ArrowLeft") {
+                    focusNavigationArrow("left");
+                    return;
+                }
+
+                /* Right চাপলে ডান অ্যারো সিলেক্ট */
+                if (key === "ArrowRight") {
+                    focusNavigationArrow("right");
+                    return;
+                }
+
+                /* Top চাপলে Toolbar-এর প্রথম বাটন */
+                if (key === "ArrowUp") {
+                    focusViewerToolbar();
+                    return;
+                }
+
+                /* Down চাপলে Thumbnail */
+                if (key === "ArrowDown") {
+                    focusViewerThumb();
+                    return;
+                }
+            }
+
+            return;
+        }
+
+
+        /* =================================
+           OK / ENTER
+        ================================= */
+
+        if (
+            key === "Enter" ||
+            key === " " ||
+            code === 13 ||
+            code === 23
+        ) {
+            if (isViewerControl) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+
+                active.click();
+            }
+        }
+
+        return;
+    }
+
+
+    /* =====================================
+       GALLERY GRID
+    ===================================== */
+
+    if (backKey) return;
+
+    if (key === "ArrowRight") {
+        event.preventDefault();
+        moveGallerySelection("right");
+        return;
+    }
+
+    if (key === "ArrowLeft") {
+        event.preventDefault();
+        moveGallerySelection("left");
+        return;
+    }
+
+    if (key === "ArrowDown") {
+        event.preventDefault();
+        moveGallerySelection("down");
+        return;
+    }
+
+    if (key === "ArrowUp") {
+        event.preventDefault();
+        moveGallerySelection("up");
+        return;
+    }
+
+
+    /* =====================================
+       OK / ENTER
+    ===================================== */
+
+    if (
+        key === "Enter" ||
+        key === " " ||
+        code === 13 ||
+        code === 23
+    ) {
+        event.preventDefault();
+
+        const cards = document.querySelectorAll("#imageGallery .card");
+
+        if (selectedIndex === -1 && cards.length) {
+            selectedIndex = 0;
+            updateSelection();
+        }
+
+        if (cards[selectedIndex]) {
+            cards[selectedIndex].click();
+        }
+    }
+
+}, true);
+
+
+/* =========================================
+   INITIALIZE
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function() {
+    renderGallery();
+    updateClock();
+    updateWifiStatus();
+});
+</script>
+
+</body>
+</html>
