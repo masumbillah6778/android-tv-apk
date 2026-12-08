@@ -18,8 +18,8 @@ const STORAGE_PREFIX = "google-tv-app:" + APP_ID + ":";
 const defaultCards = [
 
     {
-        title:"আকাশ মাহমুদ",
-        subtitle:"বাছাইকৃত গান",
+        title:"ইউটিউব ভিডিও",
+        subtitle:"ইউটিউব",
         icon:"https://masumbillah6778.github.io/images/music-cover-photo/akash-mahmud.jpg",
         color:"blue",
         url:"https://masumbillah6778.github.io/android-tv-apk/card/music-album/akash-mahmud-music-player.html",
@@ -27,8 +27,8 @@ const defaultCards = [
     },
 
     {
-        title:"আমার দিন গুলো",
-        subtitle:"হাবিব ওয়াহিদ",
+        title:"ফেসবুক ভিডিও",
+        subtitle:"ফেসবুক",
         icon:"https://masumbillah6778.github.io/images/music-cover-photo/habib-ohid.jpg",
         color:"royal",
         url:"https://masumbillah6778.github.io/android-tv-apk/card/music-lyric/amar-din-gulo-sob.html",
@@ -36,12 +36,30 @@ const defaultCards = [
     },
 
     {
-        title:"ব্যাক",
-        subtitle:"(ডাউনলোড/আপলোড)",
+        title:"টিকটক ভিডিও",
+        subtitle:"টিকটক",
         icon:"☁️",
         color:"teal",
         url:"#",
         password:"1234"
+    },
+
+    {
+        title:"MP4 ভিডিও",
+        subtitle:"MP4",
+        icon:"https://masumbillah6778.github.io/images/music-cover-photo/habib-ohid.jpg",
+        color:"royal",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/music-lyric/amar-din-gulo-sob.html",
+        password:""
+    },
+
+    {
+        title:"ওয়েবসাইট ভিডিও",
+        subtitle:"ওয়েবসাইট",
+        icon:"https://masumbillah6778.github.io/images/music-cover-photo/habib-ohid.jpg",
+        color:"royal",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/music-lyric/amar-din-gulo-sob.html",
+        password:""
     }
 
 ];
