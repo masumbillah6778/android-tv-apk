@@ -4,7 +4,6 @@
 
 const videos = window.videos;
 
-
 /* =====================================
    ELEMENTS
 ===================================== */
@@ -163,6 +162,7 @@ window.onYouTubeIframeAPIReady = function() {
                     playBtn.textContent = "Ⅱ";
                     playBtn.setAttribute("aria-label", "পজ");
 
+                    updateEqualizer(true);
                     scheduleOverlayHide();
                 }
 
@@ -173,10 +173,15 @@ window.onYouTubeIframeAPIReady = function() {
 
                     cancelOverlayHide();
 
+                    updateEqualizer(false);
                     showOverlay();
 
                     playBtn.textContent = "▶";
                     playBtn.setAttribute("aria-label", "প্লে");
+                }
+
+                if (event.data === YT.PlayerState.BUFFERING) {
+                    updateEqualizer(false);
                 }
 
                 if (
@@ -269,6 +274,17 @@ function renderVideos() {
         icon.textContent = "▶";
 
         thumbWrap.appendChild(thumbnail);
+
+        /* Transparent equalizer graphic over the thumbnail */
+        const equalizer = document.createElement("div");
+        equalizer.className = "audio-equalizer";
+        equalizer.setAttribute("aria-hidden", "true");
+
+        for (let bar = 0; bar < 5; bar++) {
+            equalizer.appendChild(document.createElement("span"));
+        }
+
+        thumbWrap.appendChild(equalizer);
         thumbWrap.appendChild(icon);
 
         const info = document.createElement("div");
@@ -314,6 +330,19 @@ function updateCardFocus() {
 
     cards.forEach((card, index) => {
         card.classList.toggle("active", index === selectedCard);
+    });
+}
+
+/* Show the equalizer only on the currently playing song card */
+function updateEqualizer(isPlaying) {
+
+    const cards = document.querySelectorAll(".video-card");
+
+    cards.forEach((card, index) => {
+        card.classList.toggle(
+            "playing",
+            isPlaying && index === currentVideo
+        );
     });
 }
 
@@ -363,6 +392,8 @@ function playVideo(index, focusAfter = null, reveal = true) {
     }
 
     hideMessage();
+
+    updateEqualizer(false);
 
     currentVideo = index;
     selectedCard = index;
