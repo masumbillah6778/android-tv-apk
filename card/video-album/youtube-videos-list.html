@@ -255,6 +255,63 @@ html, body {
     display: block;
 }
 
+/* Transparent PNG-style equalizer overlay */
+.audio-equalizer {
+    position: absolute;
+    left: 50%;
+    bottom: 5px;
+    transform: translateX(-50%);
+    height: 25px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: rgba(0,0,0,.28);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.audio-equalizer span {
+    display: block;
+    width: 4px;
+    height: 5px;
+    border-radius: 3px;
+    background: #ffdf00;
+    box-shadow: 0 0 5px rgba(255,223,0,.8);
+    transform-origin: bottom;
+}
+
+.video-card.playing .audio-equalizer {
+    opacity: 1;
+}
+
+.video-card.playing .audio-equalizer span {
+    animation: equalizerBounce .65s ease-in-out infinite alternate;
+}
+
+.video-card.playing .audio-equalizer span:nth-child(2) { animation-delay: -.2s; }
+.video-card.playing .audio-equalizer span:nth-child(3) { animation-delay: -.45s; }
+.video-card.playing .audio-equalizer span:nth-child(4) { animation-delay: -.1s; }
+.video-card.playing .audio-equalizer span:nth-child(5) { animation-delay: -.35s; }
+
+@keyframes equalizerBounce {
+    0%   { height: 4px; }
+    25%  { height: 11px; }
+    50%  { height: 19px; }
+    75%  { height: 8px; }
+    100% { height: 23px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .video-card.playing .audio-equalizer span {
+        animation: none;
+        height: 12px;
+    }
+}
+
 .video-play-icon {
     position: absolute;
     top: 50%;
@@ -405,9 +462,6 @@ html, body {
 <script>
 /* =====================================
    VIDEO LIST
-   title = গানের নাম
-   subtitle = শিল্পীর নাম
-   url = YouTube লিংক
 ===================================== */
 
 const videos = [
@@ -419,12 +473,12 @@ const videos = [
     {
         title: "দ্বিতীয় গান",
         subtitle: "শিল্পীর নাম",
-        url: "https://youtu.be/a1o3ewq2ri8?si=QpnK2vZc-Wz88D9m"
+        url: "https://youtu.be/VIDEO_ID_2"
     },
     {
         title: "তৃতীয় গান",
         subtitle: "শিল্পীর নাম",
-        url: "https://youtu.be/iVM5Y4BvTF0?si=am4F12OFmaRlnu2H"
+        url: "https://youtu.be/VIDEO_ID_3"
     },
     {
         title: "চতুর্থ গান",
@@ -488,6 +542,7 @@ let buttonIndex = 1;
 
 let overlayVisible = true;
 let progressTimer = null;
+let overlayHideTimer = null;
 let isSeeking = false;
 
 
@@ -513,7 +568,8 @@ function hideMessage() {
 function getVideoId(url) {
 
     try {
-        const cleanUrl = String(url || "").trim()
+        const cleanUrl = String(url || "")
+            .trim()
             .replace(/\u00a0/g, "")
             .replace(/\s/g, "");
 
@@ -529,6 +585,7 @@ function getVideoId(url) {
             const match = parsed.pathname.match(
                 /\/(?:embed|shorts)\/([^/?]+)/
             );
+
             id = match ? match[1] : "";
         }
 
@@ -543,12 +600,13 @@ function getVideoId(url) {
 
 
 /* =====================================
-   LOAD YOUTUBE API
+   YOUTUBE API CALLBACK
 ===================================== */
 
 window.onYouTubeIframeAPIReady = function() {
 
     player = new YT.Player("player", {
+
         width: "100%",
         height: "100%",
 
@@ -577,11 +635,16 @@ window.onYouTubeIframeAPIReady = function() {
                 const firstId = getVideoId(videos[0].url);
 
                 if (firstId) {
+
                     player.cueVideoById(firstId);
+
                     currentVideo = 0;
                     selectedCard = 0;
+
                     updateCardFocus();
+
                 } else {
+
                     showMessage("প্রথম ভিডিওর YouTube লিংক সঠিক নয়");
                 }
 
@@ -595,20 +658,34 @@ window.onYouTubeIframeAPIReady = function() {
                 hideMessage();
 
                 if (event.data === YT.PlayerState.ENDED) {
-                    playNextVideo();
+                    playNextVideo(true);
                 }
 
                 if (event.data === YT.PlayerState.PLAYING) {
+
                     playBtn.textContent = "Ⅱ";
                     playBtn.setAttribute("aria-label", "পজ");
+
+                    updateEqualizer(true);
+                    scheduleOverlayHide();
                 }
 
                 if (
                     event.data === YT.PlayerState.PAUSED ||
                     event.data === YT.PlayerState.CUED
                 ) {
+
+                    cancelOverlayHide();
+
+                    updateEqualizer(false);
+                    showOverlay();
+
                     playBtn.textContent = "▶";
                     playBtn.setAttribute("aria-label", "প্লে");
+                }
+
+                if (event.data === YT.PlayerState.BUFFERING) {
+                    updateEqualizer(false);
                 }
 
                 if (
@@ -634,13 +711,19 @@ window.onYouTubeIframeAPIReady = function() {
                     errors[event.data] ||
                     "ভিডিও চালাতে সমস্যা হয়েছে। Error: " + event.data
                 );
+
+                cancelOverlayHide();
+                showOverlay();
             }
         }
     });
 };
 
 
-/* API script dynamically load */
+/* =====================================
+   LOAD YOUTUBE API
+===================================== */
+
 (function loadYouTubeAPI() {
 
     const script = document.createElement("script");
@@ -649,7 +732,7 @@ window.onYouTubeIframeAPIReady = function() {
     script.async = true;
 
     script.onerror = function() {
-        showMessage("YouTube Player API লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন");
+        showMessage("YouTube Player API লোড হয়নি। ইন্টারনেট পরীক্ষা করুন");
     };
 
     document.head.appendChild(script);
@@ -679,6 +762,7 @@ function renderVideos() {
         thumbWrap.className = "video-thumb-wrap";
 
         const thumbnail = document.createElement("img");
+
         thumbnail.className = "video-thumb";
         thumbnail.alt = "";
         thumbnail.loading = "lazy";
@@ -689,10 +773,22 @@ function renderVideos() {
         }
 
         const icon = document.createElement("div");
+
         icon.className = "video-play-icon";
         icon.textContent = "▶";
 
         thumbWrap.appendChild(thumbnail);
+
+        /* Transparent equalizer graphic over the thumbnail */
+        const equalizer = document.createElement("div");
+        equalizer.className = "audio-equalizer";
+        equalizer.setAttribute("aria-hidden", "true");
+
+        for (let bar = 0; bar < 5; bar++) {
+            equalizer.appendChild(document.createElement("span"));
+        }
+
+        thumbWrap.appendChild(equalizer);
         thumbWrap.appendChild(icon);
 
         const info = document.createElement("div");
@@ -713,7 +809,10 @@ function renderVideos() {
         card.appendChild(info);
 
         card.addEventListener("click", function() {
-            playVideo(index);
+
+            showOverlay();
+            playVideo(index, null, true);
+
             focusZone = "cards";
             focusCard(index);
         });
@@ -735,6 +834,19 @@ function updateCardFocus() {
 
     cards.forEach((card, index) => {
         card.classList.toggle("active", index === selectedCard);
+    });
+}
+
+/* Show the equalizer only on the currently playing song card */
+function updateEqualizer(isPlaying) {
+
+    const cards = document.querySelectorAll(".video-card");
+
+    cards.forEach((card, index) => {
+        card.classList.toggle(
+            "playing",
+            isPlaying && index === currentVideo
+        );
     });
 }
 
@@ -761,9 +873,14 @@ function focusCard(index) {
 
 /* =====================================
    PLAY VIDEO
+   focusAfter:
+   0 = Previous
+   1 = Play/Pause
+   2 = Next
+   null = ফোকাস পরিবর্তন নয়
 ===================================== */
 
-function playVideo(index) {
+function playVideo(index, focusAfter = null, reveal = true) {
 
     if (!playerReady) return;
 
@@ -772,11 +889,15 @@ function playVideo(index) {
     const videoId = getVideoId(videos[index].url);
 
     if (!videoId) {
+
         showMessage("এই ভিডিওর YouTube লিংক এখনো দেওয়া হয়নি");
+
         return;
     }
 
     hideMessage();
+
+    updateEqualizer(false);
 
     currentVideo = index;
     selectedCard = index;
@@ -788,7 +909,9 @@ function playVideo(index) {
 
     updateCardFocus();
 
-    showOverlay();
+    if (reveal) {
+        showOverlay();
+    }
 
     progress.value = 0;
     progress.style.setProperty("--played", "0%");
@@ -796,15 +919,14 @@ function playVideo(index) {
     currentTimeText.textContent = "00:00";
     totalTimeText.textContent = "00:00";
 
-    buttonIndex = 1;
-    focusZone = "buttons";
-
-    focusCenterButton();
+    if (focusAfter !== null) {
+        focusButton(focusAfter);
+    }
 }
 
 
 /* =====================================
-   NEXT / PREVIOUS
+   FIND NEXT VALID VIDEO
 ===================================== */
 
 function findPlayableVideo(startIndex, direction) {
@@ -823,14 +945,28 @@ function findPlayableVideo(startIndex, direction) {
 }
 
 
-function playNextVideo() {
+/* =====================================
+   NEXT / PREVIOUS
+===================================== */
+
+function playNextVideo(automatic = false) {
 
     const next = findPlayableVideo(currentVideo, 1);
 
-    if (next !== -1) {
-        playVideo(next);
-    } else {
+    if (next === -1) {
         showMessage("কোনো বৈধ YouTube ভিডিও লিংক পাওয়া যায়নি");
+        return;
+    }
+
+    if (automatic) {
+
+        /* অটোমেটিক পরের গান: ফোকাস বদলাবে না */
+        playVideo(next, null, false);
+
+    } else {
+
+        /* ম্যানুয়াল Next: Next বাটনেই ফোকাস */
+        playVideo(next, 2, true);
     }
 }
 
@@ -839,11 +975,13 @@ function playPreviousVideo() {
 
     const previous = findPlayableVideo(currentVideo, -1);
 
-    if (previous !== -1) {
-        playVideo(previous);
-    } else {
+    if (previous === -1) {
         showMessage("কোনো বৈধ YouTube ভিডিও লিংক পাওয়া যায়নি");
+        return;
     }
+
+    /* Previous বাটনেই ফোকাস থাকবে */
+    playVideo(previous, 0, true);
 }
 
 
@@ -855,19 +993,39 @@ function togglePlay() {
 
     if (!playerReady) return;
 
+    cancelOverlayHide();
+    showOverlay();
+
     const state = player.getPlayerState();
 
     if (state === YT.PlayerState.PLAYING) {
+
         player.pauseVideo();
+
     } else {
+
         player.playVideo();
     }
 }
 
 
-previousBtn.addEventListener("click", playPreviousVideo);
-playBtn.addEventListener("click", togglePlay);
-nextBtn.addEventListener("click", playNextVideo);
+/* =====================================
+   BUTTON CLICK
+===================================== */
+
+previousBtn.addEventListener("click", function() {
+    showOverlay();
+    playPreviousVideo();
+});
+
+playBtn.addEventListener("click", function() {
+    togglePlay();
+});
+
+nextBtn.addEventListener("click", function() {
+    showOverlay();
+    playNextVideo(false);
+});
 
 
 /* =====================================
@@ -883,6 +1041,7 @@ function formatTime(seconds) {
     const remaining = seconds % 60;
 
     if (hours > 0) {
+
         return (
             String(hours).padStart(2, "0") + ":" +
             String(minutes).padStart(2, "0") + ":" +
@@ -898,7 +1057,7 @@ function formatTime(seconds) {
 
 
 /* =====================================
-   REAL-TIME PROGRESS
+   PROGRESS UPDATE
 ===================================== */
 
 function updateProgressDisplay() {
@@ -1007,6 +1166,7 @@ progress.addEventListener("input", function() {
     const duration = player.getDuration() || 0;
 
     if (duration > 0) {
+
         currentTimeText.textContent = formatTime(
             (value / 1000) * duration
         );
@@ -1025,7 +1185,7 @@ progress.addEventListener("change", function() {
 
 
 /* =====================================
-   OVERLAY
+   OVERLAY SHOW / HIDE
 ===================================== */
 
 function showOverlay() {
@@ -1041,6 +1201,42 @@ function hideOverlay() {
     overlayVisible = false;
 
     overlay.classList.add("hidden");
+}
+
+
+function cancelOverlayHide() {
+
+    if (overlayHideTimer) {
+
+        clearTimeout(overlayHideTimer);
+
+        overlayHideTimer = null;
+    }
+}
+
+
+function scheduleOverlayHide() {
+
+    cancelOverlayHide();
+
+    if (!playerReady || !overlayVisible) return;
+
+    /* গান চললেই কেবল হাইডের টাইমার */
+    if (player.getPlayerState() !== YT.PlayerState.PLAYING) {
+        return;
+    }
+
+    overlayHideTimer = setTimeout(function() {
+
+        if (
+            playerReady &&
+            player.getPlayerState() === YT.PlayerState.PLAYING
+        ) {
+
+            hideOverlay();
+        }
+
+    }, 5000);
 }
 
 
@@ -1092,14 +1288,20 @@ document.addEventListener("keydown", function(event) {
 
     event.preventDefault();
 
-    /* Hidden overlay: arrow বা OK চাপলে ফিরবে */
+    /* হাইড থাকলে Arrow বা OK-তে আবার দেখাবে */
     if (!overlayVisible) {
 
         showOverlay();
         focusCenterButton();
 
+        scheduleOverlayHide();
+
         return;
     }
+
+    /* প্রতিটি রিমোট ইনপুটে ৫ সেকেন্ডের টাইমার নতুন হবে */
+    scheduleOverlayHide();
+
 
     /* ENTER / OK */
     if (isEnter) {
@@ -1108,10 +1310,14 @@ document.addEventListener("keydown", function(event) {
 
             if (buttonIndex === 0) {
                 playPreviousVideo();
-            } else if (buttonIndex === 1) {
+            }
+
+            else if (buttonIndex === 1) {
                 togglePlay();
-            } else if (buttonIndex === 2) {
-                playNextVideo();
+            }
+
+            else if (buttonIndex === 2) {
+                playNextVideo(false);
             }
 
             return;
@@ -1119,15 +1325,22 @@ document.addEventListener("keydown", function(event) {
 
         if (focusZone === "cards") {
 
-            playVideo(selectedCard);
+            playVideo(selectedCard, null, true);
+
+            focusZone = "cards";
+            focusCard(selectedCard);
 
             return;
         }
 
         if (focusZone === "progress") {
+
             seekFromProgress();
+
             isSeeking = false;
+
             updateProgressDisplay();
+
             return;
         }
     }
@@ -1153,6 +1366,7 @@ document.addEventListener("keydown", function(event) {
 
         if (key === "ArrowUp") {
             hideOverlay();
+            cancelOverlayHide();
             return;
         }
 
@@ -1164,24 +1378,34 @@ document.addEventListener("keydown", function(event) {
     if (focusZone === "buttons") {
 
         if (key === "ArrowLeft") {
+
             focusButton(buttonIndex - 1);
+
             return;
         }
 
         if (key === "ArrowRight") {
+
             focusButton(buttonIndex + 1);
+
             return;
         }
 
         if (key === "ArrowDown") {
+
             focusZone = "cards";
+
             focusCard(selectedCard);
+
             return;
         }
 
         if (key === "ArrowUp") {
+
             focusZone = "progress";
+
             progress.focus();
+
             return;
         }
 
