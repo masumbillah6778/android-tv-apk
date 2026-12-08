@@ -1,0 +1,1423 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My TV Video Player</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+#player {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 1;
+}
+
+#player iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;
+}
+
+#overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    transition: opacity .25s ease;
+}
+
+#overlay.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Player message */
+#playerMessage {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 85%;
+    padding: 10px 18px;
+    border-radius: 8px;
+    background: rgba(0,0,0,.82);
+    color: #fff;
+    font-size: 15px;
+    text-align: center;
+    display: none;
+    pointer-events: none;
+}
+
+#playerMessage.show {
+    display: block;
+}
+
+/* Control panel */
+#controlPanel {
+    position: absolute;
+    left: 3%;
+    right: 3%;
+    bottom: 155px;
+    padding: 12px 18px;
+    border-radius: 12px;
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,.25),
+        rgba(0,0,0,.88)
+    );
+    pointer-events: auto;
+}
+
+/* Progress bar */
+#progressArea {
+    width: 100%;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 0 3px;
+}
+
+#progress {
+    width: 100%;
+    height: 5px;
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+    background: linear-gradient(
+        to right,
+        #ffdf00 0%,
+        #ffdf00 var(--played, 0%),
+        #666 var(--played, 0%),
+        #666 100%
+    );
+}
+
+#progress::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #ffdf00;
+    border: 2px solid #fff;
+    box-shadow: 0 0 5px #000;
+}
+
+#progress::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #ffdf00;
+    border: 2px solid #fff;
+}
+
+#progress:focus {
+    outline: 2px solid #fff;
+    outline-offset: 5px;
+}
+
+/* Control row */
+#controlRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+}
+
+.time {
+    min-width: 65px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+}
+
+#currentTime {
+    color: #ffdf00;
+    text-align: left;
+}
+
+#totalTime {
+    text-align: right;
+}
+
+#buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.control-btn {
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,.16);
+    color: #fff;
+    font-size: 25px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#playBtn {
+    width: 58px;
+    height: 58px;
+    font-size: 30px;
+    background: rgba(255,255,255,.22);
+}
+
+.control-btn:focus {
+    outline: 3px solid #ffdf00;
+    outline-offset: 3px;
+    background: rgba(255,223,0,.25);
+    transform: scale(1.08);
+}
+
+/* Video list */
+#videoList {
+    position: absolute;
+    left: 3%;
+    right: 3%;
+    bottom: 18px;
+    height: 126px;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 12px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 7px 5px 12px;
+    pointer-events: auto;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+}
+
+#videoList::-webkit-scrollbar {
+    display: none;
+}
+
+.video-card {
+    flex: 0 0 calc((100% - 60px) / 6);
+    min-width: 130px;
+    height: 105px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    overflow: hidden;
+    background: rgba(20,20,20,.94);
+    cursor: pointer;
+    position: relative;
+}
+
+.video-card:focus,
+.video-card.active {
+    border-color: #ffdf00;
+    outline: none;
+    transform: scale(1.035);
+}
+
+.video-thumb-wrap {
+    width: 100%;
+    height: 65px;
+    position: relative;
+    background: #222;
+}
+
+.video-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Transparent PNG-style equalizer overlay */
+.audio-equalizer {
+    position: absolute;
+    left: 50%;
+    bottom: 5px;
+    transform: translateX(-50%);
+    height: 25px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    padding: 3px 7px;
+    border-radius: 5px;
+    background: rgba(0,0,0,.28);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.audio-equalizer span {
+    display: block;
+    width: 4px;
+    height: 5px;
+    border-radius: 3px;
+    background: #ffdf00;
+    box-shadow: 0 0 5px rgba(255,223,0,.8);
+    transform-origin: bottom;
+}
+
+.video-card.playing .audio-equalizer {
+    opacity: 1;
+}
+
+.video-card.playing .audio-equalizer span {
+    animation: equalizerBounce .65s ease-in-out infinite alternate;
+}
+
+.video-card.playing .audio-equalizer span:nth-child(2) { animation-delay: -.2s; }
+.video-card.playing .audio-equalizer span:nth-child(3) { animation-delay: -.45s; }
+.video-card.playing .audio-equalizer span:nth-child(4) { animation-delay: -.1s; }
+.video-card.playing .audio-equalizer span:nth-child(5) { animation-delay: -.35s; }
+
+@keyframes equalizerBounce {
+    0%   { height: 4px; }
+    25%  { height: 11px; }
+    50%  { height: 19px; }
+    75%  { height: 8px; }
+    100% { height: 23px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .video-card.playing .audio-equalizer span {
+        animation: none;
+        height: 12px;
+    }
+}
+
+.video-play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 32px;
+    height: 23px;
+    background: #f00;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: #fff;
+}
+
+.video-info {
+    padding: 4px 6px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.video-title {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: bold;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.video-subtitle {
+    margin-top: 2px;
+    font-size: 10px;
+    line-height: 13px;
+    color: #ccc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    #controlPanel {
+        left: 2%;
+        right: 2%;
+        bottom: 145px;
+        padding: 10px;
+    }
+
+    #videoList {
+        left: 2%;
+        right: 2%;
+        bottom: 12px;
+        height: 115px;
+        gap: 8px;
+    }
+
+    .video-card {
+        flex-basis: 145px;
+        min-width: 145px;
+        height: 98px;
+    }
+
+    .video-thumb-wrap {
+        height: 57px;
+    }
+
+    .video-title {
+        font-size: 11px;
+    }
+
+    .video-subtitle {
+        font-size: 9px;
+    }
+
+    #buttons {
+        gap: 12px;
+    }
+
+    .control-btn {
+        width: 42px;
+        height: 42px;
+        font-size: 22px;
+    }
+
+    #playBtn {
+        width: 52px;
+        height: 52px;
+    }
+
+    .time {
+        min-width: 52px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="player"></div>
+
+<div id="overlay">
+
+    <div id="playerMessage"></div>
+
+    <div id="controlPanel">
+
+        <div id="progressArea">
+            <input
+                type="range"
+                id="progress"
+                min="0"
+                max="1000"
+                value="0"
+                step="1"
+                aria-label="ভিডিও প্রগ্রেস"
+            >
+        </div>
+
+        <div id="controlRow">
+
+            <div class="time" id="currentTime">00:00</div>
+
+            <div id="buttons">
+
+                <button class="control-btn" id="previousBtn"
+                    aria-label="আগের ভিডিও">◀</button>
+
+                <button class="control-btn" id="playBtn"
+                    aria-label="প্লে">▶</button>
+
+                <button class="control-btn" id="nextBtn"
+                    aria-label="পরের ভিডিও">▶</button>
+
+            </div>
+
+            <div class="time" id="totalTime">00:00</div>
+
+        </div>
+    </div>
+
+    <div id="videoList"></div>
+
+</div>
+
+<script>
+/* =====================================
+   VIDEO LIST
+===================================== */
+const videos = window.videos;
+
+
+/* =====================================
+   ELEMENTS
+===================================== */
+
+const overlay = document.getElementById("overlay");
+const videoList = document.getElementById("videoList");
+const progress = document.getElementById("progress");
+
+const currentTimeText = document.getElementById("currentTime");
+const totalTimeText = document.getElementById("totalTime");
+const playerMessage = document.getElementById("playerMessage");
+
+const previousBtn = document.getElementById("previousBtn");
+const playBtn = document.getElementById("playBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+const buttons = [previousBtn, playBtn, nextBtn];
+
+
+/* =====================================
+   PLAYER VARIABLES
+===================================== */
+
+let player = null;
+let playerReady = false;
+
+let currentVideo = 0;
+let selectedCard = 0;
+
+let focusZone = "buttons";
+let buttonIndex = 1;
+
+let overlayVisible = true;
+let progressTimer = null;
+let overlayHideTimer = null;
+let isSeeking = false;
+
+
+/* =====================================
+   MESSAGE
+===================================== */
+
+function showMessage(message) {
+    playerMessage.textContent = message;
+    playerMessage.classList.add("show");
+}
+
+function hideMessage() {
+    playerMessage.textContent = "";
+    playerMessage.classList.remove("show");
+}
+
+
+/* =====================================
+   GET VIDEO ID
+===================================== */
+
+function getVideoId(url) {
+
+    try {
+        const cleanUrl = String(url || "")
+            .trim()
+            .replace(/\u00a0/g, "")
+            .replace(/\s/g, "");
+
+        const parsed = new URL(cleanUrl);
+
+        let id = "";
+
+        if (parsed.hostname.includes("youtu.be")) {
+            id = parsed.pathname.replace(/^\/+/, "").split("/")[0];
+        } else if (parsed.searchParams.get("v")) {
+            id = parsed.searchParams.get("v");
+        } else {
+            const match = parsed.pathname.match(
+                /\/(?:embed|shorts)\/([^/?]+)/
+            );
+
+            id = match ? match[1] : "";
+        }
+
+        if (!id || id.startsWith("VIDEO_ID_")) return "";
+
+        return id;
+
+    } catch (error) {
+        return "";
+    }
+}
+
+
+/* =====================================
+   YOUTUBE API CALLBACK
+===================================== */
+
+window.onYouTubeIframeAPIReady = function() {
+
+    player = new YT.Player("player", {
+
+        width: "100%",
+        height: "100%",
+
+        videoId: getVideoId(videos[0].url),
+
+        playerVars: {
+            autoplay: 0,
+            controls: 0,
+            disablekb: 1,
+            fs: 0,
+            modestbranding: 1,
+            rel: 0,
+            playsinline: 1
+        },
+
+        events: {
+
+            onReady: function() {
+
+                playerReady = true;
+
+                player.setVolume(80);
+
+                renderVideos();
+
+                const firstId = getVideoId(videos[0].url);
+
+                if (firstId) {
+
+                    player.cueVideoById(firstId);
+
+                    currentVideo = 0;
+                    selectedCard = 0;
+
+                    updateCardFocus();
+
+                } else {
+
+                    showMessage("প্রথম ভিডিওর YouTube লিংক সঠিক নয়");
+                }
+
+                startProgressTimer();
+
+                focusCenterButton();
+            },
+
+            onStateChange: function(event) {
+
+                hideMessage();
+
+                if (event.data === YT.PlayerState.ENDED) {
+                    playNextVideo(true);
+                }
+
+                if (event.data === YT.PlayerState.PLAYING) {
+
+                    playBtn.textContent = "Ⅱ";
+                    playBtn.setAttribute("aria-label", "পজ");
+
+                    updateEqualizer(true);
+                    scheduleOverlayHide();
+                }
+
+                if (
+                    event.data === YT.PlayerState.PAUSED ||
+                    event.data === YT.PlayerState.CUED
+                ) {
+
+                    cancelOverlayHide();
+
+                    updateEqualizer(false);
+                    showOverlay();
+
+                    playBtn.textContent = "▶";
+                    playBtn.setAttribute("aria-label", "প্লে");
+                }
+
+                if (event.data === YT.PlayerState.BUFFERING) {
+                    updateEqualizer(false);
+                }
+
+                if (
+                    event.data === YT.PlayerState.BUFFERING ||
+                    event.data === YT.PlayerState.PLAYING
+                ) {
+                    updateProgressDisplay();
+                }
+            },
+
+            onError: function(event) {
+
+                const errors = {
+                    2: "ভিডিও আইডি বা লিংক সঠিক নয়",
+                    5: "ভিডিওটি HTML5 প্লেয়ারে চালানো যাচ্ছে না",
+                    100: "ভিডিওটি পাওয়া যায়নি বা মুছে ফেলা হয়েছে",
+                    101: "এই ভিডিও Embed করার অনুমতি নেই",
+                    150: "এই ভিডিও Embed করার অনুমতি নেই",
+                    153: "YouTube প্লেয়ার Referer তথ্য পাচ্ছে না"
+                };
+
+                showMessage(
+                    errors[event.data] ||
+                    "ভিডিও চালাতে সমস্যা হয়েছে। Error: " + event.data
+                );
+
+                cancelOverlayHide();
+                showOverlay();
+            }
+        }
+    });
+};
+
+
+/* =====================================
+   LOAD YOUTUBE API
+===================================== */
+
+(function loadYouTubeAPI() {
+
+    const script = document.createElement("script");
+
+    script.src = "https://www.youtube.com/iframe_api";
+    script.async = true;
+
+    script.onerror = function() {
+        showMessage("YouTube Player API লোড হয়নি। ইন্টারনেট পরীক্ষা করুন");
+    };
+
+    document.head.appendChild(script);
+
+})();
+
+
+/* =====================================
+   RENDER VIDEO CARDS
+===================================== */
+
+function renderVideos() {
+
+    videoList.innerHTML = "";
+
+    videos.forEach((video, index) => {
+
+        const id = getVideoId(video.url);
+
+        const card = document.createElement("div");
+
+        card.className = "video-card";
+        card.tabIndex = 0;
+        card.dataset.index = index;
+
+        const thumbWrap = document.createElement("div");
+        thumbWrap.className = "video-thumb-wrap";
+
+        const thumbnail = document.createElement("img");
+
+        thumbnail.className = "video-thumb";
+        thumbnail.alt = "";
+        thumbnail.loading = "lazy";
+
+        if (id) {
+            thumbnail.src =
+                "https://img.youtube.com/vi/" + id + "/mqdefault.jpg";
+        }
+
+        const icon = document.createElement("div");
+
+        icon.className = "video-play-icon";
+        icon.textContent = "▶";
+
+        thumbWrap.appendChild(thumbnail);
+
+        /* Transparent equalizer graphic over the thumbnail */
+        const equalizer = document.createElement("div");
+        equalizer.className = "audio-equalizer";
+        equalizer.setAttribute("aria-hidden", "true");
+
+        for (let bar = 0; bar < 5; bar++) {
+            equalizer.appendChild(document.createElement("span"));
+        }
+
+        thumbWrap.appendChild(equalizer);
+        thumbWrap.appendChild(icon);
+
+        const info = document.createElement("div");
+        info.className = "video-info";
+
+        const title = document.createElement("div");
+        title.className = "video-title";
+        title.textContent = video.title || "গানের নাম";
+
+        const subtitle = document.createElement("div");
+        subtitle.className = "video-subtitle";
+        subtitle.textContent = video.subtitle || "শিল্পীর নাম";
+
+        info.appendChild(title);
+        info.appendChild(subtitle);
+
+        card.appendChild(thumbWrap);
+        card.appendChild(info);
+
+        card.addEventListener("click", function() {
+
+            showOverlay();
+            playVideo(index, null, true);
+
+            focusZone = "cards";
+            focusCard(index);
+        });
+
+        videoList.appendChild(card);
+    });
+
+    updateCardFocus();
+}
+
+
+/* =====================================
+   CARD FOCUS
+===================================== */
+
+function updateCardFocus() {
+
+    const cards = document.querySelectorAll(".video-card");
+
+    cards.forEach((card, index) => {
+        card.classList.toggle("active", index === selectedCard);
+    });
+}
+
+/* Show the equalizer only on the currently playing song card */
+function updateEqualizer(isPlaying) {
+
+    const cards = document.querySelectorAll(".video-card");
+
+    cards.forEach((card, index) => {
+        card.classList.toggle(
+            "playing",
+            isPlaying && index === currentVideo
+        );
+    });
+}
+
+
+function focusCard(index) {
+
+    const cards = document.querySelectorAll(".video-card");
+
+    if (!cards[index]) return;
+
+    selectedCard = index;
+
+    updateCardFocus();
+
+    cards[index].focus();
+
+    cards[index].scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+        inline: "nearest"
+    });
+}
+
+
+/* =====================================
+   PLAY VIDEO
+   focusAfter:
+   0 = Previous
+   1 = Play/Pause
+   2 = Next
+   null = ফোকাস পরিবর্তন নয়
+===================================== */
+
+function playVideo(index, focusAfter = null, reveal = true) {
+
+    if (!playerReady) return;
+
+    if (index < 0 || index >= videos.length) return;
+
+    const videoId = getVideoId(videos[index].url);
+
+    if (!videoId) {
+
+        showMessage("এই ভিডিওর YouTube লিংক এখনো দেওয়া হয়নি");
+
+        return;
+    }
+
+    hideMessage();
+
+    updateEqualizer(false);
+
+    currentVideo = index;
+    selectedCard = index;
+
+    player.loadVideoById({
+        videoId: videoId,
+        startSeconds: 0
+    });
+
+    updateCardFocus();
+
+    if (reveal) {
+        showOverlay();
+    }
+
+    progress.value = 0;
+    progress.style.setProperty("--played", "0%");
+
+    currentTimeText.textContent = "00:00";
+    totalTimeText.textContent = "00:00";
+
+    if (focusAfter !== null) {
+        focusButton(focusAfter);
+    }
+}
+
+
+/* =====================================
+   FIND NEXT VALID VIDEO
+===================================== */
+
+function findPlayableVideo(startIndex, direction) {
+
+    for (let i = 0; i < videos.length; i++) {
+
+        startIndex =
+            (startIndex + direction + videos.length) % videos.length;
+
+        if (getVideoId(videos[startIndex].url)) {
+            return startIndex;
+        }
+    }
+
+    return -1;
+}
+
+
+/* =====================================
+   NEXT / PREVIOUS
+===================================== */
+
+function playNextVideo(automatic = false) {
+
+    const next = findPlayableVideo(currentVideo, 1);
+
+    if (next === -1) {
+        showMessage("কোনো বৈধ YouTube ভিডিও লিংক পাওয়া যায়নি");
+        return;
+    }
+
+    if (automatic) {
+
+        /* অটোমেটিক পরের গান: ফোকাস বদলাবে না */
+        playVideo(next, null, false);
+
+    } else {
+
+        /* ম্যানুয়াল Next: Next বাটনেই ফোকাস */
+        playVideo(next, 2, true);
+    }
+}
+
+
+function playPreviousVideo() {
+
+    const previous = findPlayableVideo(currentVideo, -1);
+
+    if (previous === -1) {
+        showMessage("কোনো বৈধ YouTube ভিডিও লিংক পাওয়া যায়নি");
+        return;
+    }
+
+    /* Previous বাটনেই ফোকাস থাকবে */
+    playVideo(previous, 0, true);
+}
+
+
+/* =====================================
+   PLAY / PAUSE
+===================================== */
+
+function togglePlay() {
+
+    if (!playerReady) return;
+
+    cancelOverlayHide();
+    showOverlay();
+
+    const state = player.getPlayerState();
+
+    if (state === YT.PlayerState.PLAYING) {
+
+        player.pauseVideo();
+
+    } else {
+
+        player.playVideo();
+    }
+}
+
+
+/* =====================================
+   BUTTON CLICK
+===================================== */
+
+previousBtn.addEventListener("click", function() {
+    showOverlay();
+    playPreviousVideo();
+});
+
+playBtn.addEventListener("click", function() {
+    togglePlay();
+});
+
+nextBtn.addEventListener("click", function() {
+    showOverlay();
+    playNextVideo(false);
+});
+
+
+/* =====================================
+   TIME FORMAT
+===================================== */
+
+function formatTime(seconds) {
+
+    seconds = Math.floor(seconds || 0);
+
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const remaining = seconds % 60;
+
+    if (hours > 0) {
+
+        return (
+            String(hours).padStart(2, "0") + ":" +
+            String(minutes).padStart(2, "0") + ":" +
+            String(remaining).padStart(2, "0")
+        );
+    }
+
+    return (
+        String(minutes).padStart(2, "0") + ":" +
+        String(remaining).padStart(2, "0")
+    );
+}
+
+
+/* =====================================
+   PROGRESS UPDATE
+===================================== */
+
+function updateProgressDisplay() {
+
+    if (!playerReady || isSeeking) return;
+
+    const current = player.getCurrentTime() || 0;
+    const duration = player.getDuration() || 0;
+
+    currentTimeText.textContent = formatTime(current);
+    totalTimeText.textContent = formatTime(duration);
+
+    if (duration > 0) {
+
+        const percent = Math.min(
+            100,
+            Math.max(0, (current / duration) * 100)
+        );
+
+        progress.value = Math.round(percent * 10);
+
+        progress.style.setProperty(
+            "--played",
+            percent + "%"
+        );
+
+    } else {
+
+        progress.value = 0;
+        progress.style.setProperty("--played", "0%");
+    }
+}
+
+
+function startProgressTimer() {
+
+    if (progressTimer) {
+        clearInterval(progressTimer);
+    }
+
+    progressTimer = setInterval(function() {
+        updateProgressDisplay();
+    }, 300);
+}
+
+
+/* =====================================
+   SEEK
+===================================== */
+
+function seek(seconds) {
+
+    if (!playerReady) return;
+
+    const current = player.getCurrentTime() || 0;
+    const duration = player.getDuration() || 0;
+
+    if (duration <= 0) return;
+
+    const newTime = Math.max(
+        0,
+        Math.min(duration, current + seconds)
+    );
+
+    player.seekTo(newTime, true);
+
+    updateProgressDisplay();
+}
+
+
+function seekFromProgress() {
+
+    if (!playerReady) return;
+
+    const duration = player.getDuration() || 0;
+
+    if (duration <= 0) return;
+
+    const value = Number(progress.value);
+
+    const newTime = (value / 1000) * duration;
+
+    player.seekTo(newTime, true);
+
+    progress.style.setProperty(
+        "--played",
+        (value / 10) + "%"
+    );
+}
+
+
+progress.addEventListener("input", function() {
+
+    if (!playerReady) return;
+
+    isSeeking = true;
+
+    const value = Number(progress.value);
+    const percent = value / 10;
+
+    progress.style.setProperty(
+        "--played",
+        percent + "%"
+    );
+
+    const duration = player.getDuration() || 0;
+
+    if (duration > 0) {
+
+        currentTimeText.textContent = formatTime(
+            (value / 1000) * duration
+        );
+    }
+});
+
+
+progress.addEventListener("change", function() {
+
+    seekFromProgress();
+
+    isSeeking = false;
+
+    updateProgressDisplay();
+});
+
+
+/* =====================================
+   OVERLAY SHOW / HIDE
+===================================== */
+
+function showOverlay() {
+
+    overlayVisible = true;
+
+    overlay.classList.remove("hidden");
+}
+
+
+function hideOverlay() {
+
+    overlayVisible = false;
+
+    overlay.classList.add("hidden");
+}
+
+
+function cancelOverlayHide() {
+
+    if (overlayHideTimer) {
+
+        clearTimeout(overlayHideTimer);
+
+        overlayHideTimer = null;
+    }
+}
+
+
+function scheduleOverlayHide() {
+
+    cancelOverlayHide();
+
+    if (!playerReady || !overlayVisible) return;
+
+    /* গান চললেই কেবল হাইডের টাইমার */
+    if (player.getPlayerState() !== YT.PlayerState.PLAYING) {
+        return;
+    }
+
+    overlayHideTimer = setTimeout(function() {
+
+        if (
+            playerReady &&
+            player.getPlayerState() === YT.PlayerState.PLAYING
+        ) {
+
+            hideOverlay();
+        }
+
+    }, 5000);
+}
+
+
+/* =====================================
+   FOCUS
+===================================== */
+
+function focusCenterButton() {
+
+    buttonIndex = 1;
+    focusZone = "buttons";
+
+    playBtn.focus();
+}
+
+
+function focusButton(index) {
+
+    buttonIndex = Math.max(0, Math.min(2, index));
+
+    focusZone = "buttons";
+
+    buttons[buttonIndex].focus();
+}
+
+
+/* =====================================
+   REMOTE NAVIGATION
+===================================== */
+
+document.addEventListener("keydown", function(event) {
+
+    const key = event.key;
+
+    const isArrow = [
+        "ArrowUp",
+        "ArrowDown",
+        "ArrowLeft",
+        "ArrowRight"
+    ].includes(key);
+
+    const isEnter = [
+        "Enter",
+        " ",
+        "NumpadEnter"
+    ].includes(key);
+
+    if (!isArrow && !isEnter) return;
+
+    event.preventDefault();
+
+    /* হাইড থাকলে Arrow বা OK-তে আবার দেখাবে */
+    if (!overlayVisible) {
+
+        showOverlay();
+        focusCenterButton();
+
+        scheduleOverlayHide();
+
+        return;
+    }
+
+    /* প্রতিটি রিমোট ইনপুটে ৫ সেকেন্ডের টাইমার নতুন হবে */
+    scheduleOverlayHide();
+
+
+    /* ENTER / OK */
+    if (isEnter) {
+
+        if (focusZone === "buttons") {
+
+            if (buttonIndex === 0) {
+                playPreviousVideo();
+            }
+
+            else if (buttonIndex === 1) {
+                togglePlay();
+            }
+
+            else if (buttonIndex === 2) {
+                playNextVideo(false);
+            }
+
+            return;
+        }
+
+        if (focusZone === "cards") {
+
+            playVideo(selectedCard, null, true);
+
+            focusZone = "cards";
+            focusCard(selectedCard);
+
+            return;
+        }
+
+        if (focusZone === "progress") {
+
+            seekFromProgress();
+
+            isSeeking = false;
+
+            updateProgressDisplay();
+
+            return;
+        }
+    }
+
+
+    /* PROGRESS FOCUS */
+    if (focusZone === "progress") {
+
+        if (key === "ArrowLeft") {
+            seek(-10);
+            return;
+        }
+
+        if (key === "ArrowRight") {
+            seek(10);
+            return;
+        }
+
+        if (key === "ArrowDown") {
+            focusCenterButton();
+            return;
+        }
+
+        if (key === "ArrowUp") {
+            hideOverlay();
+            cancelOverlayHide();
+            return;
+        }
+
+        return;
+    }
+
+
+    /* BUTTON FOCUS */
+    if (focusZone === "buttons") {
+
+        if (key === "ArrowLeft") {
+
+            focusButton(buttonIndex - 1);
+
+            return;
+        }
+
+        if (key === "ArrowRight") {
+
+            focusButton(buttonIndex + 1);
+
+            return;
+        }
+
+        if (key === "ArrowDown") {
+
+            focusZone = "cards";
+
+            focusCard(selectedCard);
+
+            return;
+        }
+
+        if (key === "ArrowUp") {
+
+            focusZone = "progress";
+
+            progress.focus();
+
+            return;
+        }
+
+        return;
+    }
+
+
+    /* VIDEO CARD FOCUS */
+    if (focusZone === "cards") {
+
+        if (key === "ArrowLeft") {
+
+            focusCard(Math.max(0, selectedCard - 1));
+
+            return;
+        }
+
+        if (key === "ArrowRight") {
+
+            focusCard(
+                Math.min(videos.length - 1, selectedCard + 1)
+            );
+
+            return;
+        }
+
+        if (key === "ArrowUp") {
+
+            focusCenterButton();
+
+            return;
+        }
+    }
+
+});
+
+
+/* =====================================
+   INITIAL STATE
+===================================== */
+
+window.addEventListener("load", function() {
+
+    renderVideos();
+
+    focusCenterButton();
+
+});
+
+</script>
+
+
+<script src="https://masumbillah6778.github.io/android-tv-apk/js/youtube-video-player.js"></script>
+<script src="https://masumbillah6778.github.io/android-tv-apk/js/video-list/youtube-video-list.js"></script>
+
+</body>
+</html>
