@@ -1,0 +1,637 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google TV Video Player</title>
+
+<link rel="stylesheet" href="https://masumbillah6778.github.io/fonts/bangla/bangla-custom-font.css">
+<link rel="stylesheet" href="https://masumbillah6778.github.io/css/android-tv.css">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050b20;color:white;font-family:inherit;overflow:hidden}
+
+.dashboard{min-height:100vh;background:radial-gradient(circle at 50% 100%,#082b64,#05091d 75%)}
+
+header{
+height:88px;display:flex;align-items:center;justify-content:space-between;
+padding:0 25px;background:linear-gradient(100deg,#071b59,#003c54,#063d32);
+border-bottom:2px solid #087cff;position:relative;z-index:5
+}
+.header-left,.header-right{display:flex;align-items:center;gap:15px}
+.home-icon{font-size:35px}
+.brand{font-size:25px;font-weight:bold}
+.subtitle{font-size:13px;color:#d3e8ff}
+.header-center{font-size:25px;font-weight:bold}
+.wifi-box{color:#36e78b;font-size:17px}
+.clock{font-size:22px}
+.settings-btn{background:none;border:0;color:white;font-size:28px;cursor:pointer}
+
+.player-area{
+width:96%;height:calc(100vh - 120px);max-height:850px;
+margin:12px auto;border:5px solid #ff1010;border-radius:27px;
+overflow:hidden;position:relative;background:#000;
+box-shadow:0 0 25px #ff101066;
+display:flex;flex-direction:column
+}
+
+.video-stage{position:relative;flex:1;min-height:0;background:#000}
+#player{position:absolute;inset:0;width:100%;height:100%}
+#player iframe{width:100%;height:100%}
+
+.center-play{
+position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);
+width:100px;height:100px;border-radius:50%;
+border:3px solid white;background:#006effe8;color:white;
+font-size:45px;cursor:pointer;z-index:3;
+box-shadow:0 0 25px #168aff;
+display:flex;align-items:center;justify-content:center
+}
+.center-play:focus{outline:4px solid #ffeb00;outline-offset:5px}
+
+.video-strip{
+height:145px;flex-shrink:0;
+display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+gap:12px;padding:10px 15px;background:#030a20eF;
+transition:opacity .25s,transform .25s;
+z-index:4
+}
+.video-card{
+min-width:0;position:relative;border:3px solid #2464a9;
+border-radius:16px;overflow:hidden;cursor:pointer;
+background:#101d39;outline:none
+}
+.video-card img{width:100%;height:100%;object-fit:cover;display:block}
+.video-card .video-name{
+position:absolute;bottom:0;left:0;right:0;
+padding:9px 7px;background:#000b;color:white;
+font-size:19px;text-align:center;white-space:nowrap;
+overflow:hidden;text-overflow:ellipsis
+}
+.video-card .yt-icon{
+position:absolute;left:10px;bottom:8px;background:red;
+border-radius:7px;padding:4px 9px;font-size:18px
+}
+.video-card.selected{
+border:5px solid #fff000;
+box-shadow:0 0 17px #ffeb00
+}
+.video-card:focus{outline:none}
+
+.player-area.hud-hidden .video-strip{
+opacity:0;pointer-events:none;transform:translateY(20px)
+}
+.player-area.hud-hidden .center-play{opacity:0;pointer-events:none}
+
+.player-area.hud-hidden{cursor:none}
+
+.modal-overlay{
+display:none;position:fixed;inset:0;background:#000b;
+z-index:20;align-items:center;justify-content:center
+}
+.modal-overlay.show{display:flex}
+.modal{
+width:min(500px,90%);padding:28px;background:#10234b;
+border:2px solid #238aff;border-radius:18px;text-align:center
+}
+.modal-close{float:right;background:none;border:0;color:white;font-size:28px}
+.modal h2{margin-top:10px}
+.settings-option{
+width:100%;padding:14px;border:1px solid #438aff;
+border-radius:10px;background:#173a70;color:white;font-size:17px
+}
+.table-wrap{overflow:auto;max-height:60vh}
+table{width:100%;border-collapse:collapse}
+td,th{padding:10px;border:1px solid #456}
+
+@media(max-width:700px){
+header{height:65px;padding:0 10px}
+.brand{font-size:17px}
+.subtitle{font-size:10px}
+.header-center{font-size:15px}
+.home-icon{font-size:24px}
+.header-right{gap:7px}
+.wifi-box{display:none}
+.clock{font-size:15px}
+.player-area{width:98%;height:calc(100vh - 85px);margin:8px auto;border-width:3px}
+.video-strip{height:100px;gap:5px;padding:6px}
+.video-card .video-name{font-size:11px;padding:5px 2px}
+.video-card .yt-icon{font-size:10px;left:4px;bottom:4px}
+.center-play{width:65px;height:65px;font-size:30px}
+}
+</style>
+</head>
+
+<body>
+<div class="dashboard" id="dashboard">
+
+<header>
+    <div class="header-left">
+        <div class="home-icon">⌂</div>
+        <div>
+            <div class="brand">Google TV™</div>
+            <div class="subtitle">স্মার্ট তথ্য ব্যবস্থাপনা অ্যাপ</div>
+        </div>
+    </div>
+
+    <div class="header-center">সকল মিউজিক অ্যালবাম</div>
+
+    <div class="header-right">
+        <div class="wifi-box" id="wifiText">● অনলাইন</div>
+        <div class="clock" id="clock"></div>
+        <button class="settings-btn" id="settingsBtn">⚙</button>
+    </div>
+</header>
+
+<main class="player-area" id="playerArea">
+
+    <div class="video-stage">
+        <div id="player"></div>
+
+        <button class="center-play" id="centerPlay" aria-label="Play/Pause">
+            ▶
+        </button>
+    </div>
+
+    <div class="video-strip" id="videoStrip"></div>
+
+</main>
+</div>
+
+<!-- SETTINGS -->
+<div class="modal-overlay" id="settingsModal">
+    <div class="modal">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <h2>⚙ সেটিংস</h2>
+        <p>Google TV Video Player</p>
+    </div>
+</div>
+
+<script>
+/* =====================================================
+   VIDEO LIST
+   শুধু এখানে YouTube লিংক পরিবর্তন করবেন।
+===================================================== */
+
+const videos = [
+    {
+        title:"ইউটিউব ভিডিও ১",
+        subtitle:"ইউটিউব",
+        url:"https://youtu.be/9fP6ddE33V0?si=fk-3RsVICot0uLxP",
+        password:""
+    },
+    {
+        title:"ইউটিউব ভিডিও ২",
+        subtitle:"ইউটিউব",
+        url:"#",
+        password:""
+    },
+    {
+        title:"ইউটিউব ভিডিও ৩",
+        subtitle:"ইউটিউব",
+        url:"#",
+        password:""
+    },
+    {
+        title:"ইউটিউব ভিডিও ৪",
+        subtitle:"ইউটিউব",
+        url:"#",
+        password:""
+    }
+];
+
+
+/* =====================================================
+   PLAYER VARIABLES
+===================================================== */
+
+let player=null;
+let playerReady=false;
+
+let currentIndex=0;
+let selectedIndex=0;
+
+let hideTimer=null;
+let uiVisible=true;
+let controlMode="list";
+
+const playerArea=document.getElementById("playerArea");
+const videoStrip=document.getElementById("videoStrip");
+const centerPlay=document.getElementById("centerPlay");
+
+
+/* =====================================================
+   YOUTUBE VIDEO ID
+===================================================== */
+
+function getVideoId(url){
+    try{
+        const u=new URL(url);
+
+        if(u.hostname.includes("youtu.be")){
+            return u.pathname.slice(1);
+        }
+
+        if(u.searchParams.get("v")){
+            return u.searchParams.get("v");
+        }
+
+        const match=u.pathname.match(/\/(embed|shorts)\/([^/]+)/);
+
+        if(match)return match[2];
+
+    }catch(e){}
+
+    return null;
+}
+
+
+/* =====================================================
+   RENDER VIDEO LIST
+===================================================== */
+
+function renderVideoList(){
+
+    videoStrip.innerHTML="";
+
+    videos.forEach((video,index)=>{
+
+        const card=document.createElement("div");
+
+        card.className="video-card";
+        card.dataset.index=index;
+
+        const id=getVideoId(video.url);
+
+        const img=document.createElement("img");
+
+        img.src=id
+            ? "https://img.youtube.com/vi/"+id+"/hqdefault.jpg"
+            : "https://placehold.co/480x270/10264c/ffffff?text=YouTube";
+
+        img.alt=video.title;
+
+        const name=document.createElement("div");
+        name.className="video-name";
+        name.textContent=video.title;
+
+        const icon=document.createElement("div");
+        icon.className="yt-icon";
+        icon.textContent="▶";
+
+        card.append(img,name,icon);
+
+        card.addEventListener("click",()=>{
+            selectedIndex=index;
+            updateSelection();
+            playSelectedVideo();
+            showUI();
+        });
+
+        videoStrip.appendChild(card);
+    });
+
+    updateSelection();
+}
+
+
+/* =====================================================
+   VIDEO SELECTION
+===================================================== */
+
+function updateSelection(){
+
+    document.querySelectorAll(".video-card").forEach((card,index)=>{
+
+        card.classList.toggle("selected",index===selectedIndex);
+
+    });
+
+    const selected=document.querySelectorAll(".video-card")[selectedIndex];
+
+    if(selected){
+        selected.scrollIntoView({
+            behavior:"smooth",
+            block:"nearest",
+            inline:"nearest"
+        });
+    }
+}
+
+
+/* =====================================================
+   YOUTUBE API
+===================================================== */
+
+function onYouTubeIframeAPIReady(){
+
+    player=new YT.Player("player",{
+        width:"100%",
+        height:"100%",
+        videoId:getVideoId(videos[0].url)||"",
+        playerVars:{
+            autoplay:0,
+            controls:1,
+            enablejsapi:1,
+            rel:0,
+            playsinline:1,
+            modestbranding:1
+        },
+        events:{
+            onReady:function(){
+                playerReady=true;
+            },
+            onStateChange:function(event){
+
+                if(event.data===YT.PlayerState.PLAYING){
+                    centerPlay.textContent="Ⅱ";
+                    startHideTimer();
+                }
+
+                if(event.data===YT.PlayerState.PAUSED){
+                    centerPlay.textContent="▶";
+                    startHideTimer();
+                }
+
+                if(event.data===YT.PlayerState.ENDED){
+                    playNextVideo();
+                }
+            }
+        }
+    });
+}
+
+
+/* =====================================================
+   LOAD VIDEO
+===================================================== */
+
+function playSelectedVideo(){
+
+    const video=videos[selectedIndex];
+    if(!video)return;
+
+    const id=getVideoId(video.url);
+
+    if(!id){
+        alert("এই ভিডিওর YouTube লিংক সঠিক নয়।");
+        return;
+    }
+
+    currentIndex=selectedIndex;
+
+    if(playerReady){
+        player.loadVideoById(id);
+        controlMode="list";
+        startHideTimer();
+    }
+}
+
+
+function playNextVideo(){
+
+    if(videos.length<1)return;
+
+    selectedIndex=(currentIndex+1)%videos.length;
+
+    updateSelection();
+    playSelectedVideo();
+}
+
+
+/* =====================================================
+   PLAY / PAUSE
+===================================================== */
+
+function togglePlayPause(){
+
+    if(!playerReady)return;
+
+    const state=player.getPlayerState();
+
+    if(state===YT.PlayerState.PLAYING){
+        player.pauseVideo();
+    }else{
+        if(currentIndex!==selectedIndex){
+            playSelectedVideo();
+        }else{
+            player.playVideo();
+        }
+    }
+
+    startHideTimer();
+}
+
+centerPlay.addEventListener("click",()=>{
+    togglePlayPause();
+    showUI();
+});
+
+
+/* =====================================================
+   AUTO HIDE — 10 SECONDS
+===================================================== */
+
+function showUI(){
+
+    uiVisible=true;
+
+    playerArea.classList.remove("hud-hidden");
+
+    updateSelection();
+
+    startHideTimer();
+}
+
+
+function hideUI(){
+
+    uiVisible=false;
+
+    playerArea.classList.add("hud-hidden");
+}
+
+
+function startHideTimer(){
+
+    clearTimeout(hideTimer);
+
+    hideTimer=setTimeout(()=>{
+        hideUI();
+    },10000);
+}
+
+
+/* =====================================================
+   REMOTE NAVIGATION
+===================================================== */
+
+document.addEventListener("keydown",function(event){
+
+    const key=event.key;
+    const code=event.keyCode;
+
+    const modal=document.querySelector(".modal-overlay.show");
+
+    if(modal){
+
+        if(
+            key==="Escape" ||
+            key==="Backspace" ||
+            code===4 ||
+            code===10009
+        ){
+            event.preventDefault();
+            closeModal();
+        }
+
+        return;
+    }
+
+    const isArrow=[
+        "ArrowUp","ArrowDown","ArrowLeft","ArrowRight"
+    ].includes(key);
+
+    const isOK=(
+        key==="Enter" ||
+        key===" " ||
+        code===23 ||
+        code===13
+    );
+
+    if(isArrow){
+
+        event.preventDefault();
+
+        showUI();
+
+        if(key==="ArrowLeft" || key==="ArrowRight"){
+
+            if(controlMode==="list"){
+
+                if(key==="ArrowRight"){
+                    selectedIndex=Math.min(videos.length-1,selectedIndex+1);
+                }else{
+                    selectedIndex=Math.max(0,selectedIndex-1);
+                }
+
+                updateSelection();
+            }
+
+            return;
+        }
+
+        if(key==="ArrowDown"){
+
+            controlMode="youtube";
+
+            if(playerReady){
+                player.getIframe().focus();
+            }
+
+            return;
+        }
+
+        if(key==="ArrowUp"){
+
+            controlMode="list";
+            updateSelection();
+
+            return;
+        }
+    }
+
+
+    if(isOK){
+
+        event.preventDefault();
+
+        showUI();
+
+        if(controlMode==="list"){
+            if(selectedIndex!==currentIndex){
+                playSelectedVideo();
+            }else{
+                togglePlayPause();
+            }
+        }
+
+        return;
+    }
+
+
+    if(
+        key==="Escape" ||
+        key==="Backspace" ||
+        key==="BrowserBack" ||
+        code===4 ||
+        code===10009
+    ){
+        event.preventDefault();
+
+        if(playerReady){
+            player.pauseVideo();
+        }
+    }
+
+});
+
+
+/* =====================================================
+   SETTINGS
+===================================================== */
+
+document.getElementById("settingsBtn").addEventListener("click",()=>{
+    document.getElementById("settingsModal").classList.add("show");
+});
+
+function closeModal(){
+    document.getElementById("settingsModal").classList.remove("show");
+}
+
+
+/* =====================================================
+   WIFI + CLOCK
+===================================================== */
+
+function updateWifi(){
+    const el=document.getElementById("wifiText");
+
+    el.textContent=navigator.onLine?"● অনলাইন":"● অফলাইন";
+    el.style.color=navigator.onLine?"#45e68a":"#ff4444";
+}
+
+window.addEventListener("online",updateWifi);
+window.addEventListener("offline",updateWifi);
+
+function updateClock(){
+
+    document.getElementById("clock").textContent=
+        new Date().toLocaleTimeString("en-US",{
+            hour:"numeric",
+            minute:"2-digit",
+            hour12:true
+        });
+}
+
+
+/* =====================================================
+   INITIAL LOAD
+===================================================== */
+
+renderVideoList();
+updateWifi();
+updateClock();
+
+setInterval(updateClock,1000);
+
+const api=document.createElement("script");
+api.src="https://www.youtube.com/iframe_api";
+document.head.appendChild(api);
+
+</script>
+</body>
+</html>
+
