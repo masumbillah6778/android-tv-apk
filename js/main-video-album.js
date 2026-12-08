@@ -22,7 +22,7 @@ const defaultCards = [
         subtitle:"ইউটিউব",
         icon:"https://masumbillah6778.github.io/images/music-cover-photo/akash-mahmud.jpg",
         color:"blue",
-        url:"https://masumbillah6778.github.io/android-tv-apk/card/music-album/akash-mahmud-music-player.html",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/video-album/youtube-videos-list.html",
         password:""
     },
 
