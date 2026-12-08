@@ -29,7 +29,7 @@ const defaultCards = [
     {
         title:"ফেসবুক ভিডিও",
         subtitle:"ফেসবুক",
-        icon:"https://masumbillah6778.github.io/images/music-cover-photo/habib-ohid.jpg",
+        icon:"https://masumbillah6778.github.io/images/icon/facebook.png",
         color:"royal",
         url:"https://masumbillah6778.github.io/android-tv-apk/card/music-lyric/amar-din-gulo-sob.html",
         password:""
@@ -38,7 +38,7 @@ const defaultCards = [
     {
         title:"টিকটক ভিডিও",
         subtitle:"টিকটক",
-        icon:"☁️",
+        icon:"https://masumbillah6778.github.io/images/icon/tiktok.png",
         color:"teal",
         url:"#",
         password:"1234"
