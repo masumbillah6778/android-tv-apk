@@ -1,5 +1,7 @@
 /* =========================================================
    APP ID
+
+   প্রতিটি HTML কপির জন্য আলাদা ID দিন।
 ========================================================= */
 
 const APP_ID = "google-tv-copy-02";
@@ -9,35 +11,37 @@ const STORAGE_PREFIX = "google-tv-app:" + APP_ID + ":";
 
 /* =========================================================
    CARD CONFIGURATION
+
+   HTML থেকে কার্ড যুক্ত / পরিবর্তন / ডিলেট করবেন।
 ========================================================= */
 
 const defaultCards = [
 
     {
-        title: "আকাশ মাহমুদ",
-        subtitle: "বাছাইকৃত গান",
-        icon: "https://masumbillah6778.github.io/images/music-cover-photo/akash-mahmud.jpg",
-        color: "blue",
-        url: "https://masumbillah6778.github.io/android-tv-apk/card/music-album/akash-mahmud-music-player.html",
-        password: ""
+        title:"আকাশ মাহমুদ",
+        subtitle:"বাছাইকৃত গান",
+        icon:"https://masumbillah6778.github.io/images/music-cover-photo/akash-mahmud.jpg",
+        color:"blue",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/music-album/akash-mahmud-music-player.html",
+        password:""
     },
 
     {
-        title: "আমার দিন গুলো",
-        subtitle: "হাবিব ওয়াহিদ",
-        icon: "https://masumbillah6778.github.io/images/music-cover-photo/habib-ohid.jpg",
-        color: "royal",
-        url: "https://masumbillah6778.github.io/android-tv-apk/card/music-lyric/amar-din-gulo-sob.html",
-        password: ""
+        title:"আমার দিন গুলো",
+        subtitle:"হাবিব ওয়াহিদ",
+        icon:"https://masumbillah6778.github.io/images/music-cover-photo/habib-ohid.jpg",
+        color:"royal",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/music-lyric/amar-din-gulo-sob.html",
+        password:""
     },
 
     {
-        title: "ব্যাক",
-        subtitle: "(ডাউনলোড/আপলোড)",
-        icon: "☁️",
-        color: "teal",
-        url: "#",
-        password: "1234"
+        title:"ব্যাক",
+        subtitle:"(ডাউনলোড/আপলোড)",
+        icon:"☁️",
+        color:"teal",
+        url:"#",
+        password:"1234"
     }
 
 ];
@@ -55,66 +59,46 @@ let cards = defaultCards.map(card => ({ ...card }));
 const cardGrid = document.getElementById("cardGrid");
 const dashboard = document.getElementById("dashboard");
 
+const SELECTED_INDEX_KEY = STORAGE_PREFIX + "selectedIndex";
+
 let selectedIndex = 0;
+
+try {
+    const savedIndex = sessionStorage.getItem(SELECTED_INDEX_KEY);
+
+    if (savedIndex !== null && Number.isInteger(Number(savedIndex))) {
+        selectedIndex = Number(savedIndex);
+    }
+} catch(e) {}
+
 let pendingCardIndex = -1;
 
 
 /* =========================================================
-   RESTORE LAST SELECTED CARD
+   CARD SELECTION SOUND
 ========================================================= */
 
-const SELECTED_CARD_KEY = STORAGE_PREFIX + "selectedIndex";
-
-try {
-
-    const savedIndex = sessionStorage.getItem(SELECTED_CARD_KEY);
-
-    if (savedIndex !== null) {
-
-        const parsedIndex = Number(savedIndex);
-
-        if (
-            Number.isInteger(parsedIndex) &&
-            parsedIndex >= 0 &&
-            parsedIndex < cards.length
-        ) {
-            selectedIndex = parsedIndex;
-        }
-
-    }
-
-} catch (error) {
-    console.warn("কার্ডের নির্বাচন পুনরুদ্ধার করা যায়নি:", error);
-}
-
-
-/* =========================================================
-   REMOTE ARROW SOUND
-========================================================= */
-
-const moveSound = new Audio(
+const selectionSound = new Audio(
     "https://masumbillah6778.github.io/tones/click-tone.mp3"
 );
 
-moveSound.preload = "auto";
+selectionSound.preload = "auto";
 
-
-function playMoveSound() {
+function playSelectionSound() {
 
     try {
 
-        moveSound.currentTime = 0;
+        selectionSound.pause();
 
-        const soundPromise = moveSound.play();
+        selectionSound.currentTime = 0;
 
-        if (
-            soundPromise &&
-            typeof soundPromise.catch === "function"
-        ) {
-            soundPromise.catch(() => {});
+        const soundPlay = selectionSound.play();
+
+        if (soundPlay && typeof soundPlay.catch === "function") {
+            soundPlay.catch(() => {});
         }
 
-    } catch (error) {}
+    } catch(e) {}
 
 }
 
@@ -191,7 +175,11 @@ function renderCards() {
 
     cardGrid.innerHTML = "";
 
-    cards.forEach((card, index) => {
+    if (selectedIndex < 0 || selectedIndex >= cards.length) {
+        selectedIndex = 0;
+    }
+
+    cards.forEach((card,index) => {
 
         const a = document.createElement("a");
 
@@ -201,9 +189,13 @@ function renderCards() {
 
         a.dataset.index = index;
 
-        a.addEventListener("click", function(event) {
+        a.addEventListener("click",function(event) {
 
             event.preventDefault();
+
+            if (selectedIndex !== index) {
+                playSelectionSound();
+            }
 
             selectedIndex = index;
 
@@ -247,11 +239,15 @@ function renderCards() {
 
             lock.title = "পাসওয়ার্ডযুক্ত কার্ড";
 
-            lock.addEventListener("click", function(event) {
+            lock.addEventListener("click",function(event) {
 
                 event.preventDefault();
 
                 event.stopPropagation();
+
+                if (selectedIndex !== index) {
+                    playSelectionSound();
+                }
 
                 selectedIndex = index;
 
@@ -281,18 +277,15 @@ function renderCards() {
 function updateSelection() {
 
     try {
-
         sessionStorage.setItem(
-            SELECTED_CARD_KEY,
+            SELECTED_INDEX_KEY,
             String(selectedIndex)
         );
-
-    } catch (error) {}
-
+    } catch(e) {}
 
     const all = document.querySelectorAll(".card");
 
-    all.forEach((card, index) => {
+    all.forEach((card,index) => {
 
         card.classList.toggle(
             "selected",
@@ -336,13 +329,11 @@ function navigateToCard(index) {
     if (card.url === "#") return;
 
     try {
-
         sessionStorage.setItem(
-            SELECTED_CARD_KEY,
+            SELECTED_INDEX_KEY,
             String(index)
         );
-
-    } catch (error) {}
+    } catch(e) {}
 
     window.location.href = card.url;
 
@@ -361,19 +352,15 @@ function openPasswordModal(index) {
         "passwordCardName"
     ).textContent = cards[index].title || "কার্ড";
 
-
     document.getElementById(
         "enterPassword"
     ).value = "";
-
 
     document.getElementById(
         "passwordError"
     ).textContent = "";
 
-
     showModal("passwordModal");
-
 
     setTimeout(() => {
 
@@ -381,7 +368,7 @@ function openPasswordModal(index) {
             "enterPassword"
         ).focus();
 
-    }, 100);
+    },100);
 
 }
 
@@ -396,7 +383,6 @@ function checkPassword() {
 
     const entered =
         document.getElementById("enterPassword").value;
-
 
     if (entered === card.password) {
 
@@ -422,7 +408,6 @@ function checkPassword() {
 
         error.style.color = "#ff3d3d";
 
-
         try {
 
             if ("speechSynthesis" in window) {
@@ -442,8 +427,7 @@ function checkPassword() {
 
             }
 
-        } catch (e) {}
-
+        } catch(e) {}
 
         document.getElementById(
             "enterPassword"
@@ -476,8 +460,7 @@ function renderDetailsTable() {
 
     tbody.innerHTML = "";
 
-
-    cards.forEach((card, index) => {
+    cards.forEach((card,index) => {
 
         const tr = document.createElement("tr");
 
@@ -566,7 +549,7 @@ function renderDetailsTable() {
    PASSWORD EYE
 ========================================================= */
 
-function togglePassword(inputId, button) {
+function togglePassword(inputId,button) {
 
     const input = document.getElementById(inputId);
 
@@ -613,7 +596,7 @@ function closeModal(id) {
 
 document
     .getElementById("settingsBtn")
-    .addEventListener("click", function() {
+    .addEventListener("click",function() {
 
         showModal("settingsModal");
 
@@ -626,7 +609,7 @@ document
     .querySelectorAll(".modal-overlay")
     .forEach(overlay => {
 
-        overlay.addEventListener("click", function(event) {
+        overlay.addEventListener("click",function(event) {
 
             if (event.target === overlay) {
 
@@ -676,7 +659,7 @@ function findNextCard(direction) {
     let bestScore = Infinity;
 
 
-    elements.forEach((el, index) => {
+    elements.forEach((el,index) => {
 
         if (index === selectedIndex) return;
 
@@ -753,7 +736,9 @@ function moveSelection(direction) {
 
     const next = findNextCard(direction);
 
-    if (next !== -1) {
+    if (next !== -1 && next !== selectedIndex) {
+
+        playSelectionSound();
 
         selectedIndex = next;
 
@@ -766,11 +751,11 @@ function moveSelection(direction) {
 
             card.scrollIntoView({
 
-                behavior: "smooth",
+                behavior:"smooth",
 
-                block: "nearest",
+                block:"nearest",
 
-                inline: "nearest"
+                inline:"nearest"
 
             });
 
@@ -785,29 +770,11 @@ function moveSelection(direction) {
    TV REMOTE KEYBOARD
 ========================================================= */
 
-document.addEventListener("keydown", function(event) {
+document.addEventListener("keydown",function(event) {
 
     const key = event.key;
 
     const code = event.keyCode;
-
-
-    /* চারটি Arrow Key চাপলে ক্লিক সাউন্ড */
-
-    const isArrowKey =
-        key === "ArrowLeft" ||
-        key === "ArrowRight" ||
-        key === "ArrowUp" ||
-        key === "ArrowDown" ||
-        [37, 38, 39, 40].includes(code);
-
-
-    if (isArrowKey) {
-
-        playMoveSound();
-
-    }
-
 
     const modalOpen =
         document.querySelector(".modal-overlay.show");
@@ -835,7 +802,7 @@ document.addEventListener("keydown", function(event) {
     }
 
 
-    if (key === "ArrowRight" || code === 39) {
+    if (key === "ArrowRight") {
 
         event.preventDefault();
 
@@ -846,7 +813,7 @@ document.addEventListener("keydown", function(event) {
     }
 
 
-    if (key === "ArrowLeft" || code === 37) {
+    if (key === "ArrowLeft") {
 
         event.preventDefault();
 
@@ -857,7 +824,7 @@ document.addEventListener("keydown", function(event) {
     }
 
 
-    if (key === "ArrowDown" || code === 40) {
+    if (key === "ArrowDown") {
 
         event.preventDefault();
 
@@ -868,7 +835,7 @@ document.addEventListener("keydown", function(event) {
     }
 
 
-    if (key === "ArrowUp" || code === 38) {
+    if (key === "ArrowUp") {
 
         event.preventDefault();
 
@@ -930,7 +897,7 @@ function updateWifiStatus() {
 
     if (navigator.onLine) {
 
-        icon.setAttribute("stroke", "#45e68a");
+        icon.setAttribute("stroke","#45e68a");
 
         text.textContent = "অনলাইন";
 
@@ -938,7 +905,7 @@ function updateWifiStatus() {
 
     } else {
 
-        icon.setAttribute("stroke", "#ff3d3d");
+        icon.setAttribute("stroke","#ff3d3d");
 
         text.textContent = "অফলাইন";
 
@@ -949,9 +916,9 @@ function updateWifiStatus() {
 }
 
 
-window.addEventListener("online", updateWifiStatus);
+window.addEventListener("online",updateWifiStatus);
 
-window.addEventListener("offline", updateWifiStatus);
+window.addEventListener("offline",updateWifiStatus);
 
 
 /* =========================================================
@@ -963,13 +930,13 @@ function updateClock() {
     const now = new Date();
 
     const time =
-        now.toLocaleTimeString("en-US", {
+        now.toLocaleTimeString("en-US",{
 
-            hour: "numeric",
+            hour:"numeric",
 
-            minute: "2-digit",
+            minute:"2-digit",
 
-            hour12: true
+            hour12:true
 
         });
 
@@ -990,15 +957,15 @@ try {
 
     updateClock();
 
-    setInterval(updateClock, 1000);
+    setInterval(updateClock,1000);
 
     setTimeout(() => {
 
         dashboard.focus();
 
-    }, 200);
+    },200);
 
-} catch (error) {
+} catch(error) {
 
     console.error(
         "APP ID:",
