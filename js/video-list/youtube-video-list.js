@@ -45,8 +45,8 @@ window.videos = [
         url: "https://youtu.be/S6REC5SKe44?si=8oIyB-iWplS-tFoz"
     },
     {
-        title: "১০. মন পিঞ্জিরায়",
-        subtitle: "বারি সিদ্দিকি",
-        url: "#"
+        title: "১০. বলবো নাগো আর কোনোদিন",
+        subtitle: "বাউল সুকুমার",
+        url: "https://youtu.be/k51d-szCwI4?si=ZPT-BDV7JXR92Fwz"
     }
 ];
