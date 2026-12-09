@@ -1,23 +1,23 @@
 window.videos = [
     {
-        title: "প্রথম গান",
-        subtitle: "শিল্পীর নাম",
+        title: "১. মানুষ নামের আপনজন",
+        subtitle: "ক্ষ্যাপা মুসা",
         url: "https://youtu.be/9fP6ddE33V0?si=fk-3RsVICot0uLxP"
     },
     {
-        title: "দ্বিতীয় গান",
-        subtitle: "শিল্পীর নাম",
+        title: "২. জীবন গেল ভুলে ভুলে",
+        subtitle: "শাহীন খান",
         url: "https://youtu.be/a1o3ewq2ri8?si=QpnK2vZc-Wz88D9m"
     },
     {
-        title: "তৃতীয় গান",
-        subtitle: "শিল্পীর নাম",
+        title: "৩. পিরিতি যে কত জ্বালা",
+        subtitle: "শিমুল ও ঝিনুক",
         url: "https://youtu.be/iVM5Y4BvTF0?si=am4F12OFmaRlnu2H"
     },
     {
-        title: "চতুর্থ গান",
-        subtitle: "শিল্পীর নাম",
-        url: "https://youtu.be/VIDEO_ID_4"
+        title: "৪. একুল গেল ওকুল গেলো",
+        subtitle: "মিলন",
+        url: "https://youtu.be/Z748r1LgNmQ?si=Hwq5WoD-yo-HSkhV"
     },
     {
         title: "পঞ্চম গান",
