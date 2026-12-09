@@ -17,7 +17,7 @@ window.videos = [
     {
         title: "৪. একুল গেল ওকুল গেলো",
         subtitle: "মিলন",
-        url: "https://youtu.be/Z748r1LgNmQ?si=Hwq5WoD-yo-HSkhV"
+        url: "https://youtu.be/Z748r1LgNmQ?si=guuDiT6UrEdfLBBI"
     },
     {
         title: "পঞ্চম গান",
