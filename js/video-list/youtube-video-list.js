@@ -35,8 +35,8 @@ window.videos = [
         url: "https://youtu.be/32hVCqniVnI?si=YRJWQaoyAT9BBHuJ"
     },
     {
-        title: "অষ্টম গান",
-        subtitle: "শিল্পীর নাম",
-        url: "https://youtu.be/VIDEO_ID_8"
+        title: "৮. মন পিঞ্জিরায়",
+        subtitle: "রাকিব মোসাব্বির ও শিল্পী বিশ্বাস",
+        url: "https://youtu.be/j-N2SXV3SvY?si=TtBd22IiWzumXyso"
     }
 ];
