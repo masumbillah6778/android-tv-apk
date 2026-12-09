@@ -38,5 +38,15 @@ window.videos = [
         title: "৮. মন পিঞ্জিরায়",
         subtitle: "রাকিব মোসাব্বির ও শিল্পী বিশ্বাস",
         url: "https://youtu.be/j-N2SXV3SvY?si=TtBd22IiWzumXyso"
+    },
+    {
+        title: "৯. সোয়া চান পাখি",
+        subtitle: "বারী সিদ্দিকী",
+        url: "https://youtu.be/S6REC5SKe44?si=8oIyB-iWplS-tFoz"
+    },
+    {
+        title: "১০. মন পিঞ্জিরায়",
+        subtitle: "বারি সিদ্দিকি",
+        url: "#"
     }
 ];
