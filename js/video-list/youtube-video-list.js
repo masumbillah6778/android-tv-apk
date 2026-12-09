@@ -30,9 +30,9 @@ window.videos = [
         url: "https://youtu.be/PCnNcGCxD9o?si=5szAX4kfbT4x-XXX"
     },
     {
-        title: "সপ্তম গান",
-        subtitle: "শিল্পীর নাম",
-        url: "https://youtu.be/VIDEO_ID_7"
+        title: "৭. বিয়ে করা মানে",
+        subtitle: "দুর্জয় বড়ুয়া",
+        url: "https://youtu.be/32hVCqniVnI?si=YRJWQaoyAT9BBHuJ"
     },
     {
         title: "অষ্টম গান",
