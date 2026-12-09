@@ -25,9 +25,9 @@ window.videos = [
         url: "https://youtu.be/44E6xD8YJL0?si=wXM6p0-AjSh-RxT_"
     },
     {
-        title: "ষষ্ঠ গান",
-        subtitle: "শিল্পীর নাম",
-        url: "https://youtu.be/VIDEO_ID_6"
+        title: "৬. পাখি গেছে আমার উড়িয়া",
+        subtitle: "আকাশ মাহমুদ ও লায়লা",
+        url: "https://youtu.be/PCnNcGCxD9o?si=5szAX4kfbT4x-XXX"
     },
     {
         title: "সপ্তম গান",
