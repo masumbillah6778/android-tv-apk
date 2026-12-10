@@ -5,3 +5,11 @@
 Client secret:
 
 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
+
+
+API key created:
+
+AIzaSyA9qKhb9ruxe2OGcoKiidnsVr8niKsBWoM
+
+
+
