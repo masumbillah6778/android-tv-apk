@@ -67,9 +67,6 @@ const defaultCards = [
 
 /* =========================================================
    SOURCE OF TRUTH
-
-   কার্ডের তালিকা HTML থেকেই আসবে।
-   LocalStorage কার্ডের তালিকাকে পরিবর্তন করবে না।
 ========================================================= */
 
 let cards = defaultCards.map(card => ({ ...card }));
@@ -80,8 +77,48 @@ let cards = defaultCards.map(card => ({ ...card }));
 const cardGrid = document.getElementById("cardGrid");
 const dashboard = document.getElementById("dashboard");
 
+const SELECTED_INDEX_KEY = STORAGE_PREFIX + "selectedIndex";
+
 let selectedIndex = 0;
+
+try {
+    const savedIndex = sessionStorage.getItem(SELECTED_INDEX_KEY);
+
+    if (savedIndex !== null && Number.isInteger(Number(savedIndex))) {
+        selectedIndex = Number(savedIndex);
+    }
+} catch(e) {}
+
 let pendingCardIndex = -1;
+
+
+/* =========================================================
+   CARD SELECTION SOUND
+========================================================= */
+
+const selectionSound = new Audio(
+    "https://masumbillah6778.github.io/tones/click-tone.mp3"
+);
+
+selectionSound.preload = "auto";
+
+function playSelectionSound() {
+
+    try {
+
+        selectionSound.pause();
+
+        selectionSound.currentTime = 0;
+
+        const soundPlay = selectionSound.play();
+
+        if (soundPlay && typeof soundPlay.catch === "function") {
+            soundPlay.catch(() => {});
+        }
+
+    } catch(e) {}
+
+}
 
 
 /* =========================================================
@@ -156,6 +193,10 @@ function renderCards() {
 
     cardGrid.innerHTML = "";
 
+    if (selectedIndex < 0 || selectedIndex >= cards.length) {
+        selectedIndex = 0;
+    }
+
     cards.forEach((card,index) => {
 
         const a = document.createElement("a");
@@ -169,6 +210,10 @@ function renderCards() {
         a.addEventListener("click",function(event) {
 
             event.preventDefault();
+
+            if (selectedIndex !== index) {
+                playSelectionSound();
+            }
 
             selectedIndex = index;
 
@@ -218,6 +263,10 @@ function renderCards() {
 
                 event.stopPropagation();
 
+                if (selectedIndex !== index) {
+                    playSelectionSound();
+                }
+
                 selectedIndex = index;
 
                 updateSelection();
@@ -244,6 +293,13 @@ function renderCards() {
 ========================================================= */
 
 function updateSelection() {
+
+    try {
+        sessionStorage.setItem(
+            SELECTED_INDEX_KEY,
+            String(selectedIndex)
+        );
+    } catch(e) {}
 
     const all = document.querySelectorAll(".card");
 
@@ -289,6 +345,13 @@ function navigateToCard(index) {
     if (!card || !card.url) return;
 
     if (card.url === "#") return;
+
+    try {
+        sessionStorage.setItem(
+            SELECTED_INDEX_KEY,
+            String(index)
+        );
+    } catch(e) {}
 
     window.location.href = card.url;
 
@@ -691,7 +754,9 @@ function moveSelection(direction) {
 
     const next = findNextCard(direction);
 
-    if (next !== -1) {
+    if (next !== -1 && next !== selectedIndex) {
+
+        playSelectionSound();
 
         selectedIndex = next;
 
