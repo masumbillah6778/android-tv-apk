@@ -48,5 +48,22 @@ window.videos = [
         title: "১০. বলবো নাগো আর কোনোদিন",
         subtitle: "বাউল সুকুমার",
         url: "https://youtu.be/k51d-szCwI4?si=ZPT-BDV7JXR92Fwz"
+    },
+    {
+        title: "১১. তোর মায়ার পইড়া জিবন নষ্ট",
+        subtitle: "আনোয়ার ফকির",
+        url: "https://youtu.be/N1ycgU2vl-Y?si=4paTStsAsPjlCw_W"
+    },
+    
+    {
+        title: "১২. আমার বাড়ির সামনে দিয়া",
+        subtitle: "শান্ত",
+        url: "https://youtu.be/dUBN2apXHgY?si=fBquI9x9v8-mPIkd"
+    },
+    
+    {
+        title: "১৩. বলবো নাগো আর কোনোদিন",
+        subtitle: "বাউল সুকুমার",
+        url: "#"
     }
 ];
