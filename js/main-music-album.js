@@ -41,7 +41,7 @@ const defaultCards = [
         icon:"☁️",
         color:"teal",
         url:"#",
-        password:"1234"
+        password:""
     }
 
 ];
