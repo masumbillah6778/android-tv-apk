@@ -26,8 +26,35 @@ const defaultCards = [
         password:""
     },
    
+   {
+        title:"ইন্ডিয়ান বাংলা গান",
+        subtitle:"ইউটিউব",
+        icon:"https://masumbillah6778.github.io/images/icon/youtube.png",
+        color:"blue",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/video-album/youtube-videos-list.html",
+        password:""
+    },
+   
+   {
+        title:"হিন্দি গান",
+        subtitle:"ইউটিউব",
+        icon:"https://masumbillah6778.github.io/images/icon/youtube.png",
+        color:"blue",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/video-album/youtube-videos-list.html",
+        password:""
+    },
+   
+   {
+        title:"পাকিস্তানি গান",
+        subtitle:"ইউটিউব",
+        icon:"https://masumbillah6778.github.io/images/icon/youtube.png",
+        color:"blue",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/video-album/youtube-videos-list.html",
+        password:""
+    },
+   
     {
-        title:"বাংলা মুভি এক্সিলেশন",
+        title:"বাংলা মুভি এক্সপ্লেন",
         subtitle:"ইউটিউব",
         icon:"https://masumbillah6778.github.io/images/icon/youtube.png",
         color:"blue",
