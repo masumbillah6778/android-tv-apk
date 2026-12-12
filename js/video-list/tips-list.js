@@ -1,8 +1,8 @@
 window.videos = [
     {
-        title: "১. মানুষ নামের আপনজন",
-        subtitle: "ক্ষ্যাপা মুসা",
-        url: "https://youtu.be/9fP6ddE33V0?si=fk-3RsVICot0uLxP"
+        title: "১. চুলের খুকশি",
+        subtitle: "খুকশি",
+        url: "https://youtu.be/FJvhtwafaDg?si=r61pWQ-fSzvuGbYP"
     },
     {
         title: "২. জনম গেল ভুলে ভুলে",
