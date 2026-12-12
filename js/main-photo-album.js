@@ -20,18 +20,18 @@ const defaultCards = [
     {
         title:"পারিবারিক ছবি",
         subtitle:"ফ্যামিলি",
-        icon:"https://masumbillah6778.github.io/images/icon/image.png,
+        icon:"https://masumbillah6778.github.io/images/icon/image.png",
         color:"blue",
         url:"https://masumbillah6778.github.io/android-tv-apk/card/photos/family-photo-gallery.html",
         password:""
     },
 
     {
-        title:"ফেসবুক ভিডিও",
-        subtitle:"ফেসবুক",
-        icon:"https://masumbillah6778.github.io/images/icon/facebook.png",
+        title:"ছবি",
+        subtitle:"ফটো",
+        icon:"https://masumbillah6778.github.io/images/icon/image.png",
         color:"royal",
-        url:"https://masumbillah6778.github.io/android-tv-apk/card/music-lyric/amar-din-gulo-sob.html",
+        url:"#",
         password:""
     },
 
