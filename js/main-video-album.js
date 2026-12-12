@@ -62,6 +62,14 @@ const defaultCards = [
         password:""
     },
    
+   {
+        title:"টিপস",
+        subtitle:"ইউটিউব",
+        icon:"https://masumbillah6778.github.io/images/icon/youtube.png",
+        color:"blue",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/video-album/tips.html",
+    },
+   
     {
         title:"ফেসবুক ভিডিও",
         subtitle:"ফেসবুক",
