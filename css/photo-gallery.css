@@ -1,0 +1,165 @@
+/* =========================================
+   FULL SCREEN GALLERY LAYOUT
+========================================= */
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+.dashboard {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0;
+    overflow: hidden;
+}
+
+/* হেডার আগের মতোই থাকবে */
+.dashboard > header {
+    flex: 0 0 auto;
+    width: 100%;
+    margin: 0 !important;
+}
+
+/* হেডারের নিচে পুরো জায়গা গ্যালারির */
+.gallery-frame {
+    flex: 1 1 auto;
+    width: 100%;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    overflow: hidden;
+
+    background-image: url("https://masumbillah6778.github.io/images/stone-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* অতিরিক্ত বাইরের বর্ডার ও প্যাডিং সরানো */
+.gallery-frame .main-content,
+.gallery-frame .main-content main,
+.gallery-frame .container,
+.gallery-frame .content,
+.gallery-frame .slide-box {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+/* গ্যালারি কনটেন্ট */
+.gallery-frame .content {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* গ্যালারির শিরোনাম থাকবে */
+.gallery-frame .heading {
+    flex: 0 0 auto;
+    margin: 0 !important;
+    border: none !important;
+    border-bottom: none !important;
+}
+
+/* ছবির স্ক্রল অংশ পুরো জায়গা নেবে */
+.gallery-frame .main-slide-box {
+    flex: 1 1 auto;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* ছবির গ্রিড */
+#imageGallery {
+    width: 100%;
+    min-height: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    column-gap: 0 !important;
+    row-gap: 0 !important;
+}
+
+/* প্রতিটি ছবির কার্ডে শুধু মাল্টি বর্ডার থাকবে */
+#imageGallery .card {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow:
+        2px 2px 5px red,
+        -2px -2px 5px green !important;
+}
+
+/* ছবির স্বাভাবিক অনুপাত বজায় থাকবে */
+#imageGallery .card-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* নির্বাচিত ছবির সায়ান বর্ডার বজায় থাকবে */
+#imageGallery .card.selected {
+    outline: 4px solid #00e5ff !important;
+    outline-offset: -4px;
+    box-shadow:
+        0 0 0 3px #00e5ff,
+        0 0 18px #00e5ff,
+        0 0 28px rgba(0,229,255,.8) !important;
+}
+
+/* মোবাইলেও কোনো বাইরের মার্জিন-প্যাডিং নয় */
+@media (max-width: 600px) {
+    .dashboard {
+        padding: 0 !important;
+    }
+
+    .gallery-frame {
+        padding: 0 !important;
+    }
+
+    #imageGallery {
+        column-gap: 0 !important;
+        row-gap: 0 !important;
+    }
+}
+
+/* টিভি ও বড় স্ক্রিনেও একই নিয়ম */
+@media (min-width: 1200px) {
+    .gallery-frame {
+        height: auto !important;
+    }
+
+    .gallery-frame .main-slide-box {
+        padding: 0 !important;
+    }
+}
