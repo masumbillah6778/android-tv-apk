@@ -1,7 +1,7 @@
 window.videos = [
     {
-        title: "১. চুলের খুকশি",
-        subtitle: "খুকশি",
+        title: "১. চুলের খুশকি",
+        subtitle: "খুশকি",
         url: "https://youtu.be/FJvhtwafaDg?si=r61pWQ-fSzvuGbYP"
     },
     {
