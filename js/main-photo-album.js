@@ -18,11 +18,11 @@ const STORAGE_PREFIX = "google-tv-app:" + APP_ID + ":";
 const defaultCards = [
 
     {
-        title:"ইউটিউব ভিডিও",
+        title:"পারিবারিক ছবি",
         subtitle:"ইউটিউব",
         icon:"https://masumbillah6778.github.io/images/icon/youtube.png",
         color:"blue",
-        url:"https://masumbillah6778.github.io/android-tv-apk/card/video-album/youtube-videos-list.html",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/photos/family-photo-gallery.html",
         password:""
     },
 
@@ -36,12 +36,12 @@ const defaultCards = [
     },
 
     {
-        title:"টিকটক ভিডিও",
-        subtitle:"টিকটক",
-        icon:"https://masumbillah6778.github.io/images/icon/tiktok.png",
+        title:"পিয়ানো নোট",
+        subtitle:"পিয়ানো",
+        icon:"https://masumbillah6778.github.io/images/icon/image.png",
         color:"teal",
-        url:"#",
-        password:"1234"
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/photos/piano-photo-gallery.html",
+        password:""
     },
 
     {
