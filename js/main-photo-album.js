@@ -22,7 +22,7 @@ const defaultCards = [
         subtitle:"পারিবারিক",
         icon:"❤️",
         color:"blue",
-        url:"#",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/photos/family-photo-album.html",
         password:""
     },
 
