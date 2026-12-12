@@ -5,9 +5,9 @@ window.videos = [
         url: "https://youtu.be/FJvhtwafaDg?si=r61pWQ-fSzvuGbYP"
     },
     {
-        title: "২. জনম গেল ভুলে ভুলে",
-        subtitle: "শাহীন খান",
-        url: "https://youtu.be/a1o3ewq2ri8?si=QpnK2vZc-Wz88D9m"
+        title: "২. চুলের খুশকি-২",
+        subtitle: "খুশকি",
+        url: "https://youtu.be/ZlgHNdel-R4?si=UHyxktPW0Si69XXT"
     },
     {
         title: "৩. পিরিতি যে কত জ্বালা",
