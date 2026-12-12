@@ -45,20 +45,20 @@ const defaultCards = [
     },
 
     {
-        title:"MP4 ভিডিও",
-        subtitle:"MP4",
-        icon:"https://masumbillah6778.github.io/images/music-cover-photo/habib-ohid.jpg",
+        title:"ছবি",
+        subtitle:"ফটো",
+        icon:"https://masumbillah6778.github.io/images/icon/image.png",
         color:"royal",
-        url:"https://masumbillah6778.github.io/android-tv-apk/card/music-lyric/amar-din-gulo-sob.html",
+        url:"#",
         password:""
     },
 
     {
-        title:"ওয়েবসাইট ভিডিও",
-        subtitle:"ওয়েবসাইট",
-        icon:"https://masumbillah6778.github.io/images/music-cover-photo/habib-ohid.jpg",
+        title:"ছবি",
+        subtitle:"ফটো",
+        icon:"https://masumbillah6778.github.io/images/icon/image.png",
         color:"royal",
-        url:"https://masumbillah6778.github.io/android-tv-apk/card/music-lyric/amar-din-gulo-sob.html",
+        url:"#",
         password:""
     }
 
