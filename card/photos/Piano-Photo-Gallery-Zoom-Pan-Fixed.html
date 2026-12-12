@@ -1,0 +1,1747 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Google TV Piano Images Gallery">
+<title>Piano Images Gallery</title>
+
+<style>
+@import url('https://masumbillah6778.github.io/css/android-tv.css');
+@import url('https://masumbillah6778.github.io/fonts/bangla/bangla-custom-font.css');
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+.dashboard {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.dashboard > header { flex-shrink: 0; }
+
+.gallery-frame {
+    flex: 1 1 auto;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+    /* Override the external .card-grid layout: this gallery must use the full width. */
+    display: block !important;
+    grid-template-columns: none !important;
+    grid-template-rows: none !important;
+    background-image: url("https://masumbillah6778.github.io/images/stone-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    box-sizing: border-box;
+}
+
+.gallery-frame > .main-content {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+}
+.gallery-frame .main-content > main {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: transparent;
+    border: 0;
+    box-sizing: border-box;
+}
+.gallery-frame .container {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+}
+.gallery-frame .content {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    border: 0;
+}
+.gallery-frame .heading {
+    flex-shrink: 0;
+    background: rgba(0,0,0,.8);
+    border-bottom: 0;
+    color: red;
+    padding: 5px;
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+    animation: galleryHeadingColor 6s linear infinite;
+}
+@keyframes galleryHeadingColor {
+    0% { color: green; }
+    20% { color: red; }
+    40% { color: yellow; }
+    60% { color: blue; }
+    80% { color: magenta; }
+    100% { color: gold; }
+}
+
+.gallery-frame .main-slide-box {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 0;
+    scrollbar-width: thin;
+    scrollbar-color: red #111;
+}
+.gallery-frame .slide-box {
+    width: 100%;
+    min-height: 100%;
+}
+
+/* MASONRY GRID */
+
+#imageGallery {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    grid-auto-flow: row;
+    grid-auto-rows: auto;
+    column-gap: 12px;
+    row-gap: 10px;
+    align-items: start;
+    border: 0;
+    padding: 0 !important;
+    margin: 0;
+}
+
+#imageGallery .card {
+    min-width: 0;
+    align-self: start;
+    display: block;
+    position: relative;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #111;
+    text-decoration: none;
+    box-shadow: 2px 2px 5px red,-2px -2px 5px green;
+    outline: none;
+}
+
+#imageGallery .card-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    min-height: 0;
+    height: auto !important;
+    object-fit: contain;
+    vertical-align: top;
+}
+
+#imageGallery .card.selected {
+    outline: 4px solid #00e5ff !important;
+    outline-offset: -4px;
+    box-shadow: 0 0 0 3px #00e5ff,0 0 18px #00e5ff,0 0 28px rgba(0,229,255,.8) !important;
+    transform: scale(1.035);
+    z-index: 5;
+}
+
+#imageGallery .card.selected::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 3px solid #00e5ff;
+    box-shadow: inset 0 0 15px rgba(0,229,255,.7);
+    pointer-events: none;
+    border-radius: 8px;
+}
+
+/* CUSTOM IMAGE VIEWER */
+
+.image-viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0,0,0,.97);
+    color: #fff;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+.image-viewer.open {
+    display: flex;
+    flex-direction: column;
+}
+
+.viewer-toolbar {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px;
+    background: linear-gradient(to bottom,rgba(0,0,0,.75),transparent);
+}
+
+.viewer-btn {
+    width: 46px;
+    height: 46px;
+    border: 0;
+    border-radius: 4px;
+    color: #fff;
+    background: rgba(40,40,40,.85);
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+}
+
+.viewer-btn:focus,
+.viewer-btn:focus-visible,
+.viewer-arrow:focus,
+.viewer-arrow:focus-visible,
+.viewer-thumb:focus,
+.viewer-thumb:focus-visible {
+    outline: 4px solid #00e5ff !important;
+    outline-offset: 2px;
+    box-shadow: 0 0 12px #00e5ff !important;
+    z-index: 30;
+}
+
+/* জুম অবস্থায় জুম বাটনের সিলেকশন আরও স্পষ্ট থাকবে */
+#viewerZoom:focus,
+#viewerZoom:focus-visible {
+    outline: 4px solid #00e5ff !important;
+    outline-offset: 3px;
+    box-shadow: 0 0 12px #00e5ff, 0 0 22px #00e5ff !important;
+    background: #075b78;
+    z-index: 50;
+}
+
+.viewer-stage {
+    position: relative;
+    cursor: grab;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    touch-action: none;
+}
+
+.viewer-image {
+    --viewer-image-width: auto;
+    --viewer-image-height: auto;
+    --viewer-x: 0px;
+    --viewer-y: 0px;
+    --viewer-scale: 1;
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    max-width: none;
+    max-height: none;
+    width: var(--viewer-image-width, auto);
+    height: var(--viewer-image-height, auto);
+    visibility: hidden;
+    transform: translate(-50%, -50%) translate(var(--viewer-x, 0px), var(--viewer-y, 0px)) scale(var(--viewer-scale, 1));
+    object-fit: contain;
+    transform-origin: center center;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.viewer-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 60px;
+    height: 80px;
+    border: 0;
+    border-radius: 5px;
+    background: rgba(0,0,0,.45);
+    color: #fff;
+    font-size: 34px;
+    cursor: pointer;
+    outline: none;
+}
+.viewer-arrow.left { left: 12px; }
+.viewer-arrow.right { right: 12px; }
+
+.viewer-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 12;
+    padding: 14px 65px;
+    text-align: center;
+    font-size: 17px;
+    color: #fff;
+    background: linear-gradient(transparent,rgba(0,0,0,.85));
+    pointer-events: none;
+}
+
+.viewer-info {
+    position: absolute;
+    top: 12px;
+    left: 15px;
+    z-index: 15;
+    font-size: 14px;
+    color: #ddd;
+    background: rgba(0,0,0,.45);
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+.viewer-thumbs {
+    display: none;
+    flex-shrink: 0;
+    width: 100%;
+    height: 105px;
+    padding: 8px;
+    gap: 9px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    background: rgba(0,0,0,.9);
+    border-top: 1px solid #444;
+}
+.viewer-thumbs.show { display: flex; }
+
+.viewer-thumb {
+    flex: 0 0 85px;
+    height: 82px;
+    padding: 2px;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    background: #222;
+    cursor: pointer;
+    outline: none;
+}
+.viewer-thumb.active {
+    border-color: #00e5ff;
+    box-shadow: 0 0 10px #00e5ff;
+}
+.viewer-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.viewer-loading {
+    position: absolute;
+    z-index: 5;
+    color: #fff;
+    font-size: 16px;
+    display: none;
+}
+.viewer-loading.show { display: block; }
+.viewer-image.loaded { visibility: visible; }
+.image-viewer.zoom-active .viewer-stage { cursor: grab; }
+.image-viewer.zoom-active .viewer-stage.dragging { cursor: grabbing; }
+body.viewer-open { overflow: hidden; }
+
+@media (min-width:1200px) {
+    .viewer-btn {
+        width: 52px;
+        height: 52px;
+    }
+    .viewer-arrow {
+        width: 60px;
+        height: 80px;
+    }
+    .viewer-caption {
+        font-size: 22px;
+        padding: 20px;
+    }
+}
+
+@media (max-width:600px) {
+    .viewer-toolbar {
+        gap: 3px;
+        padding: 5px;
+    }
+    .viewer-btn {
+        width: 39px;
+        height: 39px;
+        font-size: 17px;
+    }
+    .viewer-arrow {
+        width: 42px;
+        height: 65px;
+        font-size: 26px;
+    }
+    .viewer-arrow.left { left: 3px; }
+    .viewer-arrow.right { right: 3px; }
+    .viewer-caption {
+        padding: 12px 45px;
+        font-size: 14px;
+    }
+    .viewer-info {
+        top: 55px;
+        font-size: 12px;
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (min-width:601px) and (max-width:1024px) {
+    #imageGallery {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+        column-gap: 10px;
+    }
+}
+
+@media (max-width:600px) {
+    #imageGallery {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        column-gap: 8px;
+        row-gap: 10px;
+    }
+}
+
+#settingsModal { display: none; }
+#settingsModal.show { display: flex; }
+#settingsModal .modal { max-width: 420px; }
+
+.settings-info {
+    color: #dce6ff;
+    text-align: center;
+    line-height: 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard" id="dashboard" tabindex="0">
+
+<header>
+    <div class="header-left">
+        <div class="home-icon">⌂</div>
+        <div>
+            <div class="brand">Google TV™</div>
+            <div class="subtitle">স্মার্ট তথ্য ব্যবস্থাপনা অ্যাপ</div>
+        </div>
+    </div>
+
+    <div class="header-center">সকল ছবির অ্যালবাম</div>
+
+    <div class="header-right">
+        <div class="wifi-box">
+            <svg id="wifiIcon" viewBox="0 0 24 24">
+                <path id="wifiPath"
+                    d="M2 8.5C7.5 3.8 16.5 3.8 22 8.5M5 12c3.9-3.3 10.1-3.3 14 0M8.5 15.5c2-1.7 5-1.7 7 0M12 19h.01"
+                    fill="none" stroke="#45e68a" stroke-width="2"
+                    stroke-linecap="round"/>
+            </svg>
+            <span id="wifiText">অনলাইন</span>
+        </div>
+
+        <div class="clock" id="clock"></div>
+        <button class="settings-btn" id="settingsBtn" type="button" title="সেটিংস">⚙</button>
+    </div>
+</header>
+
+<main class="card-grid gallery-frame" id="galleryFrame">
+    <div class="main-content">
+        <main>
+            <div class="container">
+                <section class="content">
+
+                    <div class="heading">পিয়ানো ফটো গ্যালারি</div>
+
+                    <div class="main-slide-box" id="scrollbar">
+                        <div class="slide-box">
+                            <div class="image-box" id="imageGallery"></div>
+                        </div>
+                    </div>
+
+                </section>
+            </div>
+        </main>
+    </div>
+</main>
+</div>
+
+<div class="wave"></div>
+
+<div class="modal-overlay" id="settingsModal">
+    <div class="modal">
+        <button class="modal-close" id="settingsClose" type="button">×</button>
+        <h2>⚙ সেটিংস</h2>
+        <div class="settings-info">
+            <p>Google TV™</p>
+            <p>পিয়ানো ফটো গ্যালারি</p>
+            <p id="settingsWifi">Wi-Fi: অনলাইন</p>
+        </div>
+    </div>
+</div>
+
+<!-- CUSTOM VIEWER -->
+
+<div class="image-viewer" id="imageViewer" aria-hidden="true">
+
+    <div class="viewer-toolbar">
+        <button class="viewer-btn" id="viewerZoom" type="button"
+                title="Zoom In" aria-label="Zoom In">
+            <i class="fa-solid fa-magnifying-glass-plus"></i>
+        </button>
+
+        <button class="viewer-btn" id="viewerSlideshow" type="button"
+                title="Slideshow" aria-label="Slideshow">
+            <i class="fa-solid fa-play"></i>
+        </button>
+
+        <button class="viewer-btn" id="viewerThumbToggle" type="button"
+                title="Thumbnails" aria-label="Thumbnails">
+            <i class="fa-solid fa-images"></i>
+        </button>
+
+        <button class="viewer-btn" id="viewerClose" type="button"
+                title="Close" aria-label="Close">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div class="viewer-info" id="viewerInfo"></div>
+
+    <div class="viewer-stage" id="viewerStage">
+        <div class="viewer-loading" id="viewerLoading">ছবি লোড হচ্ছে...</div>
+        <img class="viewer-image" id="viewerImage" alt="">
+
+        <button class="viewer-arrow left" id="viewerPrev"
+                type="button" aria-label="Previous">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+
+        <button class="viewer-arrow right" id="viewerNext"
+                type="button" aria-label="Next">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <div class="viewer-caption" id="viewerCaption"></div>
+    </div>
+
+    <div class="viewer-thumbs" id="viewerThumbs"></div>
+</div>
+
+<script>
+/* =========================================
+   DASHBOARD CLOCK
+========================================= */
+
+function updateClock() {
+    const clock = document.getElementById("clock");
+    if (!clock) return;
+
+    clock.textContent = new Intl.DateTimeFormat("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+    }).format(new Date());
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+
+/* =========================================
+   WIFI STATUS
+========================================= */
+
+function updateWifiStatus() {
+    const online = navigator.onLine;
+    const text = document.getElementById("wifiText");
+    const path = document.getElementById("wifiPath");
+    const settings = document.getElementById("settingsWifi");
+
+    if (text) text.textContent = online ? "অনলাইন" : "অফলাইন";
+    if (settings) settings.textContent = "Wi-Fi: " + (online ? "অনলাইন" : "অফলাইন");
+    if (path) path.setAttribute("stroke", online ? "#45e68a" : "#ff3333");
+}
+
+window.addEventListener("online", updateWifiStatus);
+window.addEventListener("offline", updateWifiStatus);
+updateWifiStatus();
+
+
+/* =========================================
+   SETTINGS MODAL
+========================================= */
+
+const settingsModal = document.getElementById("settingsModal");
+
+function openSettings() {
+    settingsModal.classList.add("show");
+    document.getElementById("settingsClose").focus();
+}
+
+function closeSettings() {
+    settingsModal.classList.remove("show");
+    document.getElementById("settingsBtn").focus();
+}
+
+document.getElementById("settingsBtn").addEventListener("click", openSettings);
+document.getElementById("settingsClose").addEventListener("click", closeSettings);
+
+settingsModal.addEventListener("click", function(event) {
+    if (event.target === settingsModal) closeSettings();
+});
+
+
+/* =========================================
+   GALLERY IMAGE DATA
+========================================= */
+
+const galleryImages = [
+    {
+        src: "https://github.com/masumbillah6778bd/family-photos/raw/main/tania3.jpg",
+        thumb: "https://github.com/masumbillah6778bd/family-photos/raw/main/tania3.jpg",
+        alt: "Image",
+        caption: "Images Caption 1"
+    },
+    {
+        src: "https://masumbillah6778.github.io/images/thumbnail/akash-mahmud.jpg",
+        thumb: "https://masumbillah6778.github.io/images/thumbnail/akash-mahmud.jpg",
+        alt: "Image",
+        caption: "Images Caption 2"
+    },
+    {
+        src: "https://masumbillah6778.github.io/images/music-thumbnail-10",
+        thumb: "https://masumbillah6778.github.io/images/music-thumbnail-10",
+        alt: "Image Gallery",
+        caption: "Images Caption 3"
+    }
+];
+
+
+/* =========================================
+   GALLERY ELEMENTS
+========================================= */
+
+const gallery = document.getElementById("imageGallery");
+
+let selectedIndex = 0;
+let viewerReturnElement = null;
+
+
+/* =========================================
+   MASONRY LAYOUT
+========================================= */
+
+function updateMasonryLayout() {
+    /*
+       এখন CSS Grid স্বাভাবিক auto row ব্যবহার করে।
+       প্রতিটি কার্ডের উচ্চতা তার ছবির intrinsic aspect ratio থেকে আসে।
+       কৃত্রিম row-span নেই—তাই কালো ফাঁকা কার্ড বা overlap তৈরি হবে না।
+    */
+    if (!gallery) return;
+    gallery.querySelectorAll(".card-image").forEach(img => {
+        if (img.complete && img.naturalWidth) {
+            img.style.height = "auto";
+        }
+    });
+}
+
+window.addEventListener("resize", updateMasonryLayout);
+
+if ("ResizeObserver" in window && gallery) {
+    const galleryResizeObserver = new ResizeObserver(() => updateMasonryLayout());
+    galleryResizeObserver.observe(gallery);
+}
+
+
+/* =========================================
+   CARD SELECTION
+========================================= */
+
+function getVisibleCards() {
+    return [...gallery.querySelectorAll(".card")];
+}
+
+function updateSelection() {
+    const elements = getVisibleCards();
+
+    if (!elements.length) {
+        selectedIndex = -1;
+        return;
+    }
+
+    if (selectedIndex < 0 || selectedIndex >= elements.length) {
+        selectedIndex = 0;
+    }
+
+    elements.forEach((element, index) => {
+        element.classList.toggle("selected", index === selectedIndex);
+        element.setAttribute("tabindex", index === selectedIndex ? "0" : "-1");
+    });
+}
+
+function getCardCenter(element) {
+    const rect = element.getBoundingClientRect();
+
+    return {
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2
+    };
+}
+
+function findNextCard(direction, elements, currentIndex) {
+    if (!elements.length) return -1;
+
+    const current = elements[currentIndex];
+    if (!current) return -1;
+
+    const center = getCardCenter(current);
+    let bestIndex = -1;
+    let bestScore = Infinity;
+
+    elements.forEach((element, index) => {
+        if (index === currentIndex) return;
+
+        const position = getCardCenter(element);
+        const dx = position.x - center.x;
+        const dy = position.y - center.y;
+
+        let primary;
+        let secondary;
+
+        if (direction === "right") {
+            if (dx <= 5) return;
+            primary = dx;
+            secondary = Math.abs(dy);
+        } else if (direction === "left") {
+            if (dx >= -5) return;
+            primary = -dx;
+            secondary = Math.abs(dy);
+        } else if (direction === "down") {
+            if (dy <= 5) return;
+            primary = dy;
+            secondary = Math.abs(dx);
+        } else if (direction === "up") {
+            if (dy >= -5) return;
+            primary = -dy;
+            secondary = Math.abs(dx);
+        }
+
+        const score = primary * 10 + secondary;
+
+        if (score < bestScore) {
+            bestScore = score;
+            bestIndex = index;
+        }
+    });
+
+    return bestIndex;
+}
+
+function moveGallerySelection(direction) {
+    const elements = getVisibleCards();
+    if (!elements.length) return;
+
+    if (selectedIndex === -1) {
+        selectedIndex = 0;
+        updateSelection();
+    }
+
+    const next = findNextCard(direction, elements, selectedIndex);
+
+    if (next !== -1) {
+        selectedIndex = next;
+        updateSelection();
+
+        elements[next].scrollIntoView({
+            behavior: "smooth",
+            block: "nearest",
+            inline: "nearest"
+        });
+    }
+}
+
+
+/* =========================================
+   VIEWER ELEMENTS AND STATE
+========================================= */
+
+const viewer = document.getElementById("imageViewer");
+const viewerStage = document.getElementById("viewerStage");
+const viewerImage = document.getElementById("viewerImage");
+const viewerCaption = document.getElementById("viewerCaption");
+const viewerInfo = document.getElementById("viewerInfo");
+const viewerLoading = document.getElementById("viewerLoading");
+const viewerThumbs = document.getElementById("viewerThumbs");
+
+const zoomButton = document.getElementById("viewerZoom");
+const slideshowButton = document.getElementById("viewerSlideshow");
+const thumbsButton = document.getElementById("viewerThumbToggle");
+const closeButton = document.getElementById("viewerClose");
+const prevButton = document.getElementById("viewerPrev");
+const nextButton = document.getElementById("viewerNext");
+
+let viewerOpen = false;
+let currentSlide = 0;
+let zoomed = false;
+
+/* Zoom Level:
+   2.5 = কম Zoom
+   3.5 = বেশি Zoom
+   4.0 = আরও বেশি Zoom
+   5.0 = অনেক বেশি Zoom
+*/
+let zoomScale = 3.5;
+
+let translateX = 0;
+let translateY = 0;
+
+let baseImageWidth = 0;
+let baseImageHeight = 0;
+
+let viewerFocusArea = "navigation";
+let viewerFocusElement = null;
+
+let slideshowTimer = null;
+let slideshowRunning = false;
+let thumbsVisible = false;
+
+let imageLoadToken = 0;
+
+
+/* =========================================
+   VIEWER IMAGE SIZE AND TRANSFORM
+========================================= */
+
+function getStageSize() {
+    return {
+        width: viewerStage.clientWidth,
+        height: viewerStage.clientHeight
+    };
+}
+
+function calculateImageSize() {
+    if (!viewerImage.naturalWidth || !viewerImage.naturalHeight) return;
+
+    const stage = getStageSize();
+
+    if (!stage.width || !stage.height) return;
+
+    const ratio = Math.min(
+        stage.width / viewerImage.naturalWidth,
+        stage.height / viewerImage.naturalHeight
+    );
+
+    baseImageWidth = viewerImage.naturalWidth * ratio;
+    baseImageHeight = viewerImage.naturalHeight * ratio;
+
+    viewerImage.style.setProperty("--viewer-image-width", baseImageWidth + "px");
+    viewerImage.style.setProperty("--viewer-image-height", baseImageHeight + "px");
+
+    clampImagePosition();
+    applyImageTransform();
+}
+
+function applyImageTransform() {
+    viewerImage.style.setProperty("--viewer-x", translateX + "px");
+    viewerImage.style.setProperty("--viewer-y", translateY + "px");
+    viewerImage.style.setProperty("--viewer-scale", String(zoomed ? zoomScale : 1));
+}
+
+function clampImagePosition() {
+    const stage = getStageSize();
+
+    const scaledWidth = baseImageWidth * zoomScale;
+    const scaledHeight = baseImageHeight * zoomScale;
+
+    const maxX = Math.max(0, (scaledWidth - stage.width) / 2);
+    const maxY = Math.max(0, (scaledHeight - stage.height) / 2);
+
+    translateX = Math.max(-maxX, Math.min(maxX, translateX));
+    translateY = Math.max(-maxY, Math.min(maxY, translateY));
+}
+
+
+/* =========================================
+   ZOOM TOGGLE
+========================================= */
+
+function setZoomIcon() {
+    const icon = zoomButton.querySelector("i");
+
+    if (zoomed) {
+        icon.className = "fa-solid fa-magnifying-glass-minus";
+        zoomButton.title = "Zoom Out";
+        zoomButton.setAttribute("aria-label", "Zoom Out");
+    } else {
+        icon.className = "fa-solid fa-magnifying-glass-plus";
+        zoomButton.title = "Zoom In";
+        zoomButton.setAttribute("aria-label", "Zoom In");
+    }
+}
+
+function toggleZoom() {
+    if (!viewerOpen || !viewerImage.naturalWidth) return;
+
+    if (!zoomed) {
+        /* প্রথম ক্লিক: Zoom In */
+        zoomed = true;
+        translateX = 0;
+        translateY = 0;
+
+        viewerFocusElement = zoomButton;
+        viewerFocusArea = "toolbar";
+
+    } else {
+        /* দ্বিতীয় ক্লিক: Zoom Out */
+        zoomed = false;
+        translateX = 0;
+        translateY = 0;
+
+        viewerFocusElement = zoomButton;
+        viewerFocusArea = "toolbar";
+    }
+
+    viewer.classList.toggle("zoom-active", zoomed);
+    setZoomIcon();
+    clampImagePosition();
+    applyImageTransform();
+
+    /*
+       গুরুত্বপূর্ণ:
+       Zoom In ও Zoom Out—দুই অবস্থাতেই
+       Zoom বাটনের Focus ধরে রাখা হবে।
+       এখানে blur() ব্যবহার করা হচ্ছে না।
+    */
+    zoomButton.focus();
+}
+
+function exitZoomMode() {
+    if (!zoomed) return false;
+
+    zoomed = false;
+    translateX = 0;
+    translateY = 0;
+
+    viewer.classList.remove("zoom-active");
+    panPointerId = null;
+    viewerStage.classList.remove("dragging");
+    setZoomIcon();
+    applyImageTransform();
+
+    viewerFocusElement = zoomButton;
+    viewerFocusArea = "toolbar";
+
+    zoomButton.focus();
+
+    return true;
+}
+
+
+/* =========================================
+   ZOOMED IMAGE PAN
+========================================= */
+
+function panZoomedImage(direction) {
+    if (!zoomed || !viewerImage.naturalWidth) return;
+
+    const stage = getStageSize();
+
+    const stepX = Math.max(70, stage.width * 0.15);
+    const stepY = Math.max(70, stage.height * 0.15);
+
+    if (direction === "left") translateX += stepX;
+    if (direction === "right") translateX -= stepX;
+    if (direction === "up") translateY += stepY;
+    if (direction === "down") translateY -= stepY;
+
+    clampImagePosition();
+    applyImageTransform();
+}
+
+
+/* PHONE TOUCH + COMPUTER MOUSE DRAG PAN */
+let panPointerId = null;
+let panLastX = 0;
+let panLastY = 0;
+
+viewerStage.addEventListener("pointerdown", function(event) {
+    if (!zoomed || !viewerImage.naturalWidth) return;
+    if (event.target.closest("button")) return;
+
+    panPointerId = event.pointerId;
+    panLastX = event.clientX;
+    panLastY = event.clientY;
+
+    viewerStage.classList.add("dragging");
+    viewerStage.setPointerCapture(event.pointerId);
+    event.preventDefault();
+});
+
+viewerStage.addEventListener("pointermove", function(event) {
+    if (!zoomed || panPointerId !== event.pointerId) return;
+
+    const dx = event.clientX - panLastX;
+    const dy = event.clientY - panLastY;
+
+    panLastX = event.clientX;
+    panLastY = event.clientY;
+
+    translateX += dx;
+    translateY += dy;
+
+    clampImagePosition();
+    applyImageTransform();
+    event.preventDefault();
+});
+
+function finishPointerPan(event) {
+    if (panPointerId !== event.pointerId) return;
+
+    panPointerId = null;
+    viewerStage.classList.remove("dragging");
+
+    if (viewerStage.hasPointerCapture(event.pointerId)) {
+        viewerStage.releasePointerCapture(event.pointerId);
+    }
+}
+
+viewerStage.addEventListener("pointerup", finishPointerPan);
+viewerStage.addEventListener("pointercancel", finishPointerPan);
+viewerStage.addEventListener("lostpointercapture", function() {
+    panPointerId = null;
+    viewerStage.classList.remove("dragging");
+});
+
+
+/* =========================================
+   LOAD VIEWER IMAGE
+========================================= */
+
+function loadViewerImage(index) {
+    if (!galleryImages.length) return;
+
+    currentSlide = (index + galleryImages.length) % galleryImages.length;
+
+    const item = galleryImages[currentSlide];
+    const token = ++imageLoadToken;
+
+    zoomed = false;
+    translateX = 0;
+    translateY = 0;
+
+    setZoomIcon();
+
+    viewerImage.style.setProperty("--viewer-image-width", "auto");
+    viewerImage.style.setProperty("--viewer-image-height", "auto");
+    viewerImage.style.setProperty("--viewer-x", "0px");
+    viewerImage.style.setProperty("--viewer-y", "0px");
+    viewerImage.style.setProperty("--viewer-scale", "1");
+    viewerImage.classList.remove("loaded");
+
+    viewerLoading.textContent = "ছবি লোড হচ্ছে...";
+    viewerLoading.classList.add("show");
+    viewerImage.classList.remove("loaded");
+
+    viewerCaption.textContent = item.caption || "";
+    viewerInfo.textContent = `${currentSlide + 1} / ${galleryImages.length}`;
+
+    viewerImage.onload = function() {
+        if (token !== imageLoadToken) return;
+
+        viewerLoading.classList.remove("show");
+        viewerImage.classList.add("loaded");
+
+        calculateImageSize();
+        updateThumbSelection();
+    };
+
+    viewerImage.onerror = function() {
+        if (token !== imageLoadToken) return;
+
+        viewerLoading.textContent = "ছবি লোড করা যায়নি";
+        viewerLoading.classList.add("show");
+        viewerImage.classList.remove("loaded");
+    };
+
+    viewerImage.alt = item.alt || "Image";
+    viewerImage.src = item.src;
+}
+
+
+/* =========================================
+   OPEN / CLOSE VIEWER
+========================================= */
+
+function openViewer(index) {
+    if (!galleryImages.length) return;
+
+    viewerReturnElement = document.querySelector(
+        `#imageGallery .card[data-index="${index}"]`
+    );
+
+    viewerOpen = true;
+    viewer.classList.add("open");
+    viewer.setAttribute("aria-hidden", "false");
+
+    document.body.classList.add("viewer-open");
+
+    thumbsVisible = false;
+    viewerThumbs.classList.remove("show");
+
+    stopSlideshow();
+
+    loadViewerImage(index);
+
+    viewerFocusArea = "navigation";
+    viewerFocusElement = nextButton;
+
+    requestAnimationFrame(() => {
+        nextButton.focus();
+    });
+}
+
+function closeViewer() {
+    if (!viewerOpen) return;
+
+    stopSlideshow();
+
+    viewerOpen = false;
+    zoomed = false;
+
+    viewer.classList.remove("open");
+    viewer.setAttribute("aria-hidden", "true");
+
+    document.body.classList.remove("viewer-open");
+
+    viewerImage.onload = null;
+    viewerImage.onerror = null;
+    viewerImage.removeAttribute("src");
+
+    viewerLoading.classList.remove("show");
+
+    if (viewerReturnElement && document.contains(viewerReturnElement)) {
+        viewerReturnElement.focus();
+    }
+
+    viewerReturnElement = null;
+    updateSelection();
+}
+
+
+/* =========================================
+   PREVIOUS / NEXT
+========================================= */
+
+function showPrevious() {
+    if (!viewerOpen) return;
+    loadViewerImage(currentSlide - 1);
+}
+
+function showNext() {
+    if (!viewerOpen) return;
+    loadViewerImage(currentSlide + 1);
+}
+
+prevButton.addEventListener("click", showPrevious);
+nextButton.addEventListener("click", showNext);
+
+
+/* =========================================
+   THUMBNAIL RENDER
+========================================= */
+
+function renderViewerThumbs() {
+    viewerThumbs.innerHTML = "";
+
+    galleryImages.forEach((item, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "viewer-thumb";
+        button.dataset.index = index;
+        button.setAttribute("aria-label", `ছবি ${index + 1}`);
+
+        const img = document.createElement("img");
+        img.src = item.thumb || item.src;
+        img.alt = item.alt || "Thumbnail";
+        img.loading = "lazy";
+
+        button.appendChild(img);
+
+        button.addEventListener("click", function() {
+            loadViewerImage(index);
+            setViewerFocus(button, "thumbs");
+        });
+
+        viewerThumbs.appendChild(button);
+    });
+}
+
+function updateThumbSelection() {
+    const thumbs = [...viewerThumbs.querySelectorAll(".viewer-thumb")];
+
+    thumbs.forEach((thumb, index) => {
+        thumb.classList.toggle("active", index === currentSlide);
+    });
+}
+
+function toggleThumbs() {
+    if (zoomed) return;
+
+    thumbsVisible = !thumbsVisible;
+
+    viewerThumbs.classList.toggle("show", thumbsVisible);
+
+    if (thumbsVisible) {
+        viewerFocusArea = "thumbs";
+
+        const activeThumb = viewerThumbs.querySelector(
+            `.viewer-thumb[data-index="${currentSlide}"]`
+        );
+
+        if (activeThumb) setViewerFocus(activeThumb, "thumbs");
+
+    } else {
+        viewerFocusArea = "navigation";
+        setViewerFocus(nextButton, "navigation");
+    }
+
+    requestAnimationFrame(calculateImageSize);
+}
+
+
+/* =========================================
+   SLIDESHOW
+========================================= */
+
+function startSlideshow() {
+    if (slideshowRunning) return;
+
+    slideshowRunning = true;
+
+    slideshowButton.innerHTML = '<i class="fa-solid fa-pause"></i>';
+    slideshowButton.title = "Pause Slideshow";
+
+    slideshowTimer = setInterval(() => {
+        if (viewerOpen) showNext();
+    }, 3000);
+}
+
+function stopSlideshow() {
+    if (slideshowTimer) {
+        clearInterval(slideshowTimer);
+        slideshowTimer = null;
+    }
+
+    slideshowRunning = false;
+
+    slideshowButton.innerHTML = '<i class="fa-solid fa-play"></i>';
+    slideshowButton.title = "Start Slideshow";
+}
+
+function toggleSlideshow() {
+    if (zoomed) return;
+
+    if (slideshowRunning) {
+        stopSlideshow();
+    } else {
+        startSlideshow();
+    }
+}
+
+
+/* =========================================
+   VIEWER BUTTON EVENTS
+========================================= */
+
+zoomButton.addEventListener("click", toggleZoom);
+slideshowButton.addEventListener("click", toggleSlideshow);
+thumbsButton.addEventListener("click", toggleThumbs);
+closeButton.addEventListener("click", closeViewer);
+
+
+/* =========================================
+   VIEWER FOCUS MANAGEMENT
+========================================= */
+
+function setViewerFocus(element, area) {
+    if (!element || zoomed) return false;
+
+    viewerFocusElement = element;
+    viewerFocusArea = area || viewerFocusArea;
+
+    element.focus();
+
+    return true;
+}
+
+function getToolbarButtons() {
+    return [zoomButton, slideshowButton, thumbsButton, closeButton];
+}
+
+function getVisibleThumbs() {
+    if (!thumbsVisible) return [];
+
+    return [...viewerThumbs.querySelectorAll(".viewer-thumb")];
+}
+
+function moveToolbarSelection(direction) {
+    const buttons = getToolbarButtons();
+
+    let index = buttons.indexOf(document.activeElement);
+
+    if (index === -1) {
+        index = buttons.indexOf(viewerFocusElement);
+    }
+
+    if (index === -1) index = 0;
+
+    if (direction === "right") {
+        index = Math.min(index + 1, buttons.length - 1);
+    } else {
+        index = Math.max(index - 1, 0);
+    }
+
+    setViewerFocus(buttons[index], "toolbar");
+}
+
+function moveThumbSelection(direction) {
+    const thumbs = getVisibleThumbs();
+
+    if (!thumbs.length) return;
+
+    let index = thumbs.indexOf(document.activeElement);
+
+    if (index === -1) {
+        index = thumbs.findIndex(thumb =>
+            Number(thumb.dataset.index) === currentSlide
+        );
+    }
+
+    if (index === -1) index = 0;
+
+    if (direction === "right") {
+        index = Math.min(index + 1, thumbs.length - 1);
+    } else {
+        index = Math.max(index - 1, 0);
+    }
+
+    setViewerFocus(thumbs[index], "thumbs");
+
+    thumbs[index].scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+        inline: "nearest"
+    });
+}
+
+
+/* =========================================
+   REMOTE KEY NORMALIZATION
+========================================= */
+
+function getRemoteDirection(event) {
+    const key = event.key;
+    const code = event.keyCode || event.which;
+
+    if (key === "ArrowUp" || code === 38 || code === 19) return "up";
+    if (key === "ArrowDown" || code === 40 || code === 20) return "down";
+    if (key === "ArrowLeft" || code === 37 || code === 21) return "left";
+    if (key === "ArrowRight" || code === 39 || code === 22) return "right";
+
+    return null;
+}
+
+function isBackKey(event) {
+    const key = event.key;
+    const code = event.keyCode || event.which;
+
+    return (
+        key === "Escape" ||
+        key === "Backspace" ||
+        key === "BrowserBack" ||
+        key === "GoBack" ||
+        code === 4 ||
+        code === 27 ||
+        code === 10009
+    );
+}
+
+function isOKKey(event) {
+    const key = event.key;
+    const code = event.keyCode || event.which;
+
+    return (
+        key === "Enter" ||
+        key === " " ||
+        key === "Select" ||
+        code === 13 ||
+        code === 23 ||
+        code === 66
+    );
+}
+
+
+/* =========================================
+   VIEWER REMOTE NAVIGATION
+========================================= */
+
+function handleViewerDirection(direction) {
+
+    /*
+       ZOOM MODE:
+       চারটি Arrow শুধু ছবির অবস্থান পরিবর্তন করবে।
+       কোনো Button Focus পরিবর্তন হবে না।
+    */
+
+    if (zoomed) {
+        panZoomedImage(direction);
+
+        /* জুম বাটনের Focus ধরে রাখা */
+        if (document.activeElement !== zoomButton) {
+            zoomButton.focus();
+        }
+
+        return;
+    }
+
+    const active = document.activeElement;
+
+    const inToolbar = getToolbarButtons().includes(active);
+    const inNavigation = active === prevButton || active === nextButton;
+    const inThumbs = !!active.closest?.(".viewer-thumbs");
+
+    /* TOOLBAR */
+
+    if (inToolbar) {
+        if (direction === "left" || direction === "right") {
+            moveToolbarSelection(direction);
+            return;
+        }
+
+        if (direction === "down") {
+            setViewerFocus(nextButton, "navigation");
+            return;
+        }
+
+        return;
+    }
+
+    /* NAVIGATION ARROWS */
+
+    if (inNavigation) {
+        if (direction === "left") {
+            setViewerFocus(prevButton, "navigation");
+            return;
+        }
+
+        if (direction === "right") {
+            setViewerFocus(nextButton, "navigation");
+            return;
+        }
+
+        if (direction === "up") {
+            setViewerFocus(zoomButton, "toolbar");
+            return;
+        }
+
+        if (direction === "down" && thumbsVisible) {
+            const thumb = viewerThumbs.querySelector(
+                `.viewer-thumb[data-index="${currentSlide}"]`
+            );
+
+            if (thumb) setViewerFocus(thumb, "thumbs");
+            return;
+        }
+
+        return;
+    }
+
+    /* THUMBNAILS */
+
+    if (inThumbs) {
+        if (direction === "left" || direction === "right") {
+            moveThumbSelection(direction);
+            return;
+        }
+
+        if (direction === "up") {
+            setViewerFocus(zoomButton, "toolbar");
+            return;
+        }
+
+        return;
+    }
+
+    /* IMAGE AREA */
+
+    if (direction === "left") {
+        setViewerFocus(prevButton, "navigation");
+    } else if (direction === "right") {
+        setViewerFocus(nextButton, "navigation");
+    } else if (direction === "up") {
+        setViewerFocus(zoomButton, "toolbar");
+    } else if (direction === "down" && thumbsVisible) {
+        const thumb = viewerThumbs.querySelector(
+            `.viewer-thumb[data-index="${currentSlide}"]`
+        );
+
+        if (thumb) setViewerFocus(thumb, "thumbs");
+    }
+}
+
+
+/* =========================================
+   ANDROID TV / GOOGLE TV REMOTE KEYS
+========================================= */
+
+document.addEventListener("keydown", function(event) {
+
+    const direction = getRemoteDirection(event);
+    const backKey = isBackKey(event);
+    const okKey = isOKKey(event);
+
+    /* SETTINGS MODAL */
+
+    if (settingsModal.classList.contains("show")) {
+
+        if (backKey) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            closeSettings();
+        }
+
+        return;
+    }
+
+    /* VIEWER OPEN */
+
+    if (viewerOpen) {
+
+        /* BACK: FIRST ZOOM OFF, THEN CLOSE */
+
+        if (backKey) {
+            event.preventDefault();
+            event.stopPropagation();
+            event.stopImmediatePropagation();
+
+            if (exitZoomMode()) return;
+
+            closeViewer();
+            return;
+        }
+
+        /* ARROW KEYS */
+
+        if (direction) {
+            event.preventDefault();
+            event.stopPropagation();
+            event.stopImmediatePropagation();
+
+            handleViewerDirection(direction);
+            return;
+        }
+
+        /* OK / ENTER */
+
+        if (okKey) {
+            const active = document.activeElement;
+
+            /*
+               Zoom অবস্থায় শুধু Zoom Button-এর OK কাজ করবে।
+               অন্য কোনো Viewer Button চালু হবে না।
+            */
+            if (zoomed) {
+                event.preventDefault();
+                event.stopPropagation();
+                event.stopImmediatePropagation();
+
+                if (active === zoomButton) {
+                    toggleZoom();
+                } else {
+                    zoomButton.focus();
+                }
+
+                return;
+            }
+
+            const isViewerButton =
+                getToolbarButtons().includes(active) ||
+                active === prevButton ||
+                active === nextButton ||
+                active.classList?.contains("viewer-thumb");
+
+            if (isViewerButton) {
+                event.preventDefault();
+                event.stopPropagation();
+                event.stopImmediatePropagation();
+
+                active.click();
+                return;
+            }
+        }
+
+        return;
+    }
+
+    /* GALLERY GRID */
+
+    if (backKey) return;
+
+    if (direction) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        moveGallerySelection(direction);
+        return;
+    }
+
+    /* GALLERY OK / ENTER */
+
+    if (okKey) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+
+        const cards = getVisibleCards();
+
+        if (!cards.length) return;
+
+        if (selectedIndex === -1 || selectedIndex >= cards.length) {
+            selectedIndex = 0;
+            updateSelection();
+        }
+
+        if (cards[selectedIndex]) {
+            cards[selectedIndex].click();
+        }
+    }
+
+}, true);
+
+
+/* =========================================
+   RENDER GALLERY
+========================================= */
+
+function renderGallery() {
+    gallery.innerHTML = "";
+
+    galleryImages.forEach((item, index) => {
+        const card = document.createElement("a");
+
+        card.className = "card";
+        card.href = item.src;
+        card.dataset.index = index;
+        card.setAttribute("tabindex", "-1");
+
+        const img = document.createElement("img");
+        img.className = "card-image";
+        img.src = item.thumb || item.src;
+        img.alt = item.alt || "Image";
+        img.loading = "lazy";
+        img.decoding = "async";
+
+        img.addEventListener("load", function() {
+            /*
+               ছবির আসল অনুপাত অনুযায়ী স্বাভাবিক উচ্চতা।
+               কোনো নির্দিষ্ট Landscape/Portrait/Square
+               মাপ জোর করে বসানো হচ্ছে না।
+            */
+            updateMasonryLayout();
+        });
+
+        img.addEventListener("error", function() {
+            updateMasonryLayout();
+        });
+
+        card.appendChild(img);
+
+        card.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            const originalIndex = Number(card.dataset.index);
+
+            selectedIndex = getVisibleCards().indexOf(card);
+            updateSelection();
+
+            openViewer(originalIndex);
+        });
+
+        gallery.appendChild(card);
+    });
+
+    selectedIndex = 0;
+    updateSelection();
+
+    requestAnimationFrame(updateMasonryLayout);
+}
+
+
+/* =========================================
+   RESIZE VIEWER IMAGE
+========================================= */
+
+window.addEventListener("resize", function() {
+    if (viewerOpen && viewerImage.naturalWidth) {
+        calculateImageSize();
+    }
+
+    updateMasonryLayout();
+});
+
+
+/* =========================================
+   INITIALIZE
+========================================= */
+
+document.addEventListener("DOMContentLoaded", function() {
+    renderGallery();
+    renderViewerThumbs();
+    updateClock();
+    updateWifiStatus();
+});
+
+</script>
+
+</body>
+</html>
