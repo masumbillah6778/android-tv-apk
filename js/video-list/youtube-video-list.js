@@ -82,7 +82,7 @@ window.videos = [
     {
         title: "১৬. আমার বন্ধুর বন্ধু আছে",
         subtitle: "পারফেক খান",
-        url: "https://youtu.be/ci1SqZc_N98?si=P6RvcuC7PEE2llsO"
+        url: "https://youtu.be/nEZiaAu79Ok?si=plBqyEm_yglWcTza"
     },
     
     {
