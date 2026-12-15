@@ -86,9 +86,9 @@ window.videos = [
     },
     
     {
-        title: "১৭. বলবো নাগো আর কোনোদিন",
-        subtitle: "বাউল সুকুমার",
-        url: "#"
+        title: "১৭. আমার বন্ধু নারে নতুন",
+        subtitle: "আনোয়ার ফকির",
+        url: "https://youtu.be/enh2xtdKc_4?si=KlF6C9f6K4xK9BoP"
     },
     
     {
