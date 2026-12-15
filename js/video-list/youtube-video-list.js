@@ -80,9 +80,9 @@ window.videos = [
     },
     
     {
-        title: "১৬. বলবো নাগো আর কোনোদিন",
-        subtitle: "বাউল সুকুমার",
-        url: "#"
+        title: "১৬. আমার বন্ধুর বন্ধু আছে",
+        subtitle: "পারফেক খান",
+        url: "https://youtu.be/ci1SqZc_N98?si=P6RvcuC7PEE2llsO"
     },
     
     {
