@@ -62,9 +62,18 @@ const defaultCards = [
         password:""
     },
    
-   {
-        title:"টিপস",
+    {
+        title:"বাংলা মুভি এক্সপ্লেন",
         subtitle:"ইউটিউব",
+        icon:"https://masumbillah6778.github.io/images/icon/youtube.png",
+        color:"blue",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/video-album/bangla-movie-explain.html",
+        password:""
+    },
+   
+    {
+        title:"ক্রাইম পেট্রোল",
+        subtitle:"ক্রাইম পেট্রোল",
         icon:"https://masumbillah6778.github.io/images/icon/youtube.png",
         color:"blue",
         url:"https://masumbillah6778.github.io/android-tv-apk/card/video-album/tips.html",
@@ -85,7 +94,7 @@ const defaultCards = [
         icon:"https://masumbillah6778.github.io/images/icon/tiktok.png",
         color:"teal",
         url:"#",
-        password:"1234"
+        password:""
     },
 
     {
