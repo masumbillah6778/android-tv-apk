@@ -92,20 +92,86 @@ window.videos = [
     },
     
     {
-        title: "১৮. বলবো নাগো আর কোনোদিন",
-        subtitle: "বাউল সুকুমার",
-        url: "#"
+        title: "১৮. ঘুম ভালোবাসি রে",
+        subtitle: "শামস ভাই",
+        url: "https://youtu.be/LW_uXCXbitg?si=kM_8mVPcP2C8Cde3"
     },
     
     {
-        title: "১৯. বলবো নাগো আর কোনোদিন",
-        subtitle: "বাউল সুকুমার",
-        url: "#"
+        title: "১৯. ঘুম নায়রে চোখে",
+        subtitle: "আনন খান",
+        url: "https://youtu.be/duOAGCLda-A?si=3mh0h7Fo8Bh59uvb"
     },
     
     {
-        title: "২০. বলবো নাগো আর কোনোদিন",
+        title: "২০. গাঙগের পানির মতো বুকে",
+        subtitle: "সোহাগ",
+        url: "https://youtu.be/S-T5NFqvibo?si=Qew5C9iJtMHngvbg"
+    },
+    
+    {
+        title: "১৯. ঘুম নায়রে চোখে",
         subtitle: "বাউল সুকুমার",
         url: "#"
-    }
+    },,
+    
+    {
+        title: "১৯. ঘুম নায়রে চোখে",
+        subtitle: "বাউল সুকুমার",
+        url: "#"
+    },,
+    
+    {
+        title: "১৯. ঘুম নায়রে চোখে",
+        subtitle: "বাউল সুকুমার",
+        url: "#"
+    },,
+    
+    {
+        title: "১৯. ঘুম নায়রে চোখে",
+        subtitle: "বাউল সুকুমার",
+        url: "#"
+    },,
+    
+    {
+        title: "১৯. ঘুম নায়রে চোখে",
+        subtitle: "বাউল সুকুমার",
+        url: "#"
+    },,
+    
+    {
+        title: "১৯. ঘুম নায়রে চোখে",
+        subtitle: "বাউল সুকুমার",
+        url: "#"
+    },,
+    
+    {
+        title: "১৯. ঘুম নায়রে চোখে",
+        subtitle: "বাউল সুকুমার",
+        url: "#"
+    },,
+    
+    {
+        title: "১৯. ঘুম নায়রে চোখে",
+        subtitle: "বাউল সুকুমার",
+        url: "#"
+    },,
+    
+    {
+        title: "১৯. ঘুম নায়রে চোখে",
+        subtitle: "বাউল সুকুমার",
+        url: "#"
+    },,
+    
+    {
+        title: "১৯. ঘুম নায়রে চোখে",
+        subtitle: "বাউল সুকুমার",
+        url: "#"
+    },,
+    
+    {
+        title: "১৯. ঘুম নায়রে চোখে",
+        subtitle: "বাউল সুকুমার",
+        url: "#"
+    },
 ];
