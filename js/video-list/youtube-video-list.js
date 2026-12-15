@@ -100,7 +100,7 @@ window.videos = [
     {
         title: "১৯. ঘুম নায়রে চোখে",
         subtitle: "আনন খান",
-        url: "https://youtu.be/duOAGCLda-A?si=3mh0h7Fo8Bh59uvb"
+        url: "https://youtu.be/INBnv3PAXh0?si=nrOOavLEvrFZc1vq"
     },
     
     {
