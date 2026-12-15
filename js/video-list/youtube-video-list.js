@@ -110,15 +110,15 @@ window.videos = [
     },
     
     {
-        title: "১৯. ঘুম নায়রে চোখে",
-        subtitle: "বাউল সুকুমার",
-        url: "#"
+        title: "২১. পাথরে লেখা নাম",
+        subtitle: "আসিফ",
+        url: "https://youtu.be/S_-LfRt9QPQ?si=dVAHh95__hR8Tnft"
     },,
     
     {
-        title: "১৯. ঘুম নায়রে চোখে",
-        subtitle: "বাউল সুকুমার",
-        url: "#"
+        title: "১৯. দরদী সবার সবি তো আছে",
+        subtitle: "মনির খান",
+        url: "https://youtu.be/hqPH1O0db2Y?si=d7x-d-NTSuF3VHuh"
     },,
     
     {
