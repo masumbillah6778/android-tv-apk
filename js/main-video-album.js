@@ -76,7 +76,7 @@ const defaultCards = [
         subtitle:"ক্রাইম পেট্রোল",
         icon:"https://masumbillah6778.github.io/images/icon/youtube.png",
         color:"blue",
-        url:"https://masumbillah6778.github.io/android-tv-apk/card/video-album/tips.html",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/video-album/crime-patrol-list.html",
     },
    
     {
