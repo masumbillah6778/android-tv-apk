@@ -149,11 +149,7 @@ let pendingCardIndex = -1;
    CARD SELECTION SOUND
 ========================================================= */
 
-const selectionSound = new Audio(
-    "https://masumbillah6778.github.io/tones/click-tone.mp3"
-);
-
-selectionSound.preload = "auto";
+const selectionSound = document.getElementById("moveSound");
 
 function playSelectionSound() {
 
