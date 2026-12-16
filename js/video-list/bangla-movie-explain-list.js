@@ -1,18 +1,17 @@
 window.videos = [
     {
-        title: "১. চুলের খুশকি",
-        subtitle: "খুশকি",
-        url: "https://youtu.be/FJvhtwafaDg?si=r61pWQ-fSzvuGbYP"
+        title: "১. Sinkhole",
+        subtitle: "সিনখল",
+        url: "https://youtu.be/shmlmHRV5PA?si=NS-4zdeTficyKtY4ZG    },
+    {
+        title: "২. The Daughter",
+        subtitle: "দি ডটার",
+        url: "https://youtu.be/JScHXp2Tp74?si=iBWVSUPiLkzB6_ZG"
     },
     {
-        title: "২. চুলের খুশকি-২",
-        subtitle: "খুশকি",
-        url: "https://youtu.be/ZlgHNdel-R4?si=UHyxktPW0Si69XXT"
-    },
-    {
-        title: "৩. পিরিতি যে কত জ্বালা",
-        subtitle: "শিমুল ও ঝিনুক",
-        url: "https://youtu.be/iVM5Y4BvTF0?si=am4F12OFmaRlnu2H"
+        title: "৩. My Dear Son",
+        subtitle: "মাই ডিয়ার সন",
+        url: "https://youtu.be/9yFFBHTGr4I?si=FW4KxGdlwb5MrtFC"
     },
     {
         title: "৪. একুল গেল ওকুল গেলো",
