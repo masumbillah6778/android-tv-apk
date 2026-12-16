@@ -2,7 +2,8 @@ window.videos = [
     {
         title: "১. Sinkhole",
         subtitle: "সিনখল",
-        url: "https://youtu.be/shmlmHRV5PA?si=NS-4zdeTficyKtY4ZG    },
+        url: "https://youtu.be/shmlmHRV5PA?si=NS-4zdeTficyKtY4ZG"
+    },
     {
         title: "২. The Daughter",
         subtitle: "দি ডটার",
