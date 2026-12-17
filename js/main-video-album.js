@@ -100,7 +100,7 @@ const defaultCards = [
     {
         title:"MP4 ভিডিও",
         subtitle:"MP4",
-        icon:"https://masumbillah6778.github.io/images/music-cover-photo/habib-ohid.jpg",
+        icon:"https://masumbillah6778.github.io/images/icon/online-storage/google-drive.png",
         color:"royal",
         url:"https://masumbillah6778.github.io/android-tv-apk/card/video-album/drive-video%20/google-drive-video-player.html",
         password:""
