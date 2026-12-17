@@ -102,7 +102,7 @@ const defaultCards = [
         subtitle:"MP4",
         icon:"https://masumbillah6778.github.io/images/icon/online-storage/google-drive.png",
         color:"royal",
-        url:"https://masumbillah6778.github.io/android-tv-apk/card/video-album/drive-video%20/google-drive-video-player.html",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/video-album/drive/google-drive-vodeo-player.html",
         password:""
     },
 
