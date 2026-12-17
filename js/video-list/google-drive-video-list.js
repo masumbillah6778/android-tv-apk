@@ -1,14 +1,18 @@
+
 window.videos = [
     {
-        title: "২১. Google Drive ভিডিও",
-        subtitle: "Google Drive",
-        type: "drive",
-        url: "1GTK2gfczg1uQ18sKDST2Lk91qmuLIGGi"
+        title: "১. সাকিনা-১",
+        subtitle: "ক্রাইম পেট্রোল",
+        url: "GOOGLE_DRIVE_FILE_ID_1"
     },
     {
-        title: "২১. Google Drive ভিডিও",
+        title: "২. সাকিনা-২",
+        subtitle: "ক্রাইম পেট্রোল",
+        url: "GOOGLE_DRIVE_FILE_ID_2"
+    },
+    {
+        title: "৩. নতুন ভিডিও",
         subtitle: "Google Drive",
-        type: "drive",
-        url: "1GTK2gfczg1uQ18sKDST2Lk91qmuLIGGi"
+        url: "GOOGLE_DRIVE_FILE_ID_3"
     }
 ];
