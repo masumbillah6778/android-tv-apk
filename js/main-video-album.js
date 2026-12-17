@@ -102,7 +102,7 @@ const defaultCards = [
         subtitle:"MP4",
         icon:"https://masumbillah6778.github.io/images/music-cover-photo/habib-ohid.jpg",
         color:"royal",
-        url:"https://masumbillah6778.github.io/android-tv-apk/card/music-lyric/amar-din-gulo-sob.html",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/video-album/drive-video%20/google-drive-video-player.html",
         password:""
     },
 
