@@ -22,7 +22,7 @@ const defaultCards = [
         subtitle:"ইউটিউব",
         icon:"https://masumbillah6778.github.io/images/icon/youtube.png",
         color:"blue",
-        url:"https://masumbillah6778.github.io/android-tv-apk/card/video-album/youtube-videos-list.html",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/video-album/youtube/bangladesh-music-videos-list.html",
         password:""
     },
    
