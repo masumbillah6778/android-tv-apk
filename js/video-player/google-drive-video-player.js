@@ -15,6 +15,8 @@ const controls = document.getElementById("controls");
 const wakeLayer = document.getElementById("wakeLayer");
 
 let currentIndex = 0;
+let selectedIndex = 0;
+
 let hideTimer = null;
 let iframe = null;
 
@@ -36,7 +38,6 @@ function showUI() {
 
         const active = document.activeElement;
 
-        // Focus থাকা বাটন বা কার্ড হাইড হবে না
         if (
             active &&
             (
@@ -56,7 +57,6 @@ function showUI() {
 
 function hideUI() {
 
-    // Focus থাকা অবস্থায় UI হাইড নয়
     const active = document.activeElement;
 
     if (
@@ -77,32 +77,36 @@ function hideUI() {
 }
 
 
-wakeLayer.addEventListener("pointerdown", function () {
+wakeLayer.addEventListener("pointerdown", showUI);
 
-    showUI();
-
-});
-
-
-document.addEventListener("pointerdown", function () {
-
-    showUI();
-
-});
+document.addEventListener("pointerdown", showUI);
+document.addEventListener("mousemove", showUI);
 
 
-document.addEventListener("mousemove", function () {
+/* =====================================
+   SELECTION SOUND
+   ===================================== */
 
-    showUI();
+function playSelectionSound() {
 
-});
+    const sound = document.getElementById("moveSound");
 
+    if (!sound) return;
 
-document.addEventListener("keydown", function () {
+    try {
 
-    showUI();
+        sound.pause();
+        sound.currentTime = 0;
 
-});
+        const result = sound.play();
+
+        if (result && result.catch) {
+            result.catch(() => {});
+        }
+
+    } catch(e) {}
+
+}
 
 
 /* =====================================
@@ -117,12 +121,18 @@ function focusCard(index) {
 
     showUI();
 
+    selectedIndex = index;
+
+    updateSelection();
+
     card.focus();
 
     card.scrollIntoView({
+
         behavior: "smooth",
         block: "nearest",
         inline: "center"
+
     });
 
 }
@@ -139,16 +149,29 @@ function focusPlayer() {
 }
 
 
+function focusControl(button) {
+
+    if (!button) return;
+
+    showUI();
+
+    button.focus();
+
+}
+
+
 /* =====================================
-   GET GOOGLE DRIVE FILE ID
+   GOOGLE DRIVE FILE ID
    ===================================== */
 
 function getDriveId(url) {
 
     if (!url || url === "#") return "";
 
+    url = String(url).trim();
+
     if (!url.includes("/") && !url.includes("?")) {
-        return url.trim();
+        return url;
     }
 
     const patterns = [
@@ -165,6 +188,7 @@ function getDriveId(url) {
     }
 
     return "";
+
 }
 
 
@@ -183,7 +207,9 @@ function renderVideos() {
         const card = document.createElement("div");
 
         card.className = "video-card";
+
         card.tabIndex = 0;
+
         card.setAttribute("role", "button");
 
         card.setAttribute(
@@ -191,6 +217,10 @@ function renderVideos() {
             video.title || "ভিডিও চালান"
         );
 
+        card.dataset.index = index;
+
+
+        /* THUMBNAIL */
 
         const thumb = document.createElement("div");
 
@@ -208,8 +238,7 @@ function renderVideos() {
 
             img.alt = video.title || "ভিডিও";
 
-
-            img.onerror = function () {
+            img.onerror = function() {
 
                 img.remove();
 
@@ -225,7 +254,6 @@ function renderVideos() {
                 }
 
             };
-
 
             thumb.appendChild(img);
 
@@ -246,8 +274,8 @@ function renderVideos() {
         const equalizer = document.createElement("div");
 
         equalizer.className = "equalizer";
-        equalizer.setAttribute("aria-hidden", "true");
 
+        equalizer.setAttribute("aria-hidden", "true");
 
         for (let i = 0; i < 5; i++) {
 
@@ -257,7 +285,6 @@ function renderVideos() {
 
         }
 
-
         thumb.appendChild(equalizer);
 
 
@@ -266,6 +293,7 @@ function renderVideos() {
         const title = document.createElement("div");
 
         title.className = "video-title";
+
         title.textContent = video.title || "ভিডিও";
 
 
@@ -286,20 +314,21 @@ function renderVideos() {
 
         /* CLICK */
 
-        card.addEventListener("click", function () {
+        card.addEventListener("click", function() {
 
             playVideo(index, true);
 
         });
 
 
-        /* ENTER */
+        /* KEYBOARD */
 
-        card.addEventListener("keydown", function (event) {
+        card.addEventListener("keydown", function(event) {
 
             if (
                 event.key === "Enter" ||
-                event.key === " "
+                event.key === " " ||
+                event.keyCode === 23
             ) {
 
                 event.preventDefault();
@@ -317,6 +346,44 @@ function renderVideos() {
 
 
     updateActiveCard();
+
+    updateSelection();
+
+}
+
+
+/* =====================================
+   VIDEO SELECTION
+   ===================================== */
+
+function updateSelection() {
+
+    const cards = videoList.children;
+
+    Array.from(cards).forEach((card, index) => {
+
+        card.classList.toggle(
+            "selected",
+            index === selectedIndex
+        );
+
+    });
+
+}
+
+
+function updateActiveCard() {
+
+    const cards = videoList.children;
+
+    Array.from(cards).forEach((card, index) => {
+
+        card.classList.toggle(
+            "active",
+            index === currentIndex
+        );
+
+    });
 
 }
 
@@ -345,11 +412,13 @@ function playVideo(index, remoteFocus = true) {
 
 
     currentIndex = index;
+    selectedIndex = index;
 
     message.textContent = "";
 
 
-    // আগের iframe সরানো
+    /* REMOVE OLD PLAYER */
+
     player.innerHTML = "";
 
     iframe = document.createElement("iframe");
@@ -364,15 +433,12 @@ function playVideo(index, remoteFocus = true) {
     iframe.allow =
         "autoplay; fullscreen; picture-in-picture";
 
-
     iframe.allowFullscreen = true;
 
     iframe.referrerPolicy = "no-referrer";
 
     iframe.title = video.title || "Google Drive Video";
 
-
-    // Android TV Remote-এর জন্য iframe focusযোগ্য
     iframe.tabIndex = 0;
 
     iframe.setAttribute(
@@ -385,6 +451,8 @@ function playVideo(index, remoteFocus = true) {
 
 
     updateActiveCard();
+
+    updateSelection();
 
 
     const activeCard = videoList.children[index];
@@ -405,46 +473,21 @@ function playVideo(index, remoteFocus = true) {
     showUI();
 
 
-    /*
-       ভিডিও লোড হওয়ার পর iframe-এ
-       কিবোর্ড / রিমোট ফোকাস পাঠানো।
-       iframe-এর ভেতরের Play বাটন
-       সরাসরি নিয়ন্ত্রণ করা যায় না।
-    */
+    /* PLAYER LOAD */
 
-    iframe.addEventListener("load", function () {
+    iframe.addEventListener("load", function() {
 
         if (remoteFocus) {
 
-            setTimeout(function () {
+            setTimeout(function() {
 
-                iframe.focus();
+                focusPlayer();
 
-            }, 300);
+            }, 500);
 
         }
 
     });
-
-}
-
-
-/* =====================================
-   ACTIVE CARD
-   ===================================== */
-
-function updateActiveCard() {
-
-    Array.from(videoList.children).forEach(
-        (card, index) => {
-
-            card.classList.toggle(
-                "active",
-                index === currentIndex
-            );
-
-        }
-    );
 
 }
 
@@ -480,14 +523,14 @@ function changeVideo(direction) {
 }
 
 
-previousBtn.addEventListener("click", function () {
+previousBtn.addEventListener("click", function() {
 
     changeVideo(-1);
 
 });
 
 
-nextBtn.addEventListener("click", function () {
+nextBtn.addEventListener("click", function() {
 
     changeVideo(1);
 
@@ -495,39 +538,107 @@ nextBtn.addEventListener("click", function () {
 
 
 /* =====================================
+   TV REMOTE NAVIGATION
+   ===================================== */
+
+function moveSelection(direction) {
+
+    const cards = Array.from(
+        videoList.querySelectorAll(".video-card")
+    );
+
+    if (!cards.length) return;
+
+    let nextIndex = selectedIndex;
+
+
+    if (direction === "right") {
+
+        nextIndex = Math.min(
+            selectedIndex + 1,
+            cards.length - 1
+        );
+
+    }
+
+    else if (direction === "left") {
+
+        nextIndex = Math.max(
+            selectedIndex - 1,
+            0
+        );
+
+    }
+
+    else if (direction === "down") {
+
+        nextIndex = Math.min(
+            selectedIndex + 1,
+            cards.length - 1
+        );
+
+    }
+
+    else if (direction === "up") {
+
+        nextIndex = Math.max(
+            selectedIndex - 1,
+            0
+        );
+
+    }
+
+
+    if (nextIndex !== selectedIndex) {
+
+        playSelectionSound();
+
+        focusCard(nextIndex);
+
+    }
+
+}
+
+
+/* =====================================
    BUTTON FOCUS NAVIGATION
    ===================================== */
 
-previousBtn.addEventListener("keydown", function (event) {
+function handleButtonNavigation(event, button) {
 
     if (event.key === "ArrowRight") {
 
         event.preventDefault();
 
-        nextBtn.focus();
+        if (button === previousBtn) {
+
+            focusControl(nextBtn);
+
+        } else {
+
+            focusCard(currentIndex);
+
+        }
 
     }
 
-    if (event.key === "ArrowDown") {
-
-        event.preventDefault();
-
-        focusCard(currentIndex);
-
-    }
-
-});
-
-
-nextBtn.addEventListener("keydown", function (event) {
 
     if (event.key === "ArrowLeft") {
 
         event.preventDefault();
 
-        previousBtn.focus();
+        if (button === nextBtn) {
+
+            focusControl(previousBtn);
+
+        } else {
+
+            focusCard(currentIndex);
+
+        }
 
     }
+
 
     if (event.key === "ArrowDown") {
 
@@ -537,30 +648,72 @@ nextBtn.addEventListener("keydown", function (event) {
 
     }
 
+}
+
+
+previousBtn.addEventListener("keydown", function(event) {
+
+    handleButtonNavigation(event, previousBtn);
+
+});
+
+
+nextBtn.addEventListener("keydown", function(event) {
+
+    handleButtonNavigation(event, nextBtn);
+
 });
 
 
 /* =====================================
-   ANDROID TV REMOTE NAVIGATION
+   ANDROID TV REMOTE KEYBOARD
    ===================================== */
 
-document.addEventListener("keydown", function (event) {
+document.addEventListener("keydown", function(event) {
 
     const key = event.key;
+    const code = event.keyCode;
 
     const active = document.activeElement;
 
 
-    // INPUT / IFRAME-এর নিজস্ব কন্ট্রোল
+    /* MODAL / INPUT */
+
     if (
         active &&
         (
             active.tagName === "INPUT" ||
-            active.tagName === "TEXTAREA" ||
-            active.tagName === "IFRAME"
+            active.tagName === "TEXTAREA"
         )
     ) {
         return;
+    }
+
+
+    /*
+       IFRAME-এর ভেতরের Google Drive
+       কন্ট্রোলকে বাধা দেওয়া হবে না।
+    */
+
+    if (active && active.tagName === "IFRAME") {
+
+        if (
+            key === "Escape" ||
+            key === "Backspace" ||
+            key === "BrowserBack" ||
+            key === "GoBack" ||
+            code === 4 ||
+            code === 10009
+        ) {
+
+            event.preventDefault();
+
+            focusCard(currentIndex);
+
+        }
+
+        return;
+
     }
 
 
@@ -568,22 +721,18 @@ document.addEventListener("keydown", function (event) {
         videoList.querySelectorAll(".video-card")
     );
 
-
     const focusedIndex = cards.indexOf(active);
 
 
-    // RIGHT
+    /* RIGHT */
+
     if (key === "ArrowRight") {
 
         if (focusedIndex >= 0) {
 
             event.preventDefault();
 
-            if (cards[focusedIndex + 1]) {
-
-                cards[focusedIndex + 1].focus();
-
-            }
+            moveSelection("right");
 
             return;
 
@@ -592,18 +741,15 @@ document.addEventListener("keydown", function (event) {
     }
 
 
-    // LEFT
+    /* LEFT */
+
     if (key === "ArrowLeft") {
 
         if (focusedIndex >= 0) {
 
             event.preventDefault();
 
-            if (cards[focusedIndex - 1]) {
-
-                cards[focusedIndex - 1].focus();
-
-            }
+            moveSelection("left");
 
             return;
 
@@ -612,14 +758,15 @@ document.addEventListener("keydown", function (event) {
     }
 
 
-    // UP: CARD TO CONTROL
+    /* UP */
+
     if (key === "ArrowUp") {
 
         if (focusedIndex >= 0) {
 
             event.preventDefault();
 
-            previousBtn.focus();
+            focusControl(previousBtn);
 
             return;
 
@@ -628,7 +775,8 @@ document.addEventListener("keydown", function (event) {
     }
 
 
-    // DOWN: CONTROL TO CARD
+    /* DOWN */
+
     if (key === "ArrowDown") {
 
         if (
@@ -647,10 +795,37 @@ document.addEventListener("keydown", function (event) {
     }
 
 
-    // BACK / ESCAPE: LIST-এ ফিরে আসা
+    /* ENTER / OK */
+
+    if (
+        key === "Enter" ||
+        key === " " ||
+        code === 13 ||
+        code === 23
+    ) {
+
+        if (focusedIndex >= 0) {
+
+            event.preventDefault();
+
+            playVideo(focusedIndex, true);
+
+            return;
+
+        }
+
+    }
+
+
+    /* BACK */
+
     if (
         key === "Escape" ||
-        key === "Backspace"
+        key === "Backspace" ||
+        key === "BrowserBack" ||
+        key === "GoBack" ||
+        code === 4 ||
+        code === 10009
     ) {
 
         event.preventDefault();
@@ -658,6 +833,8 @@ document.addEventListener("keydown", function (event) {
         showUI();
 
         focusCard(currentIndex);
+
+        return;
 
     }
 
@@ -668,7 +845,7 @@ document.addEventListener("keydown", function (event) {
    FOCUS UI MANAGEMENT
    ===================================== */
 
-document.addEventListener("focusin", function (event) {
+document.addEventListener("focusin", function(event) {
 
     if (
         controls.contains(event.target) ||
@@ -697,6 +874,10 @@ if (videos.length) {
 
 
     if (firstValidIndex !== -1) {
+
+        currentIndex = firstValidIndex;
+
+        selectedIndex = firstValidIndex;
 
         playVideo(firstValidIndex, true);
 
