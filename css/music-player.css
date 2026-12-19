@@ -587,5 +587,8 @@ body {
 @media only screen and (max-width: 480px) {
   .main-content main .container .content #slide-box-not-fr .music-box .wrapper {
     width: 100%;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
   }
 }
