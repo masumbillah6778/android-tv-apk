@@ -597,5 +597,11 @@ body {
     height: 100%;
     aspect-ratio: 1 / 1;
   }
-}
+
+  .main-content main .container .content #slide-box-not-fr .music-box .song-details
+ {
+    text-align: center;
+    margin: 20px 0;
+    line-height: 30px;
+  }
 }
