@@ -1,0 +1,185 @@
+
+/* =========================================
+   MOBILE & ANDROID TV RESPONSIVE FIX
+   ========================================= */
+
+/* Main container */
+.main-content,
+.main-content main,
+.main-content main .container,
+.main-content main .container .content,
+.main-slide-box,
+#slide-box-not-fr,
+.music-box {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* Music player wrapper */
+.main-content main .container .content
+#slide-box-not-fr .music-box .wrapper {
+    width: min(70%, 650px);
+    max-width: 650px;
+    min-width: 0;
+    margin: 10px auto;
+}
+
+/* Thumbnail */
+.main-content main .container .content
+#slide-box-not-fr .music-box .img-area {
+    width: 70%;
+    max-width: 450px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+/* Volume slider */
+.main-content main .container .content
+#slide-box-not-fr .music-box
+.volume-area input[type="range"] {
+    max-width: 75%;
+}
+
+/* =========================================
+   MOBILE SCREEN
+   ========================================= */
+
+@media screen and (max-width: 600px) {
+
+    body {
+        width: 100%;
+        min-height: 100vh;
+        height: auto;
+        overflow-x: hidden;
+    }
+
+    .main-content main {
+        min-height: 100vh;
+        padding: 3px;
+    }
+
+    .main-content main .container .content
+    .main-slide-box {
+        padding: 5px;
+    }
+
+    .main-content main .container .content
+    #slide-box-not-fr .music-box {
+        width: 100%;
+        padding: 0;
+    }
+
+    .main-content main .container .content
+    #slide-box-not-fr .music-box .wrapper {
+        width: 100%;
+        max-width: 100%;
+        margin: 5px auto;
+        padding: 10px;
+        border-radius: 16px;
+    }
+
+    .main-content main .container .content
+    #slide-box-not-fr .music-box .top-bar span {
+        font-size: 15px;
+    }
+
+    .main-content main .container .content
+    #slide-box-not-fr .music-box .top-bar i {
+        font-size: 22px;
+    }
+
+    .main-content main .container .content
+    #slide-box-not-fr .music-box .img-area {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .main-content main .container .content
+    #slide-box-not-fr .music-box .song-details .name {
+        font-size: 17px;
+    }
+
+    .main-content main .container .content
+    #slide-box-not-fr .music-box .controls {
+        gap: 5px;
+        justify-content: space-around;
+    }
+
+    .main-content main .container .content
+    #slide-box-not-fr .music-box .controls i {
+        font-size: 18px;
+        padding: 8px;
+    }
+
+    .main-content main .container .content
+    #slide-box-not-fr .music-box .controls .play-pause {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+    }
+
+    .main-content main .container .content
+    #slide-box-not-fr .music-box .volume-area {
+        margin-top: 25px;
+    }
+
+    .music-list {
+        padding: 10px;
+    }
+
+    .music-list-header .row span {
+        margin-left: 10px;
+        font-size: 20px;
+    }
+
+    .music-list ul li .row span {
+        font-size: 20px;
+    }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+   ========================================= */
+
+@media screen and (max-width: 380px) {
+
+    .main-content main .container .content
+    #slide-box-not-fr .music-box .controls {
+        gap: 2px;
+    }
+
+    .main-content main .container .content
+    #slide-box-not-fr .music-box .controls i {
+        font-size: 16px;
+        padding: 6px;
+    }
+
+    .main-content main .container .content
+    #slide-box-not-fr .music-box .top-bar span {
+        font-size: 13px;
+    }
+
+}
+
+/* =========================================
+   ANDROID TV / LARGE SCREEN
+   ========================================= */
+
+@media screen and (min-width: 1000px) {
+
+    .main-content main .container .content
+    #slide-box-not-fr .music-box .wrapper {
+        width: min(70%, 700px);
+        max-width: 700px;
+    }
+
+    .main-content main .container .content
+    #slide-box-not-fr .music-box .img-area {
+        max-width: 500px;
+    }
+
+}
