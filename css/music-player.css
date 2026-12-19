@@ -604,4 +604,11 @@ body {
     margin: 30px 0;
     line-height: 30px;
   }
+
+  
+
+  .main-content main .container .content #slide-box-not-fr .music-box .volume-area input[type="range"] {
+    width: 80%;
+    margin: 2px;
+  }
 }
