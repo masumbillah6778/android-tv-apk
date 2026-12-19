@@ -22,7 +22,7 @@ const defaultCards = [
         subtitle:"ফ্যামিলি",
         icon:"https://masumbillah6778.github.io/images/icon/image.png",
         color:"blue",
-        url:"https://masumbillah6778.github.io/android-tv-apk/card/photos/family-photo-gallery.html",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/photo-gallery/family-photo-album.html",
         password:""
     },
 
