@@ -609,4 +609,8 @@ body {
     width: 70%;
     margin: 2px;
   }
+
+  .main-content main .container .content #slide-box-not-fr .music-box .controls {
+    margin: 40px 0 5px 0;
+  }
 }
