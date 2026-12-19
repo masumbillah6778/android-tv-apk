@@ -319,7 +319,7 @@ body {
 }
   
 .main-content main .container .content #slide-box-not-fr .music-box .volume-area input[type="range"] {
-  width: 88%;
+  width: 80%;
   margin: 2px;
   padding: initial;
   -webkit-appearance: none;
