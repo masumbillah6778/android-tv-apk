@@ -581,3 +581,11 @@ body {
   position: absolute;
   border: 2px solid blue;
 }
+
+
+
+@media screen and (min-width: 480px) {
+  .main-content main .container .content #slide-box-not-fr .music-box .wrapper {
+    width: 100%;
+  }
+}
