@@ -25,25 +25,14 @@ const defaultCards = [
         url:"https://masumbillah6778.github.io/android-tv-apk/card/photo-gallery/family-photo-album.html",
         password:""
     },
-
-    {
-        title:"ছবি",
-        subtitle:"ফটো",
-        icon:"https://masumbillah6778.github.io/images/icon/image.png",
-        color:"royal",
-        url:"#",
-        password:""
-    },
-
     {
         title:"পিয়ানো নোট",
         subtitle:"পিয়ানো",
         icon:"https://masumbillah6778.github.io/images/icon/image.png",
-        color:"teal",
-        url:"https://masumbillah6778.github.io/android-tv-apk/card/photos/piano-photo-gallery.html",
+        color:"red",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/photo-gallery/piano-photo-album.html",
         password:""
     },
-
     {
         title:"ছবি",
         subtitle:"ফটো",
@@ -52,7 +41,6 @@ const defaultCards = [
         url:"#",
         password:""
     },
-
     {
         title:"ছবি",
         subtitle:"ফটো",
@@ -61,7 +49,6 @@ const defaultCards = [
         url:"#",
         password:""
     }
-
 ];
 
 
