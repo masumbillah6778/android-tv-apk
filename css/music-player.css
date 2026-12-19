@@ -41,7 +41,7 @@ body {
   width: 100%;
   min-height: 99vh;
   padding: 5p;
-  border: 2px solid blue;
+  order: 2px solid blue;
 }
 
 .main-content main .container .content {
