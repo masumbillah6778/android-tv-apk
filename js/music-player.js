@@ -1,171 +1,259 @@
 
-/*=========== Audio ===========*/
+/*=========== AUDIO PLAYER ===========*/
 
-const wrapper = document.querySelector(".wrapper"),
-  musicImg = wrapper.querySelector(".img-area img"),
-  musicName = wrapper.querySelector(".song-details .name"),
-  musicArtist = wrapper.querySelector(".song-details .artist"),
-  playPauseBtn = wrapper.querySelector(".play-pause"),
-  prevBtn = wrapper.querySelector("#prev"),
-  nextBtn = wrapper.querySelector("#next"),
-  mainAudio = wrapper.querySelector("#mainaudio"),
-  progressArea = wrapper.querySelector(".progress-area"),
-  progressBar = progressArea.querySelector(".progress-bar"),
-  musicList = wrapper.querySelector(".music-list"),
-  moreMusicBtn = wrapper.querySelector("#more-music"),
-  closemoreMusic = musicList.querySelector("#close");
+const wrapper = document.querySelector(".wrapper");
+
+const musicImg = wrapper.querySelector(".img-area img");
+const musicName = wrapper.querySelector(".song-details .name");
+const musicArtist = wrapper.querySelector(".song-details .artist");
+
+const playPauseBtn = wrapper.querySelector(".play-pause");
+const prevBtn = wrapper.querySelector("#prev");
+const nextBtn = wrapper.querySelector("#next");
+
+const mainAudio = wrapper.querySelector("#mainaudio");
+
+const progressArea = wrapper.querySelector(".progress-area");
+const progressBar = progressArea.querySelector(".progress-bar");
+
+const musicList = wrapper.querySelector(".music-list");
+const moreMusicBtn = wrapper.querySelector("#more-music");
+const closemoreMusic = musicList.querySelector("#close");
+
+const ulTag = wrapper.querySelector("ul");
+
+const repeatBtn = wrapper.querySelector("#repeat-plist");
+
+const slider1 = document.getElementById("slider1");
+const display1 = document.getElementById("display1");
 
 let musicIndex = Math.floor(Math.random() * allMusic.length) + 1;
+
 let isMusicPaused = true;
 let isDragging = false;
+let isChangingTrack = false;
 
 
-/*=========== Background Animation ===========*/
+/*=========== BACKGROUND ANIMATION ===========*/
 
 function changeBackgroundColor() {
-  if (!mainAudio.paused) {
-    document.body.style.animation = "changeBackgroundColor 25s infinite";
 
-    const headerTitle = document.getElementById("header-title");
+  const headerTitle = document.getElementById("header-title");
+
+  if (!mainAudio.paused) {
+
+    document.body.style.animation =
+      "changeBackgroundColor 25s infinite";
 
     if (headerTitle) {
       headerTitle.style.animation = "changeColor 25s infinite";
     }
-  } else {
-    document.body.style.animation = "none";
 
-    const headerTitle = document.getElementById("header-title");
+  } else {
+
+    document.body.style.animation = "none";
 
     if (headerTitle) {
       headerTitle.style.animation = "none";
     }
+
   }
 }
 
 changeBackgroundColor();
 
 
-/*=========== Control ===========*/
+/*=========== AUDIO EVENTS ===========*/
 
 mainAudio.addEventListener("play", changeBackgroundColor);
 mainAudio.addEventListener("pause", changeBackgroundColor);
 
+
+/*=========== INITIAL LOAD ===========*/
+
 window.addEventListener("load", () => {
+
+  if (!allMusic.length) return;
+
   loadMusic(musicIndex);
   playingSong();
+
 });
 
 
-/*=========== Load Music ===========*/
+/*=========== LOAD MUSIC ===========*/
 
 function loadMusic(indexNumb) {
+
   const song = allMusic[indexNumb - 1];
 
   if (!song) return;
 
   musicName.innerText = song.name;
   musicArtist.innerText = song.artist;
+
   musicImg.src = song.img;
+
   mainAudio.src = song.src;
+
   mainAudio.load();
+
+  progressBar.style.width = "0%";
+
+  wrapper.querySelector(".current-time").innerText = "0:00";
+
+  wrapper.querySelector(".max-duration").innerText = "0:00";
 }
 
 
-/*=========== Play Music ===========*/
+/*=========== PLAY MUSIC ===========*/
 
 function playMusic() {
+
   wrapper.classList.add("paused");
+
   playPauseBtn.querySelector("i").innerText = "pause";
+
+  isMusicPaused = false;
 
   const playPromise = mainAudio.play();
 
   if (playPromise !== undefined) {
-    playPromise.catch(() => {
+
+    playPromise.catch((error) => {
+
       wrapper.classList.remove("paused");
+
       playPauseBtn.querySelector("i").innerText = "play_arrow";
+
+      isMusicPaused = true;
+
+      console.warn("Audio playback failed:", error);
+
     });
+
   }
+
 }
 
 
-/*=========== Pause Music ===========*/
+/*=========== PAUSE MUSIC ===========*/
 
 function pauseMusic() {
+
   wrapper.classList.remove("paused");
+
   playPauseBtn.querySelector("i").innerText = "play_arrow";
+
+  isMusicPaused = true;
+
   mainAudio.pause();
+
 }
 
 
-/*=========== Previous Music ===========*/
+/*=========== CHANGE TRACK ===========*/
+
+function changeTrack(index) {
+
+  if (!allMusic.length || isChangingTrack) return;
+
+  isChangingTrack = true;
+
+  musicIndex = index;
+
+  loadMusic(musicIndex);
+
+  playingSong();
+
+  playMusic();
+
+  // Prevent repeated track switching during loading
+  setTimeout(() => {
+    isChangingTrack = false;
+  }, 500);
+
+}
+
+
+/*=========== PREVIOUS MUSIC ===========*/
 
 function prevMusic() {
-  musicIndex--;
 
-  if (musicIndex < 1) {
-    musicIndex = allMusic.length;
+  let newIndex = musicIndex - 1;
+
+  if (newIndex < 1) {
+    newIndex = allMusic.length;
   }
 
-  loadMusic(musicIndex);
-  playMusic();
-  playingSong();
+  changeTrack(newIndex);
+
 }
 
 
-/*=========== Next Music ===========*/
+/*=========== NEXT MUSIC ===========*/
 
 function nextMusic() {
-  musicIndex++;
 
-  if (musicIndex > allMusic.length) {
-    musicIndex = 1;
+  let newIndex = musicIndex + 1;
+
+  if (newIndex > allMusic.length) {
+    newIndex = 1;
   }
 
-  loadMusic(musicIndex);
-  playMusic();
-  playingSong();
+  changeTrack(newIndex);
+
 }
 
 
-/*=========== Play / Pause Button ===========*/
+/*=========== PLAY / PAUSE BUTTON ===========*/
 
 playPauseBtn.addEventListener("click", () => {
-  const isMusicPlay = wrapper.classList.contains("paused");
 
-  if (isMusicPlay) {
-    pauseMusic();
-  } else {
+  if (mainAudio.paused) {
     playMusic();
+  } else {
+    pauseMusic();
   }
 
   playingSong();
+
 });
 
 
-/*=========== Previous / Next Buttons ===========*/
+/*=========== PREVIOUS / NEXT BUTTONS ===========*/
 
 prevBtn.addEventListener("click", prevMusic);
+
 nextBtn.addEventListener("click", nextMusic);
 
 
-/*=========== Audio Duration ===========*/
+/*=========== AUDIO DURATION ===========*/
 
 mainAudio.addEventListener("loadedmetadata", () => {
+
   const duration = mainAudio.duration;
 
   if (Number.isFinite(duration) && duration > 0) {
+
     const totalMin = Math.floor(duration / 60);
-    const totalSec = String(Math.floor(duration % 60)).padStart(2, "0");
+
+    const totalSec = String(
+      Math.floor(duration % 60)
+    ).padStart(2, "0");
 
     wrapper.querySelector(".max-duration").innerText =
       `${totalMin}:${totalSec}`;
+
   }
+
 });
 
 
-/*=========== Update Progress Bar ===========*/
+/*=========== UPDATE PROGRESS BAR ===========*/
 
 function updateProgressBar(currentTime) {
+
   const duration = mainAudio.duration;
 
   if (!Number.isFinite(duration) || duration <= 0) return;
@@ -178,160 +266,318 @@ function updateProgressBar(currentTime) {
     wrapper.querySelector(".current-time");
 
   const currentMin = Math.floor(currentTime / 60);
-  const currentSec = String(Math.floor(currentTime % 60)).padStart(2, "0");
 
-  musicCurrentTime.innerText = `${currentMin}:${currentSec}`;
+  const currentSec = String(
+    Math.floor(currentTime % 60)
+  ).padStart(2, "0");
+
+  musicCurrentTime.innerText =
+    `${currentMin}:${currentSec}`;
+
+  progressBar.setAttribute(
+    "aria-valuemax",
+    Math.floor(duration)
+  );
+
+  progressBar.setAttribute(
+    "aria-valuenow",
+    Math.floor(currentTime)
+  );
+
 }
 
 
-/*=========== Update Progress While Playing ===========*/
+/*=========== UPDATE PROGRESS WHILE PLAYING ===========*/
 
 mainAudio.addEventListener("timeupdate", () => {
+
   if (!isDragging) {
     updateProgressBar(mainAudio.currentTime);
   }
+
 });
 
 
-/*=========== Seek Music ===========*/
+/*=========== SEEK MUSIC ===========*/
 
 progressArea.addEventListener("click", (e) => {
+
   const rect = progressArea.getBoundingClientRect();
+
   const songDuration = mainAudio.duration;
 
-  if (!Number.isFinite(songDuration) || songDuration <= 0 || rect.width <= 0) {
+  if (
+    !Number.isFinite(songDuration) ||
+    songDuration <= 0 ||
+    rect.width <= 0
+  ) {
     return;
   }
 
   const clickedOffsetX = e.clientX - rect.left;
 
   mainAudio.currentTime =
-    Math.max(0, Math.min(1, clickedOffsetX / rect.width)) * songDuration;
+    Math.max(
+      0,
+      Math.min(1, clickedOffsetX / rect.width)
+    ) * songDuration;
 
   playMusic();
+
   playingSong();
+
 });
 
 
-/*=========== Drag Functionality ===========*/
+/*=========== DRAG FUNCTIONALITY ===========*/
 
 progressBar.addEventListener("mousedown", (e) => {
+
   isDragging = true;
+
   mainAudio.pause();
+
 });
 
 
 document.addEventListener("mousemove", (e) => {
+
   if (!isDragging) return;
 
   const rect = progressArea.getBoundingClientRect();
+
   const duration = mainAudio.duration;
 
-  if (!Number.isFinite(duration) || duration <= 0 || rect.width <= 0) {
+  if (
+    !Number.isFinite(duration) ||
+    duration <= 0 ||
+    rect.width <= 0
+  ) {
     return;
   }
 
   const clickX = e.clientX - rect.left;
-  const newTime = Math.max(0, Math.min(1, clickX / rect.width)) * duration;
+
+  const newTime =
+    Math.max(
+      0,
+      Math.min(1, clickX / rect.width)
+    ) * duration;
 
   mainAudio.currentTime = newTime;
+
   updateProgressBar(newTime);
+
 });
 
 
 document.addEventListener("mouseup", () => {
+
   if (isDragging) {
+
     isDragging = false;
+
     playMusic();
+
   }
+
 });
 
 
-/*=========== Volume ===========*/
+/*=========== TOUCH DRAG SUPPORT ===========*/
 
-var mainaudio = document.getElementById("mainaudio");
-var slider1 = document.getElementById("slider1");
-var display1 = document.getElementById("display1");
+progressBar.addEventListener("touchstart", () => {
 
-slider1.addEventListener("input", sliderActions);
+  isDragging = true;
 
-function sliderActions() {
-  const newVolume = slider1.value;
-  display1.innerText = newVolume;
-  mainaudio.volume = newVolume / 100;
+  mainAudio.pause();
+
+}, { passive: true });
+
+
+document.addEventListener("touchmove", (e) => {
+
+  if (!isDragging) return;
+
+  const rect = progressArea.getBoundingClientRect();
+
+  const duration = mainAudio.duration;
+
+  if (
+    !Number.isFinite(duration) ||
+    duration <= 0 ||
+    rect.width <= 0
+  ) {
+    return;
+  }
+
+  const touchX = e.touches[0].clientX - rect.left;
+
+  const newTime =
+    Math.max(
+      0,
+      Math.min(1, touchX / rect.width)
+    ) * duration;
+
+  mainAudio.currentTime = newTime;
+
+  updateProgressBar(newTime);
+
+}, { passive: true });
+
+
+document.addEventListener("touchend", () => {
+
+  if (isDragging) {
+
+    isDragging = false;
+
+    playMusic();
+
+  }
+
+});
+
+
+/*=========== VOLUME ===========*/
+
+if (slider1 && display1) {
+
+  slider1.addEventListener("input", sliderActions);
+
+  function sliderActions() {
+
+    const newVolume = slider1.value;
+
+    display1.innerText = newVolume;
+
+    mainAudio.volume = newVolume / 100;
+
+  }
+
 }
 
 
-/*=========== Repeat / Shuffle ===========*/
-
-const repeatBtn = wrapper.querySelector("#repeat-plist");
+/*=========== REPEAT / SHUFFLE ===========*/
 
 repeatBtn.addEventListener("click", () => {
-  const getText = repeatBtn.innerText;
+
+  const getText = repeatBtn.innerText.trim();
 
   switch (getText) {
+
     case "repeat":
+
       repeatBtn.innerText = "repeat_one";
+
       repeatBtn.setAttribute("title", "Song looped");
+
       break;
 
     case "repeat_one":
+
       repeatBtn.innerText = "shuffle";
+
       repeatBtn.setAttribute("title", "Playback shuffled");
+
       break;
 
     case "shuffle":
+
       repeatBtn.innerText = "repeat";
+
       repeatBtn.setAttribute("title", "Playlist looped");
+
       break;
+
   }
+
 });
 
 
-/*=========== What To Do After Song Ended ===========*/
+/*=========== AUTO PLAY NEXT MUSIC ===========*/
 
 mainAudio.addEventListener("ended", () => {
-  const getText = repeatBtn.innerText;
+
+  // Prevent duplicate track switching
+  if (isChangingTrack) return;
+
+  const getText = repeatBtn.innerText.trim();
 
   switch (getText) {
-    case "repeat":
+
+    /* NORMAL REPEAT */
+
+    case "repeat": {
+
       nextMusic();
+
       break;
 
-    case "repeat_one":
+    }
+
+
+    /* REPEAT CURRENT SONG */
+
+    case "repeat_one": {
+
       mainAudio.currentTime = 0;
+
       playMusic();
+
       break;
+
+    }
+
+
+    /* SHUFFLE */
 
     case "shuffle": {
-      let randIndex;
+
+      let randIndex = musicIndex;
 
       if (allMusic.length > 1) {
+
         do {
-          randIndex = Math.floor(Math.random() * allMusic.length) + 1;
-        } while (musicIndex === randIndex);
-      } else {
-        randIndex = 1;
+
+          randIndex =
+            Math.floor(Math.random() * allMusic.length) + 1;
+
+        } while (randIndex === musicIndex);
+
       }
 
-      musicIndex = randIndex;
-      loadMusic(musicIndex);
-      playMusic();
-      playingSong();
+      changeTrack(randIndex);
+
       break;
+
     }
+
+
+    default: {
+
+      nextMusic();
+
+      break;
+
+    }
+
   }
+
 });
 
 
-/*=========== Music List ===========*/
+/*=========== MUSIC LIST ===========*/
 
-/* Show Music List */
+
+/* SHOW MUSIC LIST */
 
 moreMusicBtn.addEventListener("click", () => {
+
   musicList.classList.toggle("show");
 
   if (musicList.classList.contains("show")) {
+
     preparePlaylistFocus();
 
     const firstSong = ulTag.querySelector("li");
@@ -341,26 +587,31 @@ moreMusicBtn.addEventListener("click", () => {
     } else {
       closemoreMusic.focus();
     }
+
   } else {
+
     moreMusicBtn.focus();
+
   }
+
 });
 
 
-/* Close Music List */
+/* CLOSE MUSIC LIST */
 
 closemoreMusic.addEventListener("click", () => {
+
   musicList.classList.remove("show");
+
   moreMusicBtn.focus();
+
 });
 
 
-const ulTag = wrapper.querySelector("ul");
-
-
-/*=========== Create Music List ===========*/
+/*=========== CREATE MUSIC LIST ===========*/
 
 for (let i = 0; i < allMusic.length; i++) {
+
   const liTag = `
     <li li-index="${i + 1}">
       <div class="row">
@@ -390,58 +641,85 @@ for (let i = 0; i < allMusic.length; i++) {
     currentLi.querySelector("audio");
 
   liAudioTag.addEventListener("loadedmetadata", () => {
+
     const duration = liAudioTag.duration;
 
     if (!Number.isFinite(duration) || duration <= 0) return;
 
     const totalMin = Math.floor(duration / 60);
-    const totalSec = String(Math.floor(duration % 60)).padStart(2, "0");
 
-    const formattedDuration = `${totalMin}:${totalSec}`;
+    const totalSec = String(
+      Math.floor(duration % 60)
+    ).padStart(2, "0");
+
+    const formattedDuration =
+      `${totalMin}:${totalSec}`;
 
     liAudioDurationTag.innerText = formattedDuration;
-    liAudioDurationTag.setAttribute("t-duration", formattedDuration);
+
+    liAudioDurationTag.setAttribute(
+      "t-duration",
+      formattedDuration
+    );
+
   });
+
 }
 
 
-/*=========== Update Currently Playing Song ===========*/
+/*=========== UPDATE CURRENTLY PLAYING SONG ===========*/
 
 function playingSong() {
+
   const allLiTag = ulTag.querySelectorAll("li");
 
   for (let j = 0; j < allLiTag.length; j++) {
-    const audioTag = allLiTag[j].querySelector(".audio-duration");
+
+    const audioTag =
+      allLiTag[j].querySelector(".audio-duration");
 
     if (allLiTag[j].classList.contains("playing")) {
+
       allLiTag[j].classList.remove("playing");
 
-      const adDuration = audioTag.getAttribute("t-duration");
+      const adDuration =
+        audioTag.getAttribute("t-duration");
+
       audioTag.innerText = adDuration || "";
+
     }
 
-    if (Number(allLiTag[j].getAttribute("li-index")) === musicIndex) {
+    if (
+      Number(allLiTag[j].getAttribute("li-index")) === musicIndex
+    ) {
+
       allLiTag[j].classList.add("playing");
+
       audioTag.innerText = "▶";
+
     }
 
-    allLiTag[j].setAttribute("onclick", "clicked(this)");
+    allLiTag[j].setAttribute(
+      "onclick",
+      "clicked(this)"
+    );
+
   }
+
 }
 
 
-/*=========== Play Selected Song ===========*/
+/*=========== PLAY SELECTED SONG ===========*/
 
 function clicked(element) {
-  const getLiIndex = Number(element.getAttribute("li-index"));
+
+  const getLiIndex =
+    Number(element.getAttribute("li-index"));
 
   if (!getLiIndex) return;
 
-  musicIndex = getLiIndex;
+  changeTrack(getLiIndex);
 
-  loadMusic(musicIndex);
-  playMusic();
-  playingSong();
 }
 
 
@@ -450,7 +728,7 @@ function clicked(element) {
 ================================================*/
 
 
-/* Player Controls */
+/* PLAYER CONTROLS */
 
 const tvControls = [
   repeatBtn,
@@ -461,62 +739,84 @@ const tvControls = [
 ].filter(Boolean);
 
 
-/* Make Player Controls Focusable */
+/* MAKE PLAYER CONTROLS FOCUSABLE */
 
 tvControls.forEach(control => {
+
   control.setAttribute("tabindex", "0");
+
 });
 
 
-/* Volume Focus */
+/* VOLUME FOCUS */
 
-slider1.setAttribute("tabindex", "0");
+if (slider1) {
+
+  slider1.setAttribute("tabindex", "0");
+
+}
 
 
 /*=========== PROGRESS BAR ONLY FOCUS ===========*/
 
+
 // Progress Area will NOT receive focus
+
 progressArea.setAttribute("tabindex", "-1");
 
-// Only the progress bar receives focus
+
+// Only Progress Bar receives focus
+
 progressBar.setAttribute("tabindex", "0");
 
 progressBar.setAttribute("role", "slider");
+
 progressBar.setAttribute("aria-label", "Music timeline");
 
 progressBar.setAttribute("aria-valuemin", "0");
 
 
-/* Prevent Timer Labels From Receiving Focus */
+/* PREVENT TIMER LABELS FROM RECEIVING FOCUS */
 
-progressArea.querySelectorAll(".current-time, .max-duration").forEach(el => {
+progressArea.querySelectorAll(
+  ".current-time, .max-duration"
+).forEach(el => {
+
   el.setAttribute("tabindex", "-1");
+
 });
 
 
-/* Playlist Focus */
+/*=========== PLAYLIST FOCUS ===========*/
 
 function preparePlaylistFocus() {
+
   closemoreMusic.setAttribute("tabindex", "0");
 
   ulTag.querySelectorAll("li").forEach(li => {
+
     li.setAttribute("tabindex", "0");
+
   });
+
 }
 
 preparePlaylistFocus();
 
 
-/* Focus Play Button */
+/*=========== FOCUS PLAY BUTTON ===========*/
 
 function focusPlayButton() {
+
   playPauseBtn.focus();
+
 }
 
 
-/* Get Visible Playlist Items */
+/*=========== GET VISIBLE PLAYLIST ITEMS ===========*/
 
 function getPlaylistItems() {
+
   preparePlaylistFocus();
 
   const items = [];
@@ -525,26 +825,35 @@ function getPlaylistItems() {
     closemoreMusic &&
     closemoreMusic.getClientRects().length > 0
   ) {
+
     items.push(closemoreMusic);
+
   }
 
   ulTag.querySelectorAll("li").forEach(li => {
+
     if (
       li.getClientRects().length > 0 &&
       getComputedStyle(li).visibility !== "hidden"
     ) {
+
       items.push(li);
+
     }
+
   });
 
   return items;
+
 }
 
 
-/*=========== Remote Keyboard Navigation ===========*/
+/*=========== REMOTE KEYBOARD NAVIGATION ===========*/
 
 document.addEventListener("keydown", function(e) {
+
   const key = e.key;
+
   const active = document.activeElement;
 
 
@@ -556,26 +865,34 @@ document.addEventListener("keydown", function(e) {
     key === "BrowserBack" ||
     key === "GoBack"
   ) {
+
     if (musicList.classList.contains("show")) {
+
       e.preventDefault();
+
       e.stopPropagation();
 
       musicList.classList.remove("show");
+
       moreMusicBtn.focus();
+
     }
 
     return;
+
   }
 
 
-  /* Do Not Interfere Outside Player */
+  /* DO NOT INTERFERE OUTSIDE PLAYER */
 
   if (
     active !== document.body &&
     active !== document.documentElement &&
     !wrapper.contains(active)
   ) {
+
     return;
+
   }
 
 
@@ -589,14 +906,18 @@ document.addEventListener("keydown", function(e) {
       key === "ArrowLeft" ||
       key === "ArrowRight"
     ) {
+
       e.preventDefault();
+
       e.stopPropagation();
 
       if (
         Number.isFinite(mainAudio.duration) &&
         mainAudio.duration > 0
       ) {
-        const step = key === "ArrowRight" ? 10 : -10;
+
+        const step =
+          key === "ArrowRight" ? 10 : -10;
 
         mainAudio.currentTime = Math.max(
           0,
@@ -607,23 +928,30 @@ document.addEventListener("keydown", function(e) {
         );
 
         updateProgressBar(mainAudio.currentTime);
+
       }
 
       return;
+
     }
 
 
-    /* Timeline Down -> Play Button */
+    /* TIMELINE DOWN -> PLAY BUTTON */
 
     if (key === "ArrowDown") {
+
       e.preventDefault();
+
       e.stopPropagation();
 
       focusPlayButton();
+
       return;
+
     }
 
     return;
+
   }
 
 
@@ -634,22 +962,31 @@ document.addEventListener("keydown", function(e) {
   if (active === slider1) {
 
     if (key === "ArrowUp") {
+
       e.preventDefault();
+
       e.stopPropagation();
 
       progressBar.focus();
+
       return;
+
     }
 
     if (key === "ArrowDown") {
+
       e.preventDefault();
+
       e.stopPropagation();
 
       focusPlayButton();
+
       return;
+
     }
 
     return;
+
   }
 
 
@@ -661,50 +998,70 @@ document.addEventListener("keydown", function(e) {
     musicList.classList.contains("show") &&
     musicList.contains(active)
   ) {
+
     const listItems = getPlaylistItems();
+
     const current = listItems.indexOf(active);
 
     if (
       key === "ArrowDown" ||
       key === "ArrowUp"
     ) {
+
       e.preventDefault();
+
       e.stopPropagation();
 
       if (listItems.length) {
-        const direction = key === "ArrowDown" ? 1 : -1;
+
+        const direction =
+          key === "ArrowDown" ? 1 : -1;
 
         const nextIndex = Math.max(
           0,
-          Math.min(listItems.length - 1, current + direction)
+          Math.min(
+            listItems.length - 1,
+            current + direction
+          )
         );
 
         listItems[nextIndex].focus();
+
       }
 
       return;
+
     }
 
 
-    /* OK / Enter */
+    /* OK / ENTER */
 
     if (
       key === "Enter" ||
       key === "NumpadEnter" ||
       e.keyCode === 13
     ) {
+
       e.preventDefault();
+
       e.stopPropagation();
 
       if (active.matches("li[li-index]")) {
+
         clicked(active);
+
       } else if (active === closemoreMusic) {
+
         musicList.classList.remove("show");
+
         moreMusicBtn.focus();
+
       }
 
       return;
+
     }
+
   }
 
 
@@ -717,29 +1074,39 @@ document.addEventListener("keydown", function(e) {
   if (currentIndex !== -1) {
 
     if (key === "ArrowUp") {
+
       e.preventDefault();
+
       e.stopPropagation();
 
-      slider1.focus();
+      if (slider1) slider1.focus();
+
       return;
+
     }
 
     if (
       key === "ArrowRight" ||
       key === "ArrowLeft"
     ) {
+
       e.preventDefault();
+
       e.stopPropagation();
 
-      const direction = key === "ArrowRight" ? 1 : -1;
+      const direction =
+        key === "ArrowRight" ? 1 : -1;
 
       const nextIndex =
         (currentIndex + direction + tvControls.length) %
         tvControls.length;
 
       tvControls[nextIndex].focus();
+
       return;
+
     }
+
   }
 
 
@@ -754,11 +1121,15 @@ document.addEventListener("keydown", function(e) {
       active === document.documentElement
     )
   ) {
+
     e.preventDefault();
+
     e.stopPropagation();
 
     playPauseBtn.focus();
+
     return;
+
   }
 
 
@@ -771,13 +1142,18 @@ document.addEventListener("keydown", function(e) {
     key === "NumpadEnter" ||
     e.keyCode === 13
   ) {
+
     if (
       active === document.body ||
       active === document.documentElement
     ) {
+
       e.preventDefault();
+
       playPauseBtn.focus();
+
       return;
+
     }
 
     if (
@@ -785,13 +1161,19 @@ document.addEventListener("keydown", function(e) {
       active !== progressBar &&
       active !== slider1
     ) {
+
       e.preventDefault();
+
       e.stopPropagation();
 
       if (typeof active.click === "function") {
+
         active.click();
+
       }
+
     }
+
   }
 
 }, true);
