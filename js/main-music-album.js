@@ -27,11 +27,11 @@ const defaultCards = [
     },
 
     {
-        title:"আমার দিন গুলো",
-        subtitle:"হাবিব ওয়াহিদ",
-        icon:"https://masumbillah6778.github.io/images/music-cover-photo/habib-ohid.jpg",
+        title:"বল্লী গালস্ স্কুল",
+        subtitle:"মিউজিক অ্যালবাম",
+        icon:"https://masumbillah6778.github.io/images/balli-girls-school.jpg",
         color:"royal",
-        url:"https://masumbillah6778.github.io/android-tv-apk/card/music-lyric/amar-din-gulo-sob.html",
+        url:"https://masumbillah6778.github.io/android-tv-apk/card/music-album/balli-girls-school.html",
         password:""
     },
 
