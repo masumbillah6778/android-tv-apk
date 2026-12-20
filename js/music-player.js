@@ -32,6 +32,7 @@ let musicIndex = Math.floor(Math.random() * allMusic.length) + 1;
 let isMusicPaused = true;
 let isDragging = false;
 let isChangingTrack = false;
+let trackChangeToken = 0;
 
 
 /*=========== BACKGROUND ANIMATION ===========*/
@@ -65,6 +66,8 @@ changeBackgroundColor();
 
 /*=========== AUDIO EVENTS ===========*/
 
+mainAudio.loop = false;
+
 mainAudio.addEventListener("play", changeBackgroundColor);
 mainAudio.addEventListener("pause", changeBackgroundColor);
 
@@ -76,6 +79,7 @@ window.addEventListener("load", () => {
   if (!allMusic.length) return;
 
   loadMusic(musicIndex);
+
   playingSong();
 
 });
@@ -83,7 +87,7 @@ window.addEventListener("load", () => {
 
 /*=========== LOAD MUSIC ===========*/
 
-function loadMusic(indexNumb) {
+function loadMusic(indexNumb, onReady = null, onError = null) {
 
   const song = allMusic[indexNumb - 1];
 
@@ -94,15 +98,44 @@ function loadMusic(indexNumb) {
 
   musicImg.src = song.img;
 
-  mainAudio.src = song.src;
+  mainAudio.pause();
 
-  mainAudio.load();
+  mainAudio.loop = false;
+
+  mainAudio.src = song.src;
 
   progressBar.style.width = "0%";
 
   wrapper.querySelector(".current-time").innerText = "0:00";
 
   wrapper.querySelector(".max-duration").innerText = "0:00";
+
+  if (onReady) {
+
+    const handleReady = () => {
+
+      mainAudio.removeEventListener("error", handleError);
+
+      onReady();
+
+    };
+
+    const handleError = () => {
+
+      mainAudio.removeEventListener("canplay", handleReady);
+
+      if (onError) onError();
+
+    };
+
+    mainAudio.addEventListener("canplay", handleReady, { once: true });
+
+    mainAudio.addEventListener("error", handleError, { once: true });
+
+  }
+
+  mainAudio.load();
+
 }
 
 
@@ -116,21 +149,45 @@ function playMusic() {
 
   isMusicPaused = false;
 
-  const playPromise = mainAudio.play();
+  try {
 
-  if (playPromise !== undefined) {
+    const playPromise = mainAudio.play();
 
-    playPromise.catch((error) => {
+    if (playPromise !== undefined) {
 
-      wrapper.classList.remove("paused");
+      return playPromise.then(() => {
 
-      playPauseBtn.querySelector("i").innerText = "play_arrow";
+        return true;
 
-      isMusicPaused = true;
+      }).catch((error) => {
 
-      console.warn("Audio playback failed:", error);
+        wrapper.classList.remove("paused");
 
-    });
+        playPauseBtn.querySelector("i").innerText = "play_arrow";
+
+        isMusicPaused = true;
+
+        console.warn("Audio playback failed:", error);
+
+        return false;
+
+      });
+
+    }
+
+    return Promise.resolve(true);
+
+  } catch (error) {
+
+    wrapper.classList.remove("paused");
+
+    playPauseBtn.querySelector("i").innerText = "play_arrow";
+
+    isMusicPaused = true;
+
+    console.warn("Audio playback failed:", error);
+
+    return Promise.resolve(false);
 
   }
 
@@ -158,20 +215,49 @@ function changeTrack(index) {
 
   if (!allMusic.length || isChangingTrack) return;
 
+  if (index < 1 || index > allMusic.length) return;
+
   isChangingTrack = true;
+
+  const currentToken = ++trackChangeToken;
 
   musicIndex = index;
 
-  loadMusic(musicIndex);
-
   playingSong();
 
-  playMusic();
+  loadMusic(
 
-  // Prevent repeated track switching during loading
-  setTimeout(() => {
-    isChangingTrack = false;
-  }, 500);
+    musicIndex,
+
+    () => {
+
+      if (currentToken !== trackChangeToken) return;
+
+      playMusic().finally(() => {
+
+        if (currentToken === trackChangeToken) {
+
+          isChangingTrack = false;
+
+        }
+
+      });
+
+    },
+
+    () => {
+
+      if (currentToken === trackChangeToken) {
+
+        isChangingTrack = false;
+
+        console.warn("Unable to load song:", musicIndex);
+
+      }
+
+    }
+
+  );
 
 }
 
@@ -183,7 +269,9 @@ function prevMusic() {
   let newIndex = musicIndex - 1;
 
   if (newIndex < 1) {
+
     newIndex = allMusic.length;
+
   }
 
   changeTrack(newIndex);
@@ -198,7 +286,9 @@ function nextMusic() {
   let newIndex = musicIndex + 1;
 
   if (newIndex > allMusic.length) {
+
     newIndex = 1;
+
   }
 
   changeTrack(newIndex);
@@ -211,9 +301,13 @@ function nextMusic() {
 playPauseBtn.addEventListener("click", () => {
 
   if (mainAudio.paused) {
+
     playMusic();
+
   } else {
+
     pauseMusic();
+
   }
 
   playingSong();
@@ -292,7 +386,9 @@ function updateProgressBar(currentTime) {
 mainAudio.addEventListener("timeupdate", () => {
 
   if (!isDragging) {
+
     updateProgressBar(mainAudio.currentTime);
+
   }
 
 });
@@ -499,8 +595,9 @@ repeatBtn.addEventListener("click", () => {
 
 mainAudio.addEventListener("ended", () => {
 
-  // Prevent duplicate track switching
   if (isChangingTrack) return;
+
+  if (!allMusic.length) return;
 
   const getText = repeatBtn.innerText.trim();
 
@@ -508,26 +605,22 @@ mainAudio.addEventListener("ended", () => {
 
     /* NORMAL REPEAT */
 
-    case "repeat": {
+    case "repeat":
 
       nextMusic();
 
       break;
 
-    }
-
 
     /* REPEAT CURRENT SONG */
 
-    case "repeat_one": {
+    case "repeat_one":
 
       mainAudio.currentTime = 0;
 
       playMusic();
 
       break;
-
-    }
 
 
     /* SHUFFLE */
@@ -554,13 +647,11 @@ mainAudio.addEventListener("ended", () => {
     }
 
 
-    default: {
+    default:
 
       nextMusic();
 
       break;
-
-    }
 
   }
 
@@ -583,9 +674,13 @@ moreMusicBtn.addEventListener("click", () => {
     const firstSong = ulTag.querySelector("li");
 
     if (firstSong) {
+
       firstSong.focus();
+
     } else {
+
       closemoreMusic.focus();
+
     }
 
   } else {
