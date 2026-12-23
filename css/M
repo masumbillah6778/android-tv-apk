@@ -1,0 +1,115 @@
+/* =========================================
+   GOOGLE TV SELECTED CARD COLOR ANIMATION
+========================================= */
+
+@property --rotation {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes colorMove {
+    from {
+        --rotation: 0deg;
+    }
+    to {
+        --rotation: 360deg;
+    }
+}
+
+/* CARD BASE */
+.card {
+    position: relative;
+    isolation: isolate;
+    overflow: visible !important;
+}
+
+/* CARD CONTENT ABOVE GLOW */
+.card > * {
+    position: relative;
+    z-index: 3;
+}
+
+/* COLOR BORDER */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 3px;
+    border-radius: inherit;
+
+    background: conic-gradient(
+        from var(--rotation),
+        #168bff 0deg,
+        #168bff 45deg,
+        #ff304c 110deg,
+        #ff304c 135deg,
+        #ffe34a 200deg,
+        #ffe34a 225deg,
+        #16e99a 290deg,
+        #16e99a 315deg,
+        #168bff 360deg
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+
+    opacity: 0;
+    z-index: 2;
+    pointer-events: none;
+    transition: opacity .2s ease;
+}
+
+/* OUTER COLOR GLOW */
+.card::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+
+    background: conic-gradient(
+        from var(--rotation),
+        #168bff 0deg,
+        #168bff 45deg,
+        #ff304c 110deg,
+        #ff304c 135deg,
+        #ffe34a 200deg,
+        #ffe34a 225deg,
+        #16e99a 290deg,
+        #16e99a 315deg,
+        #168bff 360deg
+    );
+
+    filter: blur(27px);
+    opacity: 0;
+    z-index: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+}
+
+/* ONLY SELECTED CARD ANIMATES */
+.card.selected {
+    border-color: transparent !important;
+    transform: scale(1.025);
+    box-shadow: 0 12px 35px rgba(0,0,0,.35);
+}
+
+.card.selected::before {
+    opacity: 1;
+    animation: colorMove 1s linear infinite;
+}
+
+.card.selected::after {
+    opacity: .85;
+    animation: colorMove 1s linear infinite;
+}
+
+/* OTHER CARDS STAY NORMAL */
+.card:not(.selected)::before,
+.card:not(.selected)::after {
+    opacity: 0;
+    animation: none;
+}
