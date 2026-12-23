@@ -1,6 +1,4 @@
-/* =========================================
-   GOOGLE TV SELECTED CARD COLOR ANIMATION
-========================================= */
+/* GOOGLE TV CARD GLOW ANIMATION */
 
 @property --rotation {
     syntax: "<angle>";
@@ -9,28 +7,23 @@
 }
 
 @keyframes colorMove {
-    from {
-        --rotation: 0deg;
-    }
-    to {
-        --rotation: 360deg;
-    }
+    from { --rotation: 0deg; }
+    to { --rotation: 360deg; }
 }
 
-/* CARD BASE */
 .card {
     position: relative;
     isolation: isolate;
     overflow: visible !important;
 }
 
-/* CARD CONTENT ABOVE GLOW */
+/* CARD CONTENT */
 .card > * {
     position: relative;
-    z-index: 3;
+    z-index: 2;
 }
 
-/* COLOR BORDER */
+/* ANIMATED COLOR BORDER */
 .card::before {
     content: "";
     position: absolute;
@@ -58,12 +51,11 @@
     mask-composite: exclude;
 
     opacity: 0;
-    z-index: 2;
+    z-index: 1;
     pointer-events: none;
-    transition: opacity .2s ease;
 }
 
-/* OUTER COLOR GLOW */
+/* OUTER GLOW */
 .card::after {
     content: "";
     position: absolute;
@@ -85,16 +77,14 @@
 
     filter: blur(27px);
     opacity: 0;
-    z-index: 0;
+    z-index: -1;
     pointer-events: none;
-    transition: opacity .2s ease;
 }
 
-/* ONLY SELECTED CARD ANIMATES */
+/* SELECTED CARD */
 .card.selected {
     border-color: transparent !important;
     transform: scale(1.025);
-    box-shadow: 0 12px 35px rgba(0,0,0,.35);
 }
 
 .card.selected::before {
@@ -105,11 +95,4 @@
 .card.selected::after {
     opacity: .85;
     animation: colorMove 1s linear infinite;
-}
-
-/* OTHER CARDS STAY NORMAL */
-.card:not(.selected)::before,
-.card:not(.selected)::after {
-    opacity: 0;
-    animation: none;
 }
